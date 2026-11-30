@@ -15,7 +15,7 @@ December folder https://drive.google.com/drive/folders/1TOi8K_7LHbyw4rhBp-8chj79
 | B09 | Catherine | Dec 18 | Love | [catherine_dec_16.JPG](https://drive.google.com/file/d/1csDyv-dllwQ5vGxxdvfWg0rZoZHMiVrx/view) |
 | B10 | Doc Bing | Dec 20 | N4 | [doc_bing_dec_20.JPG](https://drive.google.com/file/d/1Uz7skMmOAGdBpNwd9WTXBg0133n6Hbq-/view) |
 | B11 | Susie | Dec 24 | Love | [susie_dec_24.JPG](https://drive.google.com/file/d/1l8XSxOcS8d5XAOujtuj-1oF2_eLe2N7-/view) |
-| B12 | Kuya John | Dec 27 | W2 | [kuya_john_dec_27_1.jpg](https://drive.google.com/file/d/1C1dszRWZrxA23BUI6-cZ09kQkXqiavU/view) |
+| B12 | Kuya John | Dec 27 | W2 | [kuya_john_dec_27_1.jpg](https://drive.google.com/file/d/1C1dszRWZrxA23BUI6-cZ09kQkKXqiavU/view) |
 | B13 | Hanny | Dec 27 | Hope | [hanny_dec_27.JPG](https://drive.google.com/file/d/136gHiWW8OO17tbqiGaFWb6Gn_7jXXJp6/view) |
 ## Reference audio
 https://github.com/shawnva-1996/bigasan_ni_ederlyn/blob/main/assets/media/theme-song.mp3 or https://drive.google.com/file/d/1bdITidQEsJbMOc2mxkh3xPZTUJlCrI1w/view (metadata confirmed 3,830,150 bytes). 164.6s per repo. Bigasan music workflow https://github.com/shawnva-1996/bigasan_ni_ederlyn/tree/main/music-video . ChatGPT has not auditioned audio. Keep new song original, reference stylistic characteristics only unless authorized for direct reference conditioning. No paid charges/credits without owner approval; existing authorized free quota only. No private assets to unapproved public services; no credentials/binaries in Git.

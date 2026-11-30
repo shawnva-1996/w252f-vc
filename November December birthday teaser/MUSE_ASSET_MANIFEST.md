@@ -1,0 +1,71 @@
+# W252F Birthday Teaser — Muse Asset Manifest (visuals)
+
+Date: 1 Dec 2026 ~02:50 SGT | Status: **ALL 13 SHOTS APPROVED, uploaded to Drive**
+Pilot approved by Shawn 1 Dec 2026 02:40 SGT. Batches approved by the same pilot standard.
+Companion docs: `pilot/qc/QC_NOTES.md`, `batch1/qc/QC_NOTES.md`, `batch2/qc/QC_NOTES.md`, `retakes/qc/QC_NOTES.md` (kept in the working folder; copies in the Drive QA folder).
+
+## Drive output folders (private — NOT anyone-with-link)
+
+- Parent: `W252F Birthday Teaser — Muse outputs` — `1ObEw3TghCJnBox5UQSsnxBMmDgIWun1c`
+- pilot: `1sqrz4M2EXH5aC0ODj1WQt1CTJGc-pG7H` (B01 pilot v2)
+- approved: `1-nm2Trddu-3UheSaUkKJDkqOq5qT5evm` (all 13 final clips, canonical names)
+- QA: `1t95q9XTlBEkR0JY4QNXfifiD2j9WMYH_` (this manifest + QC notes)
+
+## Approved clips — all 1280×720, 16:9, 10.0 s, 24 fps, H.264+AAC (native tool output, NOT 1080p)
+
+The 1920×1080 30 fps master is Claude's compile step (upscale + conform). Do not claim these sources are native 1080p.
+
+| ID | Name | Birthday | Drive file ID (approved/) | Bytes | Recommended 5 s slice | Notes |
+|----|------|----------|---------------------------|-------|----------------------|-------|
+| B01 | Naung | Nov 13 | 1X0vB3zjgopg8sy5MQyEv2wXNz3MqQ1wT | 4,769,058 | t0.5–t5.5 | Pilot v2. Clean throughout. |
+| B02 | Sabel | Nov 17 | 1Yvs8MXRzlbkKSVU0zYwA9fYCxkGXsE5J | 4,565,569 | t2–t7 | Tight close-up at t0. |
+| B03 | Charie | Nov 19 | 1tMXskS4LcPFJ05tR469XLh6_CYqVQKgR | 5,124,323 | t2.5–t10 | Plain-studio morph opening t0–t2. |
+| B04 | Sheinna May | Dec 2 | 1tAvqq-VkA4pRfKRTG5nFxUOgBl-34B2p | 4,800,031 | t1–t6 | v2 retake; v1 had a market crowd. Source ref only 402×540. |
+| B05 | Ate Joy | Dec 4 | 1FrvePYEvnA8E2Fiaml7WIXosn7N_sHO3 | 5,355,141 | t1–t6 | Model-added phone in hand t8–t9. |
+| B06 | Rea | Dec 4 | 1tq56wo0uGn_L3Phabp4HINbjcfRE-uXW | 5,589,076 | t2–t10 | Extreme close-up at t0. |
+| B07 | Ally | Dec 6 | 1PIv3EHb1skJfgljvTZIgNZP4JiD8TVX6 | 5,590,289 | t2–t6 | v2 retake; v1 had a balloon crossing her face. Wide framing t6–t9. |
+| B08 | Juvelyn | Dec 17 | 1CS75g4J5p_kqaFEYgG1x6_SAXUSXMuMf | 8,148,212 | t3–t8 | Clean throughout. |
+| B09 | Catherine | Dec 18 | 1mHDKFIk68E0UuUrAnrU2gfhNRTYu16nm | 3,778,408 | t1–t6 | v2 retake; v1 had clapping people at the edges. |
+| B10 | Doc Bing | Dec 20 | 1ggu7TdKpSXlr36GO0J-9WZMpL5zAfEQL | 5,373,787 | t5–t10 | Faint background figures in wide opening frames only. |
+| B11 | Susie | Dec 24 | 1PqoCCXioZqUO2jQ3gp7BcyuWLtVPj2Hp | 5,236,999 | t2–t7 | Very tight close-up at t0. |
+| B12 | Kuya John | Dec 27 | 12xIAKuHH-0yyQF6w_dLU14Z_kyQrF5kw | 4,296,185 | t0.5–t5.5 | v2 retake; v1 kept the banquet crowd from the source photo. Red "Happy Birthday" foil letters + phone appear t6–t9. |
+| B13 | Hanny | Dec 27 | 1is31k1mBvSsyj6NlvmJLQ-lDMwx2cUD_ | 4,713,609 | t2.5–t10 | Opens on the garden selfie (source) before the festive scene. Sunglasses are from the source. |
+
+## Reference photos (all 13 downloaded from Drive 1 Dec 2026, verified image bytes)
+
+| ID | Name | Ref dimensions | Source Drive file ID |
+|----|------|----------------|----------------------|
+| B01 | Naung | 1064×1600 | 11WjQXMQbPhMl5Hm1poWD67YK05fEFpyC |
+| B02 | Sabel | 807×716 | 1U4OZ6wN6EqN5HTYHukv8uNCHfNKX8TQA |
+| B03 | Charie | 1064×1600 | 1cyOnF9YfcuaEK0xyCTOajdGVAfnBpPVp |
+| B04 | Sheinna May | 402×540 | 1cTTj6o6w7iLyJzn-lxByEo7R2y25Ymoq |
+| B05 | Ate Joy | 1536×1536 | 1_dNOb91bqaeC-DadZsZqO3tB2_eojcbu |
+| B06 | Rea | 1536×2048 | 1jKPg3t6QO0MWBdYMVyXLdyKn-ffHFvcB |
+| B07 | Ally | 1149×1328 | 1ns7u2Seby0_dDeaEXGuH2rJfnTKeXh0q |
+| B08 | Juvelyn | 1530×2040 | 1z_MCJDaQk8jcFcFkocpNVqbsJjGnYql- |
+| B09 | Catherine | 1322×2048 | 1csDyv-dllwQ5vGxxdvfWg0rZoZHMiVrx |
+| B10 | Doc Bing | 1200×1600 | 1Uz7skMmOAGdBpNwd9WTXBg0133n6Hbq- |
+| B11 | Susie | 1057×1819 | 1l8XSxOcS8d5XAOujtuj-1oF2_eLe2N7- |
+| B12 | Kuya John | 871×1506 | 1C1dszRWZrxA23BUI6-cZ09kQkKXqiavU |
+| B13 | Hanny | 1536×2048 | 136gHiWW8OO17tbqiGaFWb6Gn_7jXXJp6 |
+
+**Correction:** the Kuya John Drive ID in `IPHONE_CLOUD_PRODUCTION.md` (`1C1dszRWZrxA23BUI6-cZ09kQkXqiavU`) 404s — it is missing a `K`. The working ID above (also the one in `CAST_ASSET_MANIFEST.md`) was used. Fix the doc on this push.
+
+## QA status
+
+- Identity: every clip visually checked against its reference photo; faces, outfits and signature items (Naung's watch, Sabel's choker, Kuya John's uniform, Hanny's sunglasses) preserved.
+- No text, no logos, no extra people inside any recommended slice. No talking, no singing, no lip sync in any clip.
+- Consent: the owner (Shawn) directed this production and approved the pilot before the batch; the handoff's consent/identity gate is satisfied by that approval for these 13 supplied portraits. Do not reuse these clips or portraits outside this video without fresh consent.
+- Fallbacks used: none of the 13 needed the photo-parallax fallback — all 13 are generated video. Superseded v1 clips (pilot v1, B04 v1, B07 v1, B09 v1, B12 v1) are kept locally only, NOT uploaded to the approved folder.
+
+## For Claude (final compile)
+
+- Use the recommended 5 s slice per clip; final timing follows AUDIO_LOCKED, not these provisional slices.
+- Finale / group mosaic: build from still frames of these 13 clips (contact sheet `cast-contact-sheet.jpg` in the deliverables folder shows one best frame per person) — do NOT generate a group shot; group identities must not be invented.
+- Names/dates/karaoke text are added in post, never baked into these clips.
+- Catherine's on-screen date is **Dec 18** (filename says Dec 16 — wrong, owner-confirmed Dec 18).
+
+## Cost log
+
+- Native image-to-video generations: 18 total (pilot v1+v2, batch 1 ×6, batch 2 ×6, retakes ×4). Zero paid charges, no Flow, no paid credits. No Google Drive charges.
+- No other paid services used.
