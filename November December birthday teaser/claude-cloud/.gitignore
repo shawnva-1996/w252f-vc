@@ -1,0 +1,10 @@
+render/fonts/
+*.mp4
+*.wav
+*.mp3
+*.flac
+*.png
+*.jpg
+*.jpeg
+photos/
+clips/
