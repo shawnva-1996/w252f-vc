@@ -1,0 +1,53 @@
+{
+ "file": "bigasan_ni_ederlyn/assets/media/theme-song.mp3 (sha256 4fc8c0cc3a9fbb0d4feacc1a4a2b03d298b46ae97a70b0154fd15db7ff190e8c)",
+ "duration_s": 164.6,
+ "tempo_bpm": 112.34714673913044,
+ "median_ibi_s": 0.5340589569161001,
+ "beat_count": 301,
+ "key_candidates": [
+  [
+   "C major",
+   0.772
+  ],
+  [
+   "G major",
+   0.731
+  ],
+  [
+   "A minor",
+   0.656
+  ]
+ ],
+ "segment_boundaries_s": [
+  0.0,
+  0.44,
+  42.7,
+  69.43,
+  70.4,
+  118.21,
+  147.08,
+  148.07,
+  162.03,
+  163.91
+ ],
+ "rms_by_10s": [
+  0.0978,
+  0.0933,
+  0.0982,
+  0.1054,
+  0.1066,
+  0.1209,
+  0.1231,
+  0.1261,
+  0.1224,
+  0.1319,
+  0.1374,
+  0.1267,
+  0.1467,
+  0.1491,
+  0.1399,
+  0.1554,
+  0.1048
+ ],
+ "spectral_centroid_hz": 3364
+}

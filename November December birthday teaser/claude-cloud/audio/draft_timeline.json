@@ -1,0 +1,1202 @@
+{
+ "status": "DRAFT",
+ "approved": false,
+ "version": "draft-v2-map",
+ "note": "Evenly spaced guessed word times from BIRTHDAY_MUSIC_VIDEO_V2.md. Layout test only.",
+ "audio": {
+  "path": null,
+  "duration": 99.0,
+  "sha256": null,
+  "drive_id": null
+ },
+ "sections": [
+  {
+   "id": "intro",
+   "start": 0,
+   "end": 5,
+   "lines": [
+    {
+     "text": "November, December, celebrate tayo!",
+     "start": 0.4,
+     "end": 2.7,
+     "words": [
+      {
+       "w": "November,",
+       "start": 0.4,
+       "end": 0.975
+      },
+      {
+       "w": "December,",
+       "start": 0.975,
+       "end": 1.55
+      },
+      {
+       "w": "celebrate",
+       "start": 1.55,
+       "end": 2.125
+      },
+      {
+       "w": "tayo!",
+       "start": 2.125,
+       "end": 2.7
+      }
+     ]
+    },
+    {
+     "text": "W2, N4, Sunday groups, let's go!",
+     "start": 2.7,
+     "end": 5.0,
+     "words": [
+      {
+       "w": "W2,",
+       "start": 2.7,
+       "end": 3.083
+      },
+      {
+       "w": "N4,",
+       "start": 3.083,
+       "end": 3.467
+      },
+      {
+       "w": "Sunday",
+       "start": 3.467,
+       "end": 3.85
+      },
+      {
+       "w": "groups,",
+       "start": 3.85,
+       "end": 4.233
+      },
+      {
+       "w": "let's",
+       "start": 4.233,
+       "end": 4.617
+      },
+      {
+       "w": "go!",
+       "start": 4.617,
+       "end": 5.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "chorus",
+   "start": 5,
+   "end": 15,
+   "lines": [
+    {
+     "text": "Happy birthday to you",
+     "start": 5.0,
+     "end": 7.5,
+     "words": [
+      {
+       "w": "Happy",
+       "start": 5.0,
+       "end": 5.625
+      },
+      {
+       "w": "birthday",
+       "start": 5.625,
+       "end": 6.25
+      },
+      {
+       "w": "to",
+       "start": 6.25,
+       "end": 6.875
+      },
+      {
+       "w": "you",
+       "start": 6.875,
+       "end": 7.5
+      }
+     ]
+    },
+    {
+     "text": "Happy birthday to you",
+     "start": 7.5,
+     "end": 10.0,
+     "words": [
+      {
+       "w": "Happy",
+       "start": 7.5,
+       "end": 8.125
+      },
+      {
+       "w": "birthday",
+       "start": 8.125,
+       "end": 8.75
+      },
+      {
+       "w": "to",
+       "start": 8.75,
+       "end": 9.375
+      },
+      {
+       "w": "you",
+       "start": 9.375,
+       "end": 10.0
+      }
+     ]
+    },
+    {
+     "text": "Happy birthday, dear friends",
+     "start": 10.0,
+     "end": 12.5,
+     "words": [
+      {
+       "w": "Happy",
+       "start": 10.0,
+       "end": 10.625
+      },
+      {
+       "w": "birthday,",
+       "start": 10.625,
+       "end": 11.25
+      },
+      {
+       "w": "dear",
+       "start": 11.25,
+       "end": 11.875
+      },
+      {
+       "w": "friends",
+       "start": 11.875,
+       "end": 12.5
+      }
+     ]
+    },
+    {
+     "text": "Happy birthday to you",
+     "start": 12.5,
+     "end": 15.0,
+     "words": [
+      {
+       "w": "Happy",
+       "start": 12.5,
+       "end": 13.125
+      },
+      {
+       "w": "birthday",
+       "start": 13.125,
+       "end": 13.75
+      },
+      {
+       "w": "to",
+       "start": 13.75,
+       "end": 14.375
+      },
+      {
+       "w": "you",
+       "start": 14.375,
+       "end": 15.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bridge",
+   "start": 80,
+   "end": 85,
+   "lines": [
+    {
+     "text": "Isang pamilya, sama-sama!",
+     "start": 80.0,
+     "end": 82.5,
+     "words": [
+      {
+       "w": "Isang",
+       "start": 80.0,
+       "end": 80.833
+      },
+      {
+       "w": "pamilya,",
+       "start": 80.833,
+       "end": 81.667
+      },
+      {
+       "w": "sama-sama!",
+       "start": 81.667,
+       "end": 82.5
+      }
+     ]
+    },
+    {
+     "text": "God's love is here for you!",
+     "start": 82.5,
+     "end": 85.0,
+     "words": [
+      {
+       "w": "God's",
+       "start": 82.5,
+       "end": 82.917
+      },
+      {
+       "w": "love",
+       "start": 82.917,
+       "end": 83.333
+      },
+      {
+       "w": "is",
+       "start": 83.333,
+       "end": 83.75
+      },
+      {
+       "w": "here",
+       "start": 83.75,
+       "end": 84.167
+      },
+      {
+       "w": "for",
+       "start": 84.167,
+       "end": 84.583
+      },
+      {
+       "w": "you!",
+       "start": 84.583,
+       "end": 85.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "finale",
+   "start": 85,
+   "end": 95,
+   "lines": [
+    {
+     "text": "God is blessing you now",
+     "start": 85.0,
+     "end": 87.5,
+     "words": [
+      {
+       "w": "God",
+       "start": 85.0,
+       "end": 85.5
+      },
+      {
+       "w": "is",
+       "start": 85.5,
+       "end": 86.0
+      },
+      {
+       "w": "blessing",
+       "start": 86.0,
+       "end": 86.5
+      },
+      {
+       "w": "you",
+       "start": 86.5,
+       "end": 87.0
+      },
+      {
+       "w": "now",
+       "start": 87.0,
+       "end": 87.5
+      }
+     ]
+    },
+    {
+     "text": "God is blessing you now",
+     "start": 87.5,
+     "end": 90.0,
+     "words": [
+      {
+       "w": "God",
+       "start": 87.5,
+       "end": 88.0
+      },
+      {
+       "w": "is",
+       "start": 88.0,
+       "end": 88.5
+      },
+      {
+       "w": "blessing",
+       "start": 88.5,
+       "end": 89.0
+      },
+      {
+       "w": "you",
+       "start": 89.0,
+       "end": 89.5
+      },
+      {
+       "w": "now",
+       "start": 89.5,
+       "end": 90.0
+      }
+     ]
+    },
+    {
+     "text": "May His joy be upon you",
+     "start": 90.0,
+     "end": 92.5,
+     "words": [
+      {
+       "w": "May",
+       "start": 90.0,
+       "end": 90.417
+      },
+      {
+       "w": "His",
+       "start": 90.417,
+       "end": 90.833
+      },
+      {
+       "w": "joy",
+       "start": 90.833,
+       "end": 91.25
+      },
+      {
+       "w": "be",
+       "start": 91.25,
+       "end": 91.667
+      },
+      {
+       "w": "upon",
+       "start": 91.667,
+       "end": 92.083
+      },
+      {
+       "w": "you",
+       "start": 92.083,
+       "end": 92.5
+      }
+     ]
+    },
+    {
+     "text": "God is blessing you now",
+     "start": 92.5,
+     "end": 95.0,
+     "words": [
+      {
+       "w": "God",
+       "start": 92.5,
+       "end": 93.0
+      },
+      {
+       "w": "is",
+       "start": 93.0,
+       "end": 93.5
+      },
+      {
+       "w": "blessing",
+       "start": 93.5,
+       "end": 94.0
+      },
+      {
+       "w": "you",
+       "start": 94.0,
+       "end": 94.5
+      },
+      {
+       "w": "now",
+       "start": 94.5,
+       "end": 95.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "endcard",
+   "start": 95,
+   "end": 99,
+   "lines": []
+  }
+ ],
+ "celebrants": [
+  {
+   "id": "B01",
+   "start": 15,
+   "end": 20,
+   "lines": [
+    {
+     "text": "Naung, happy birthday!",
+     "start": 15.1,
+     "end": 17.5,
+     "words": [
+      {
+       "w": "Naung,",
+       "start": 15.1,
+       "end": 15.9
+      },
+      {
+       "w": "happy",
+       "start": 15.9,
+       "end": 16.7
+      },
+      {
+       "w": "birthday!",
+       "start": 16.7,
+       "end": 17.5
+      }
+     ]
+    },
+    {
+     "text": "May God light your way!",
+     "start": 17.5,
+     "end": 19.9,
+     "words": [
+      {
+       "w": "May",
+       "start": 17.5,
+       "end": 17.98
+      },
+      {
+       "w": "God",
+       "start": 17.98,
+       "end": 18.46
+      },
+      {
+       "w": "light",
+       "start": 18.46,
+       "end": 18.94
+      },
+      {
+       "w": "your",
+       "start": 18.94,
+       "end": 19.42
+      },
+      {
+       "w": "way!",
+       "start": 19.42,
+       "end": 19.9
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "B02",
+   "start": 20,
+   "end": 25,
+   "lines": [
+    {
+     "text": "Sabel, happy birthday!",
+     "start": 20.1,
+     "end": 22.5,
+     "words": [
+      {
+       "w": "Sabel,",
+       "start": 20.1,
+       "end": 20.9
+      },
+      {
+       "w": "happy",
+       "start": 20.9,
+       "end": 21.7
+      },
+      {
+       "w": "birthday!",
+       "start": 21.7,
+       "end": 22.5
+      }
+     ]
+    },
+    {
+     "text": "Joy be yours today!",
+     "start": 22.5,
+     "end": 24.9,
+     "words": [
+      {
+       "w": "Joy",
+       "start": 22.5,
+       "end": 23.1
+      },
+      {
+       "w": "be",
+       "start": 23.1,
+       "end": 23.7
+      },
+      {
+       "w": "yours",
+       "start": 23.7,
+       "end": 24.3
+      },
+      {
+       "w": "today!",
+       "start": 24.3,
+       "end": 24.9
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "B03",
+   "start": 25,
+   "end": 30,
+   "lines": [
+    {
+     "text": "Charie, happy birthday!",
+     "start": 25.1,
+     "end": 27.5,
+     "words": [
+      {
+       "w": "Charie,",
+       "start": 25.1,
+       "end": 25.9
+      },
+      {
+       "w": "happy",
+       "start": 25.9,
+       "end": 26.7
+      },
+      {
+       "w": "birthday!",
+       "start": 26.7,
+       "end": 27.5
+      }
+     ]
+    },
+    {
+     "text": "Grace be yours each day!",
+     "start": 27.5,
+     "end": 29.9,
+     "words": [
+      {
+       "w": "Grace",
+       "start": 27.5,
+       "end": 27.98
+      },
+      {
+       "w": "be",
+       "start": 27.98,
+       "end": 28.46
+      },
+      {
+       "w": "yours",
+       "start": 28.46,
+       "end": 28.94
+      },
+      {
+       "w": "each",
+       "start": 28.94,
+       "end": 29.42
+      },
+      {
+       "w": "day!",
+       "start": 29.42,
+       "end": 29.9
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "B04",
+   "start": 30,
+   "end": 35,
+   "lines": [
+    {
+     "text": "Sheinna May, happy birthday!",
+     "start": 30.1,
+     "end": 32.5,
+     "words": [
+      {
+       "w": "Sheinna",
+       "start": 30.1,
+       "end": 30.7
+      },
+      {
+       "w": "May,",
+       "start": 30.7,
+       "end": 31.3
+      },
+      {
+       "w": "happy",
+       "start": 31.3,
+       "end": 31.9
+      },
+      {
+       "w": "birthday!",
+       "start": 31.9,
+       "end": 32.5
+      }
+     ]
+    },
+    {
+     "text": "God bless you today!",
+     "start": 32.5,
+     "end": 34.9,
+     "words": [
+      {
+       "w": "God",
+       "start": 32.5,
+       "end": 33.1
+      },
+      {
+       "w": "bless",
+       "start": 33.1,
+       "end": 33.7
+      },
+      {
+       "w": "you",
+       "start": 33.7,
+       "end": 34.3
+      },
+      {
+       "w": "today!",
+       "start": 34.3,
+       "end": 34.9
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "B05",
+   "start": 35,
+   "end": 40,
+   "lines": [
+    {
+     "text": "Ate Joy, happy birthday!",
+     "start": 35.1,
+     "end": 37.5,
+     "words": [
+      {
+       "w": "Ate",
+       "start": 35.1,
+       "end": 35.7
+      },
+      {
+       "w": "Joy,",
+       "start": 35.7,
+       "end": 36.3
+      },
+      {
+       "w": "happy",
+       "start": 36.3,
+       "end": 36.9
+      },
+      {
+       "w": "birthday!",
+       "start": 36.9,
+       "end": 37.5
+      }
+     ]
+    },
+    {
+     "text": "May your joy overflow!",
+     "start": 37.5,
+     "end": 39.9,
+     "words": [
+      {
+       "w": "May",
+       "start": 37.5,
+       "end": 38.1
+      },
+      {
+       "w": "your",
+       "start": 38.1,
+       "end": 38.7
+      },
+      {
+       "w": "joy",
+       "start": 38.7,
+       "end": 39.3
+      },
+      {
+       "w": "overflow!",
+       "start": 39.3,
+       "end": 39.9
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "B06",
+   "start": 40,
+   "end": 45,
+   "lines": [
+    {
+     "text": "Rea, happy birthday!",
+     "start": 40.1,
+     "end": 42.5,
+     "words": [
+      {
+       "w": "Rea,",
+       "start": 40.1,
+       "end": 40.9
+      },
+      {
+       "w": "happy",
+       "start": 40.9,
+       "end": 41.7
+      },
+      {
+       "w": "birthday!",
+       "start": 41.7,
+       "end": 42.5
+      }
+     ]
+    },
+    {
+     "text": "May your faith ever grow!",
+     "start": 42.5,
+     "end": 44.9,
+     "words": [
+      {
+       "w": "May",
+       "start": 42.5,
+       "end": 42.98
+      },
+      {
+       "w": "your",
+       "start": 42.98,
+       "end": 43.46
+      },
+      {
+       "w": "faith",
+       "start": 43.46,
+       "end": 43.94
+      },
+      {
+       "w": "ever",
+       "start": 43.94,
+       "end": 44.42
+      },
+      {
+       "w": "grow!",
+       "start": 44.42,
+       "end": 44.9
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "B07",
+   "start": 45,
+   "end": 50,
+   "lines": [
+    {
+     "text": "Ally, happy birthday!",
+     "start": 45.1,
+     "end": 47.5,
+     "words": [
+      {
+       "w": "Ally,",
+       "start": 45.1,
+       "end": 45.9
+      },
+      {
+       "w": "happy",
+       "start": 45.9,
+       "end": 46.7
+      },
+      {
+       "w": "birthday!",
+       "start": 46.7,
+       "end": 47.5
+      }
+     ]
+    },
+    {
+     "text": "May God's peace be near!",
+     "start": 47.5,
+     "end": 49.9,
+     "words": [
+      {
+       "w": "May",
+       "start": 47.5,
+       "end": 47.98
+      },
+      {
+       "w": "God's",
+       "start": 47.98,
+       "end": 48.46
+      },
+      {
+       "w": "peace",
+       "start": 48.46,
+       "end": 48.94
+      },
+      {
+       "w": "be",
+       "start": 48.94,
+       "end": 49.42
+      },
+      {
+       "w": "near!",
+       "start": 49.42,
+       "end": 49.9
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "B08",
+   "start": 50,
+   "end": 55,
+   "lines": [
+    {
+     "text": "Juvelyn, happy birthday!",
+     "start": 50.1,
+     "end": 52.5,
+     "words": [
+      {
+       "w": "Juvelyn,",
+       "start": 50.1,
+       "end": 50.9
+      },
+      {
+       "w": "happy",
+       "start": 50.9,
+       "end": 51.7
+      },
+      {
+       "w": "birthday!",
+       "start": 51.7,
+       "end": 52.5
+      }
+     ]
+    },
+    {
+     "text": "Blessings through the year!",
+     "start": 52.5,
+     "end": 54.9,
+     "words": [
+      {
+       "w": "Blessings",
+       "start": 52.5,
+       "end": 53.1
+      },
+      {
+       "w": "through",
+       "start": 53.1,
+       "end": 53.7
+      },
+      {
+       "w": "the",
+       "start": 53.7,
+       "end": 54.3
+      },
+      {
+       "w": "year!",
+       "start": 54.3,
+       "end": 54.9
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "B09",
+   "start": 55,
+   "end": 60,
+   "lines": [
+    {
+     "text": "Catherine, happy birthday!",
+     "start": 55.1,
+     "end": 57.5,
+     "words": [
+      {
+       "w": "Catherine,",
+       "start": 55.1,
+       "end": 55.9
+      },
+      {
+       "w": "happy",
+       "start": 55.9,
+       "end": 56.7
+      },
+      {
+       "w": "birthday!",
+       "start": 56.7,
+       "end": 57.5
+      }
+     ]
+    },
+    {
+     "text": "May God's love shine through!",
+     "start": 57.5,
+     "end": 59.9,
+     "words": [
+      {
+       "w": "May",
+       "start": 57.5,
+       "end": 57.98
+      },
+      {
+       "w": "God's",
+       "start": 57.98,
+       "end": 58.46
+      },
+      {
+       "w": "love",
+       "start": 58.46,
+       "end": 58.94
+      },
+      {
+       "w": "shine",
+       "start": 58.94,
+       "end": 59.42
+      },
+      {
+       "w": "through!",
+       "start": 59.42,
+       "end": 59.9
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "B10",
+   "start": 60,
+   "end": 65,
+   "lines": [
+    {
+     "text": "Doc Bing, happy birthday!",
+     "start": 60.1,
+     "end": 62.5,
+     "words": [
+      {
+       "w": "Doc",
+       "start": 60.1,
+       "end": 60.7
+      },
+      {
+       "w": "Bing,",
+       "start": 60.7,
+       "end": 61.3
+      },
+      {
+       "w": "happy",
+       "start": 61.3,
+       "end": 61.9
+      },
+      {
+       "w": "birthday!",
+       "start": 61.9,
+       "end": 62.5
+      }
+     ]
+    },
+    {
+     "text": "Strength and joy to you!",
+     "start": 62.5,
+     "end": 64.9,
+     "words": [
+      {
+       "w": "Strength",
+       "start": 62.5,
+       "end": 62.98
+      },
+      {
+       "w": "and",
+       "start": 62.98,
+       "end": 63.46
+      },
+      {
+       "w": "joy",
+       "start": 63.46,
+       "end": 63.94
+      },
+      {
+       "w": "to",
+       "start": 63.94,
+       "end": 64.42
+      },
+      {
+       "w": "you!",
+       "start": 64.42,
+       "end": 64.9
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "B11",
+   "start": 65,
+   "end": 70,
+   "lines": [
+    {
+     "text": "Susie, happy birthday!",
+     "start": 65.1,
+     "end": 67.5,
+     "words": [
+      {
+       "w": "Susie,",
+       "start": 65.1,
+       "end": 65.9
+      },
+      {
+       "w": "happy",
+       "start": 65.9,
+       "end": 66.7
+      },
+      {
+       "w": "birthday!",
+       "start": 66.7,
+       "end": 67.5
+      }
+     ]
+    },
+    {
+     "text": "May your days be bright!",
+     "start": 67.5,
+     "end": 69.9,
+     "words": [
+      {
+       "w": "May",
+       "start": 67.5,
+       "end": 67.98
+      },
+      {
+       "w": "your",
+       "start": 67.98,
+       "end": 68.46
+      },
+      {
+       "w": "days",
+       "start": 68.46,
+       "end": 68.94
+      },
+      {
+       "w": "be",
+       "start": 68.94,
+       "end": 69.42
+      },
+      {
+       "w": "bright!",
+       "start": 69.42,
+       "end": 69.9
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "B12",
+   "start": 70,
+   "end": 75,
+   "lines": [
+    {
+     "text": "Kuya John, happy birthday!",
+     "start": 70.1,
+     "end": 72.5,
+     "words": [
+      {
+       "w": "Kuya",
+       "start": 70.1,
+       "end": 70.7
+      },
+      {
+       "w": "John,",
+       "start": 70.7,
+       "end": 71.3
+      },
+      {
+       "w": "happy",
+       "start": 71.3,
+       "end": 71.9
+      },
+      {
+       "w": "birthday!",
+       "start": 71.9,
+       "end": 72.5
+      }
+     ]
+    },
+    {
+     "text": "Walk in God's own light!",
+     "start": 72.5,
+     "end": 74.9,
+     "words": [
+      {
+       "w": "Walk",
+       "start": 72.5,
+       "end": 72.98
+      },
+      {
+       "w": "in",
+       "start": 72.98,
+       "end": 73.46
+      },
+      {
+       "w": "God's",
+       "start": 73.46,
+       "end": 73.94
+      },
+      {
+       "w": "own",
+       "start": 73.94,
+       "end": 74.42
+      },
+      {
+       "w": "light!",
+       "start": 74.42,
+       "end": 74.9
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "B13",
+   "start": 75,
+   "end": 80,
+   "lines": [
+    {
+     "text": "Hanny, happy birthday!",
+     "start": 75.1,
+     "end": 77.5,
+     "words": [
+      {
+       "w": "Hanny,",
+       "start": 75.1,
+       "end": 75.9
+      },
+      {
+       "w": "happy",
+       "start": 75.9,
+       "end": 76.7
+      },
+      {
+       "w": "birthday!",
+       "start": 76.7,
+       "end": 77.5
+      }
+     ]
+    },
+    {
+     "text": "Hope and joy anew!",
+     "start": 77.5,
+     "end": 79.9,
+     "words": [
+      {
+       "w": "Hope",
+       "start": 77.5,
+       "end": 78.1
+      },
+      {
+       "w": "and",
+       "start": 78.1,
+       "end": 78.7
+      },
+      {
+       "w": "joy",
+       "start": 78.7,
+       "end": 79.3
+      },
+      {
+       "w": "anew!",
+       "start": 79.3,
+       "end": 79.9
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

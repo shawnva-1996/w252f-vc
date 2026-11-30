@@ -1,0 +1,34 @@
+{
+  "engine": "ACE-Step 1.5",
+  "code_repo": "https://github.com/ace-step/ACE-Step-1.5",
+  "code_revision": "ca1e85fe9430179831e6bc6be790c332190a3866",
+  "license_note": "Check LICENSE in repo at the pinned revision and the model card of ACE-Step/Ace-Step1.5 before release; record what was checked in GENERATION_LOG.md.",
+  "dit_model": "acestep-v15-turbo",
+  "lm_model": "acestep-5Hz-lm-1.7B (0.6B if VRAM < 8GB)",
+  "hosted_demo": "https://huggingface.co/spaces/ACE-Music/Ace-Step-v1.5",
+  "caption": "Filipino festive pop gospel birthday anthem, Taglish, warm bright female lead vocal singing every name clearly and slowly, joyful communal choir responses, handclaps, festive percussion, Christmas sleigh bells, bright piano and acoustic guitar, uplifting church celebration, clear diction",
+  "vocal_language": "en",
+  "bpm": 96,
+  "keyscale": "C Major",
+  "timesignature": "4",
+  "proof": {"lyrics_file": "lyrics_proof_25s.txt", "duration": 25, "seeds": [20261130, 20261201]},
+  "full": {"lyrics_file": "lyrics_acestep.txt", "duration": 100, "seeds": [20261130, 20261201, 20261202, 20261203]},
+  "inference_steps": 8,
+  "thinking": true,
+  "use_cot_caption": false,
+  "use_cot_lyrics": false,
+  "use_cot_language": false,
+  "audio_format": "wav",
+  "rationale": {
+    "bpm": "96 BPM 4/4 gives exactly 5.0 s per two-bar name segment (2 bars x 4 beats x 0.625 s), matching the V2 timing map. Reference measured ~112 BPM; 96 chosen for name intelligibility.",
+    "key": "Reference song's strongest key estimate is C major (librosa Krumhansl correlation 0.77).",
+    "cot_caption_off": "Prevents the LM from rewriting the caption; lyrics are never rewritten (use_cot_lyrics false)."
+  },
+  "pronunciation_hints_for_listening_check": {
+    "Naung": "NAH-oong (UNVERIFIED - owner to confirm)",
+    "Charie": "SHAH-ree or CHAR-ee (UNVERIFIED - owner to confirm)",
+    "Sheinna May": "SHAY-nah MAY (UNVERIFIED)",
+    "Rea": "RAY-ah or REE-ah (UNVERIFIED)",
+    "Juvelyn": "JOO-veh-lin (UNVERIFIED)"
+  }
+}
