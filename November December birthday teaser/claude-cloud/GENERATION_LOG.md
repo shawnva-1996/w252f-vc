@@ -8,3 +8,9 @@
 | 2026-12-01 03:06 | Claude | YuE2 (adexinc/yue2-studio) | HF Spaces, owner free quota | 20261201 | full lyrics_v2_ederlyn.txt | full | MCP call timed out at 60 s; result unknown, consumed ZeroGPU quota | $0 |
 | 2026-12-01 03:07 | Claude | YuE2 (adexinc/yue2-studio) | same | 20261201 | part 1: intro + verse + Happy Birthday chorus | ~35 s | Audio in 27.5 s; temporary link only | $0 |
 | 2026-12-01 03:08 | Claude | YuE2 (adexinc/yue2-studio) | same | 20261201 | part 2: names B01-B08 | - | Refused: free ZeroGPU daily quota used up (159 s left, 165 s needed); resets ~24 h | $0 |
+
+| 2026-12-01 04:41–04:42 | ChatGPT | Suno v6-mini | Suno MCP | provider default | Approved Option 1 custom lyrics | 104.36 / 105.44 s | 2 complete takes, see SUNO_AUDITION_2026-12-01.md | 10 credits |
+| 2026-12-01 04:42 | ChatGPT | Suno v6-mini | Suno MCP | provider default | Approved Option 2 custom lyrics | 104.68 / 105.48 s | 2 complete takes | 10 credits |
+| 2026-12-01 04:42 | ChatGPT | Suno v6-mini | Suno MCP | provider default | Approved Option 3 custom lyrics | 105.12 / 105.20 s | 2 complete takes | 10 credits |
+
+Verified account total: 300 starting, 270 remaining, 30 consumed for six songs. Per-request allocation follows standard 10 credits per pair; account confirms aggregate. Owner approval pending; final video not authorized yet.
