@@ -69,3 +69,37 @@ The 1920×1080 30 fps master is Claude's compile step (upscale + conform). Do no
 
 - Native image-to-video generations: 18 total (pilot v1+v2, batch 1 ×6, batch 2 ×6, retakes ×4). Zero paid charges, no Flow, no paid credits. No Google Drive charges.
 - No other paid services used.
+
+## Likeness v3 (1 Dec 2026, batch P1 — Claude's ArcFace handoff)
+
+Claude scored the v1 clips with ArcFace (InsightFace buffalo_l, 10 frames/clip);
+only B07 Ally passed (>= 0.50). These v3 takes use start-frame image-to-video
+from an outpainted 16:9 start frame built from the real photo (face/hair/clothes
+untouched, verified by eye). Drive folder: `likeness_v3/` under
+`W252F Birthday Teaser — Muse outputs` (folder ID 1L6KpUhVJSireitLP5fU5SPSv9Ltuc0zg).
+Takes are 1280x720 24 fps H.264+AAC 10.0 s (tool output 1248x704, normalised).
+Tool: Muse media pipeline generate_video (image-to-video); start frames via
+generate_image outpaint edit. Credits: $0, no paid credits. Claude scores each
+take; highest mean wins at >= 0.50.
+
+| ID | Take | Drive file ID | QC note (Muse, by eye) |
+|----|------|---------------|------------------------|
+| B10 | Doc_Bing_v3_take1 | 1Pj_XEqW8EN8mMnk3oUY6lfepSp3ROvUl | FAIL: identity drift — hair turned red, face reads older/different woman, strong push-in. Retry next message with stronger lock. |
+| B10 | Doc_Bing_v3_take2 | 16o9VsK18Y8IFSCuN7dLHCRVIEUrBaJuw | FAIL: same drift (red hair, older/different face). Retry next message. |
+| B12 | Kuya_John_v3_take1 | 11_N3u21Q-3VJ6UVd7j1p1NdqJyDbEMk6 | PASS: identity holds, grey salt-and-pepper hair, pilot uniform. Slice t0-t5. Background went red festive; tiny blurry person far left at t1. |
+| B12 | Kuya_John_v3_take2 | 1GFX2sAONM4THacMBtQ_jDcQAfcPdia6w | PASS: identity holds. Slice t0-t5. Red festive background + confetti. |
+| B09 | Catherine_v3_take1 | 1m-Lbu6Rb3bI_VLcCDPgtJawOOQE22jYu | PASS (conditional): identity holds, but eyes closed t0-t4, open t5-t7. Use slice t5.0-t9.5. Head tilt carries from the selfie. |
+| B11 | Susie_v3_take1 | 1Btm1vTdPp1BlDglnJLi8bsMvoXwwKg3Q | PASS: identity holds, calm expression, eyes to camera. Hand at hair lowers out of frame t1-t3 (natural). Slice t0-t5. Pink confetti square near face at t5. |
+
+Start frames (2048x1152, all PASS — person pixel-faithful, festive sides):
+
+| ID | File | Drive file ID |
+|----|------|---------------|
+| B10 | B10_start.png | 14I1amsWSpNSl5H2YybZou4afEw8mXx-B |
+| B12 | B12_start.png | 1ImKGhRIGGPHG65onYqFm_VGe2a7BP705 |
+| B09 | B09_start.png | 1vmNePeX8l4uNQosZw0t3_P1enwFiX4X5 |
+| B11 | B11_start.png | 16reIsPoEB2eiPkl5MmKMlYZOAse6VZ62 |
+
+Still to do: B10 retries x2 (corrected prompt), B09 take 2 + B11 take 2, P2 first
+takes (B01, B02, B05, B06, B08, B13). B13 needs a photo of Hanny without
+sunglasses from Shawn; if none, keep the sunglasses on consistently.
