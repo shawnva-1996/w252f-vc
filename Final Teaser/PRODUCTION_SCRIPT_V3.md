@@ -2,6 +2,8 @@
 ## FINAL TEASER — VERSION 3
 ### Director's production script & editing rundown
 
+> **LATEST DIRECTOR OVERRIDE — 1 DEC 2026:** The owner has approved a NEW **70-second rough cut** as the current picture/timing baseline. This older 58-second V3 script remains an **archival story, casting and dialogue-intent document**, **NOT** the current timecode authority. P09 **Ate Margie**, P11 **Ate Leizel**, P13 **Mommy Tere**, P14 **ONE three-person shot: Ate Joy (left), Renee male (center), Ate Ana (right)** have all been owner-identified and uploaded to Drive. **The previous statements 'Leizel photo on hold', 'group shot missing', and 'V3 not rendered' are outdated for this 70s owner-approved draft.** See [verified approved 70s media intake](APPROVED_70S_DRAFT_AND_MEDIA_INTAKE_2026-12-01.md) and the [CURRENT CLAUDE EXECUTION HANDOFF](CLAUDE_HANDOFF_EDIT_INSIGHTFACE_V3.md). P04 "Mga Pangga" audio completion is not verified; Claude must check actual recording. No new polished Claude director review has yet been delivered.
+
 **Project name:** Paskong Pinoy Remix — **Final Teaser V3** (NOT "Teaser 3")  
 **Version date:** 15 November 2026  
 **Runtime:** 58 seconds (V2 proof-of-concept measures approximately 58.023 seconds; maximum delivery 60 seconds)  
