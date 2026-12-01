@@ -18,6 +18,8 @@ The measurements below come from the draft's separated vocal stem (Demucs) and f
 - Nothing carries movement across the cut: no match-on-action, no whip, no focus pull.
 - No sound effect or music hit sits under a cut. The draft's per-clip music beds stop and start at every cut, which makes each edit audible.
 
+**d) The cut into the dance montage (owner note, 2 Dec 00:43).** At 30.93 s Ate Susie's warm, tree-lit close-up hard-cuts to a wide, flat, fluorescent phone recording of the event hall. Scale, colour, light and image quality all change in one frame, and the grey "PAST CHRISTMAS HIGHLIGHTS" bar pops on. The audio drops about 15 dB on the way in (−31 → −46 dB RMS) and jumps about 35 dB on the way out into Ate Margie (−11 dB). Fix: the Muse "memory frame" push-in and push-out (M3 in [MUSE_BRIEF_V2_TRANSITIONS_3D.md](MUSE_BRIEF_V2_TRANSITIONS_3D.md)), plus a whoosh and music hit, the archive raised to dialogue level, and an animated label.
+
 ## 2. Dead air (measured)
 
 Speech in the whole 70 s is only **~19 s**. Inside the nine talking shots, the silence before the first word and after the last word adds up to **~29 s**:
@@ -75,7 +77,7 @@ A professional cut keeps about 6–10 frames before a line and 8–12 after, and
    - A **5-second proof** of each new technique before any full render: punch-in, rack-focus, phone zoom-through and the new subtitle timing.
    - One batched `PENDING_UPDATES` list, then render on "go".
 
-### Muse (AI shots; only on the owner's OK, no credits spent yet)
+### Muse (approved by the owner 2 Dec 00:43: "leverage on Muse as much as possible"; full brief in [MUSE_BRIEF_V2_TRANSITIONS_3D.md](MUSE_BRIEF_V2_TRANSITIONS_3D.md))
 - **Bridge clips (1–1.5 s, start/end-frame conditioned).** Generate from the last frame of S01 to the first frame of S02, and likewise for the other Monica joints, so her movement is continuous. Veo/Flow first-and-last-frame mode does this. 9:16, no new people, no text.
 - **Phone-screen push-in POV (2 s).** The camera pushes into her phone, and the screen fills the frame. The editor then composites the real program poster onto the screen, so no AI lettering appears.
 - **CGI transition loops, no people.** A parol light sweep, gold bokeh drift and confetti burst, to be used as transition overlays and behind the end card. Same brief template as the birthday BG loops (§4 of the frontier standard).
