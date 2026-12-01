@@ -2,7 +2,7 @@
 
 ## 2 DEC 2026 — DIRECTOR REVIEW v1 RENDERED (review only, not approved for publishing)
 
-- **Review video:** `Paskong_Pinoy_Remix_Final_Teaser_V3_70s_DIRECTOR_REVIEW_v1.mp4` in Drive [Final Teaser / Director Reviews](https://drive.google.com/drive/folders/1voGFSVnTEJlwrzTipLL-kIeHpdSDUMtY) (file link in the technical QA). The approved 70 s draft is untouched.
+- **Review video:** `Paskong_Pinoy_Remix_Final_Teaser_V3_70s_DIRECTOR_REVIEW_v1.mp4` rendered and verified; its home is Drive [Final Teaser / Director Reviews](https://drive.google.com/drive/folders/1voGFSVnTEJlwrzTipLL-kIeHpdSDUMtY), but the upload is **pending** (the Drive connector caps uploads at 10 MB; see the technical QA). The approved 70 s draft is untouched.
 - **What changed and why (EDL):** [FINAL_TEASER_70S_EDIT_DECISIONS.md](FINAL_TEASER_70S_EDIT_DECISIONS.md)
 - **Shot-by-shot dialogue, defects, rights, P04 shot request:** [FINAL_TEASER_70S_MEDIA_QA.md](FINAL_TEASER_70S_MEDIA_QA.md)
 - **Export and audio verification:** [FINAL_TEASER_70S_TECHNICAL_QA.md](FINAL_TEASER_70S_TECHNICAL_QA.md)
