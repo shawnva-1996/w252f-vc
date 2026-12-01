@@ -1,5 +1,11 @@
 # Working rules for AI assistants
 
+## Video edits: frontier style (Kathryn, 1 Dec 2026; management approval pending)
+
+Every video edit made from this repo meets the standard in
+[`video-standard/FRONTIER_STYLE_W2N4_NOVDEC_BDAY.md`](video-standard/FRONTIER_STYLE_W2N4_NOVDEC_BDAY.md)
+(the "W2 and N4 Nov Dec bday video", review cut v5). Code: `video-standard/pipeline/`.
+
 ## Gemini API: check every model, never get stuck on one (owner rule, 17 Nov 2026)
 
 Applies to **every AI assistant or agent working in this repo** (Claude, Codex, Gemini, Cursor or any other model) and to any
