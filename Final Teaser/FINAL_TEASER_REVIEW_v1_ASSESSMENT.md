@@ -84,7 +84,7 @@ A professional cut keeps about 6–10 frames before a line and 8–12 after, and
 - **P04 "Mga Pangga" retake.** Only if the owner wants the line. The shot request is in [FINAL_TEASER_70S_MEDIA_QA.md](FINAL_TEASER_70S_MEDIA_QA.md).
 
 ### Decisions needed from the owner before v2
-1. Runtime: tight (~50–55 s), or keep 70 s and give the recovered time to the dance and finale?
+1. ~~Runtime~~ **Decided 2 Dec 00:46:** duration is flexible, chosen by what makes the better teaser. Editor target: about 55–60 s (tight dialogue, more time for the dance memory and the finale).
 2. Muse bridge clips and transition loops: yes or no?
 3. Still open from v1: P04 line, rules poster, P14 take, then the Suno 1A score.
 
