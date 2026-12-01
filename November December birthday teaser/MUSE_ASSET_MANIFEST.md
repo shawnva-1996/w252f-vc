@@ -105,6 +105,8 @@ Start frames (2048x1152, all PASS — person pixel-faithful, festive sides):
 | B05 | B05_start.png | 1UbM_rE9vKwlgXtk81MP1m_KlBYXE3Irl |
 | B06 | B06_start.png | 1aThgeUXbOPtS-lN8jV1l6trzvx18FYbY |
 | B08 | B08_start.png | 1uX_tGmJ_WGQCei3MV91FaACE5SLC4yTx |
+| B03 | B03_start.png | 1Qhy4-1Miz1nCxwFEgsQWrYfFJGA12dNY |
+| B04 | B04_start.png | 1KrLXlQ35Dfq_KsDmHZ9g6FRudBTN07NK |
 
 ### Batch 2 (1 Dec 2026) — all 6 PASS by eye
 
@@ -128,6 +130,26 @@ Start frames (2048x1152, all PASS — person pixel-faithful, festive sides):
 | B01 | Naung_v3_take2 | 1jiYyJv22NAA9aQvexO3qGJTUaXk2yEsm | PASS: identity holds, hand at chin with gold watch, gaze to camera from t1. Slice t0-t5. |
 | B13 | Hanny_v3_take2 | 1pDXSqN_OP5Nu37-Uv4ZGB9XaNPk6M3_G | PASS: sunglasses on consistently, smiling more than take 1. Slice t0-t5. One large orange confetti square upper centre at t1, not on her face. |
 
-Still to do: B03 Charie (P3, if quota allows) + B04 Sheinna May (P3, optional)
-first takes; take 2s/3s for any P1/P2 take Claude scores under 0.50. B13 stays a
-sunglasses placeholder unless a no-sunglasses photo turns up.
+### Batch 4 (1 Dec 2026) — all 4 PASS by eye
+
+| ID | Take | Drive file ID | QC note (Muse, by eye) |
+|----|------|---------------|------------------------|
+| B03 | Charie_v3_take1 | 1UHrvEatOCmUarOnh6b5zkO3c36uHklvO | PASS: identity holds t1/t3/t5, wavy light-brown hair, wispy bangs, black dress, gold necklace, gentle smile. Slice t0-t5. |
+| B03 | Charie_v3_take2 | 15z3W-D0OnNqy4A0EbDyduh_TCMXeXdY8 | PASS: identity holds, gentle smile. Slice t0-t5. Slightly more drifting confetti than take 1 (none on her face). |
+| B04 | Sheinna_May_v3_take1 | 1EmtokGyTb_M48Oxf92IKYPjy-qkt0sVu | PASS: identity holds, wide toothy smile, bow headband, caramel-brown top. Slice t0-t5. Background is a festive night market (Santa figures, parols). Pink confetti square near her right cheek at t5, not covering. |
+| B04 | Sheinna_May_v3_take2 | 1CmBDl7v-hQ-mD0yc8dtnKL4xhekqvvJZ | PASS: identity holds, wide smile. Slice t0-t5. Head tilts slightly, frame closer than take 1. |
+
+Background music (1 Dec 2026): "Biyaya Ka!" by chcfilipinofellowship —
+`Biyaya_Ka_background-music.mp3`, Drive file ID
+`1hbJHCJEZKrivnYESJx9kjRkWAjxqkWDy` (104.39 s, 1,197,349 bytes, MP3
+44.1 kHz stereo; extracted from Shawn's screen recording of the Suno player,
+leading 1.38 s of pre-play silence trimmed; no notification sound in the tail).
+Lives in the birthday-song Drive folder alongside the two "God Is Blessing You
+Now" takes, for Claude's compile.
+
+Still to do: take 2s/3s for any P1/P2 take Claude scores under 0.50; take 2s for
+B02/B05/B06/B08 (each has only one take so far). B13 stays a sunglasses
+placeholder unless a no-sunglasses photo turns up. Note (1 Dec ~11:21, from a
+WhatsApp banner in Shawn's screen recording): Paula says Hanny can't make the
+actual day and suggested leaving her out of the video — Shawn's call, not
+acted on.
