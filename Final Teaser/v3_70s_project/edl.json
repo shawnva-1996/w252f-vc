@@ -1,0 +1,259 @@
+{
+ "title": "Paskong Pinoy Remix - Final Teaser V3 - 70s Director Review v1",
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "duration": 70.0,
+ "reference": "APPROVED_DRAFT_70s (Drive 1a1mdDDcQskUbo2YCV_BmY2phJu3cqHLa), timing authority",
+ "sources": {
+  "master": {
+   "file": "master70.mp4",
+   "drive_id": "1a1mdDDcQskUbo2YCV_BmY2phJu3cqHLa",
+   "sha256": "cf32c413f8a1530c8c8bef192710eca69b83261a71d2c6559b4368ebcfd4785a"
+  },
+  "P11": {
+   "file": "P11_leizel.mov",
+   "drive_id": "1HfWpG73UmyXe3OZrHXgtQxqDgWFSjRQl",
+   "sha256": "301a4e5c2555cc5bc72df346a2c7b52a0222eedd2b0269a6c7bdeb299b1a1cc2"
+  },
+  "P13": {
+   "file": "P13_tere.mov",
+   "drive_id": "1U9gcGC6IrOCx8NPc4pXiTQDu-JcNMvGR",
+   "sha256": "975b7bae71570b6d33f86671803a4e6f78bdc3379a0ce9dc8dcc9732a6c62442"
+  },
+  "program": {
+   "file": "program.jpeg",
+   "drive_id": "1E4eXfRAQXBx1AaqWUx0LQU1s3hrgkeF5"
+  },
+  "rules": {
+   "file": "rules.jpeg",
+   "drive_id": "1MGcz1yPqZmqrmLkqxZc-mPuAz7zqv_SO"
+  }
+ },
+ "shots": [
+  {
+   "id": "S01",
+   "story": "P01 Monica greeting",
+   "src": "master",
+   "in": 0.0,
+   "out": 6.933,
+   "at": 0.0
+  },
+  {
+   "id": "S02",
+   "story": "P02 Monica reacts",
+   "src": "master",
+   "in": 6.933,
+   "out": 14.967,
+   "at": 6.933
+  },
+  {
+   "id": "S03",
+   "story": "Phone shows past event",
+   "src": "master",
+   "in": 14.967,
+   "out": 17.267,
+   "at": 14.967
+  },
+  {
+   "id": "S04",
+   "story": "Event reveal: program",
+   "src": "program",
+   "still": true,
+   "at": 17.267,
+   "dur": 3.133,
+   "push": [
+    1.0,
+    1.06
+   ],
+   "flash_in": true
+  },
+  {
+   "id": "S05",
+   "story": "P03 Jessa",
+   "src": "master",
+   "in": 20.4,
+   "out": 24.967,
+   "at": 20.4
+  },
+  {
+   "id": "S06",
+   "story": "P04 Susie (Besh take, flagged)",
+   "src": "master",
+   "in": 24.967,
+   "out": 30.933,
+   "at": 24.967
+  },
+  {
+   "id": "S07",
+   "story": "P06-08 past dance archive A",
+   "src": "master",
+   "in": 30.933,
+   "out": 33.733,
+   "at": 30.933,
+   "archive": true
+  },
+  {
+   "id": "S08",
+   "story": "P06-08 past dance archive B",
+   "src": "master",
+   "in": 33.733,
+   "out": 35.933,
+   "at": 33.733,
+   "archive": true
+  },
+  {
+   "id": "S09",
+   "story": "P09 Ate Margie",
+   "src": "master",
+   "in": 35.933,
+   "out": 39.267,
+   "at": 35.933
+  },
+  {
+   "id": "S10",
+   "story": "P10 Monica 'Of course'",
+   "src": "master",
+   "in": 39.267,
+   "out": 43.4,
+   "at": 39.267
+  },
+  {
+   "id": "S11",
+   "story": "P11 Ate Leizel (NEW clip D)",
+   "src": "P11",
+   "in": 0.9,
+   "out": 4.933,
+   "at": 43.4,
+   "replaces": "master 43.400-47.433 (different, unconfirmed face)"
+  },
+  {
+   "id": "S12",
+   "story": "Rules insert",
+   "src": "rules",
+   "still": true,
+   "at": 47.433,
+   "dur": 4.3,
+   "push": [
+    1.0,
+    1.07
+   ]
+  },
+  {
+   "id": "S13",
+   "story": "P12 Monica 'Walang problema'",
+   "src": "master",
+   "in": 51.733,
+   "out": 55.8,
+   "at": 51.733
+  },
+  {
+   "id": "S14",
+   "story": "P13 Mommy Tere (source, extended)",
+   "src": "P13",
+   "in": 0.042,
+   "out": 6.142,
+   "at": 55.8,
+   "note": "same frames the master used (src 0.04-4.33) plus 1.73 s more, so P14 can open after its letterbox zoom-in"
+  },
+  {
+   "id": "S15",
+   "story": "P14 Ate Joy, Renee, Ate Ana",
+   "src": "master",
+   "in": 61.9,
+   "out": 65.133,
+   "at": 61.9,
+   "note": "draft 60.17-61.9 was a letterboxed zoom-in: trimmed; 1.06 scale hides the last 2.6% bars; 'See' starts 61.9",
+   "zoom": 1.06
+  },
+  {
+   "id": "S16",
+   "story": "Closing event card",
+   "src": "program",
+   "still": true,
+   "at": 65.133,
+   "dur": 4.867,
+   "push": [
+    1.04,
+    1.0
+   ],
+   "fade_out": 1.4
+  }
+ ],
+ "dissolve_frames": {
+  "S03>S04": 0,
+  "S04>S05": 6,
+  "S06>S07": 4,
+  "S08>S09": 6,
+  "S10>S11": 4,
+  "S11>S12": 6,
+  "S12>S13": 6,
+  "S15>S16": 8
+ },
+ "labels": [
+  {
+   "text": "PAST CHRISTMAS HIGHLIGHTS",
+   "from": 30.933,
+   "to": 35.933
+  }
+ ],
+ "captions": [
+  {
+   "text": "Merry Christmas sa inyo, | miss na miss ko na kayo.",
+   "from": 2.05,
+   "to": 5.5
+  },
+  {
+   "text": "Ang saya naman dito!",
+   "from": 9.4,
+   "to": 12.1
+  },
+  {
+   "text": "Gusto mo bang sumali?",
+   "from": 22.3,
+   "to": 23.5
+  },
+  {
+   "text": "Besh, sumali na kayo!",
+   "from": 26.4,
+   "to": 28.4
+  },
+  {
+   "text": "Sama ka sa amin?",
+   "from": 36.05,
+   "to": 37.4
+  },
+  {
+   "text": "Of course, siyempre!",
+   "from": 41.25,
+   "to": 43.1
+  },
+  {
+   "text": "Walang problema, | madali lang 'yan!",
+   "from": 52.7,
+   "to": 54.95
+  },
+  {
+   "text": "Tara na sa | *Paskong Pinoy Remix!*",
+   "from": 57.05,
+   "to": 59.4
+  },
+  {
+   "text": "See you there!",
+   "from": 61.88,
+   "to": 63.1
+  },
+  {
+   "text": "See you there!",
+   "from": 63.42,
+   "to": 64.95
+  }
+ ],
+ "grade": {
+  "warmth": 0.06,
+  "saturation": 1.08,
+  "contrast": 1.04,
+  "bloom": 0.1,
+  "grain": 3.0
+ }
+}

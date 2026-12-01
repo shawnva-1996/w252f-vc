@@ -1,5 +1,14 @@
 # Paskong Pinoy Remix — Final Teaser
 
+## 2 DEC 2026 — DIRECTOR REVIEW v1 RENDERED (review only, not approved for publishing)
+
+- **Review video:** `Paskong_Pinoy_Remix_Final_Teaser_V3_70s_DIRECTOR_REVIEW_v1.mp4` in Drive [Final Teaser / Director Reviews](https://drive.google.com/drive/folders/1voGFSVnTEJlwrzTipLL-kIeHpdSDUMtY) (file link in the technical QA). The approved 70 s draft is untouched.
+- **What changed and why (EDL):** [FINAL_TEASER_70S_EDIT_DECISIONS.md](FINAL_TEASER_70S_EDIT_DECISIONS.md)
+- **Shot-by-shot dialogue, defects, rights, P04 shot request:** [FINAL_TEASER_70S_MEDIA_QA.md](FINAL_TEASER_70S_MEDIA_QA.md)
+- **Export and audio verification:** [FINAL_TEASER_70S_TECHNICAL_QA.md](FINAL_TEASER_70S_TECHNICAL_QA.md)
+- **Editable project (edl.json, render.py, mix.py):** [v3_70s_project/](v3_70s_project/)
+- **Open owner decisions:** P04 "Besh" vs a new "Mga Pangga" take (none exists in Drive); rules poster (new Contest Rules vs draft's Gentle Reminder); P14 take (draft vs clip B with brand logos); Suno 1A score + licence after the storyline is final.
+
 ## CURRENT CLAUDE POST-PRODUCTION AUTHORITY — 1 DECEMBER 2026
 
 **Current deliverable:** refine the owner's **APPROVED 70-SECOND DRAFT** using the four **owner-labeled + Drive-verified** clips (P09 Ate Margie, P11 Ate Leizel, P13 Mommy Tere, P14 Ate Joy / Renee / Ate Ana). **No new generation is required for those roles.** Use the **[current Claude execution handoff](CLAUDE_HANDOFF_EDIT_INSIGHTFACE_V3.md)** as the operative edit, QC and delivery instruction. The [70s approved asset intake / Drive ledger](APPROVED_70S_DRAFT_AND_MEDIA_INTAKE_2026-12-01.md) is the factual source inventory.
