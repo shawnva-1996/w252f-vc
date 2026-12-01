@@ -1,5 +1,13 @@
 # Paskong Pinoy Remix — Final Teaser
 
+## 1 DEC 2026 — APPROVED 70S REFERENCE + NEW CLIPS PENDING LABELS
+
+**CURRENT PROJECT TIMING AUTHORITY:** Owner says the **newest 1:10 (70-second) uploaded rough cut is the latest APPROVED DRAFT**. This supersedes the old 58-second V2/V3 plan for cut duration. Keep V3 actor/dialogue creative intent only where consistent with actual owner-confirmed media. Full authoritative intake and birthday-frontier QC bar: **[Approved 70s draft & media intake](APPROVED_70S_DRAFT_AND_MEDIA_INTAKE_2026-12-01.md)**.
+
+**Four new portrait MOV clips A–D have been visually inspected but not labeled by owner.** Do not guess actor names or claim they are uploaded to Drive. Drive destination now exists: [W252F Media Team / Final Teaser / Labeled Source Clips](https://drive.google.com/drive/folders/1cCUWWyxb86dOLEd9glfu5hibWLi8BVqV). Upon owner confirmation of A, B-left/center/right, C and D, upload renamed sources, verify metadata, update their shot mapping and handoffs.
+
+**Muse AND Claude each have Gemini API keys**, per owner; use only via their own secured environments, never put secrets in GitHub. The 13 W252F birthday approved 720p/24fps source clips and documented 1080p/30fps compilation standard are the minimum QC bar, transposed to a **1080×1920 30fps portrait** final teaser export. The birthday compiled master itself was not verified. User permits an instrumental Suno soundtrack for internal editing; specific take and public-use rights are still to be cleared.
+
 ## CURRENT PRODUCTION PIPELINE — 2026-12-01
 
 **ChatGPT directs → Muse generates consented missing AI video → Claude stitches and optionally performs appropriately licensed InsightFace face-consistency correction on approved AI clips → owner reviews.** Media stays in Google Drive; production docs and code stay in GitHub.
