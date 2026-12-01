@@ -1,0 +1,424 @@
+[
+ {
+  "script": "Merry Christmas sa inyo, miss na miss ko na kayo.",
+  "win": [
+   1.6,
+   6.2
+  ],
+  "words": [
+   {
+    "w": "Merry",
+    "s": 2.12,
+    "e": 2.46,
+    "p": 0.89,
+    "check": false
+   },
+   {
+    "w": "Christmas",
+    "s": 2.46,
+    "e": 2.98,
+    "p": 0.96,
+    "check": false
+   },
+   {
+    "w": "sa",
+    "s": 2.98,
+    "e": 3.26,
+    "p": 0.94,
+    "check": false
+   },
+   {
+    "w": "inyo,",
+    "s": 3.26,
+    "e": 4.06,
+    "p": 0.99,
+    "check": false
+   },
+   {
+    "w": "miss",
+    "s": 4.34,
+    "e": 4.44,
+    "p": 0.71,
+    "check": false
+   },
+   {
+    "w": "na",
+    "s": 4.44,
+    "e": 4.58,
+    "p": 0.96,
+    "check": false
+   },
+   {
+    "w": "miss",
+    "s": 4.58,
+    "e": 4.82,
+    "p": 0.96,
+    "check": false
+   },
+   {
+    "w": "ko",
+    "s": 4.82,
+    "e": 4.94,
+    "p": 0.99,
+    "check": false
+   },
+   {
+    "w": "na",
+    "s": 4.94,
+    "e": 5.1,
+    "p": 0.98,
+    "check": false
+   },
+   {
+    "w": "kayo.",
+    "s": 5.1,
+    "e": 5.54,
+    "p": 0.99,
+    "check": false
+   }
+  ],
+  "onset": 2.12,
+  "offset": 5.43
+ },
+ {
+  "script": "Ang saya naman dito!",
+  "win": [
+   9.0,
+   12.6
+  ],
+  "words": [
+   {
+    "w": "Ang",
+    "s": 9.46,
+    "e": 10.74,
+    "p": 0.56,
+    "check": true
+   },
+   {
+    "w": "saya",
+    "s": 10.74,
+    "e": 11.04,
+    "p": 0.08,
+    "check": true
+   },
+   {
+    "w": "naman",
+    "s": 11.04,
+    "e": 11.4,
+    "p": 0.99,
+    "check": false
+   },
+   {
+    "w": "dito!",
+    "s": 11.4,
+    "e": 11.9,
+    "p": 1.0,
+    "check": false
+   }
+  ],
+  "onset": 9.46,
+  "offset": 12.03,
+  "note": "Low-confidence split: energy runs 9.49-10.04, 10.59-11.57, 11.68-12.03. Confirm 'Ang saya' vs 'naman dito' boundary by ear on the 5 s proof."
+ },
+ {
+  "script": "Gusto mo bang sumali?",
+  "win": [
+   21.9,
+   24.0
+  ],
+  "words": [
+   {
+    "w": "Gusto",
+    "s": 22.33,
+    "e": 22.7,
+    "p": 0.98,
+    "check": false
+   },
+   {
+    "w": "mo",
+    "s": 22.7,
+    "e": 22.8,
+    "p": 0.97,
+    "check": false
+   },
+   {
+    "w": "bang",
+    "s": 22.8,
+    "e": 22.94,
+    "p": 0.98,
+    "check": false
+   },
+   {
+    "w": "sumali?",
+    "s": 22.94,
+    "e": 23.4,
+    "p": 0.89,
+    "check": false
+   }
+  ],
+  "onset": 22.33,
+  "offset": 23.43
+ },
+ {
+  "script": "Besh, sumali na kayo!",
+  "win": [
+   26.0,
+   28.8
+  ],
+  "words": [
+   {
+    "w": "Besh,",
+    "s": 26.46,
+    "e": 27.28,
+    "p": 0.83,
+    "check": false
+   },
+   {
+    "w": "sumali",
+    "s": 27.34,
+    "e": 27.74,
+    "p": 0.93,
+    "check": false
+   },
+   {
+    "w": "na",
+    "s": 27.74,
+    "e": 27.92,
+    "p": 0.98,
+    "check": false
+   },
+   {
+    "w": "kayo!",
+    "s": 27.92,
+    "e": 28.48,
+    "p": 0.99,
+    "check": false
+   }
+  ],
+  "onset": 26.46,
+  "offset": 28.79
+ },
+ {
+  "script": "Sama ka sa amin?",
+  "win": [
+   35.8,
+   37.5
+  ],
+  "words": [
+   {
+    "w": "Sama",
+    "s": 36.14,
+    "e": 36.44,
+    "p": 0.78,
+    "check": false
+   },
+   {
+    "w": "ka",
+    "s": 36.44,
+    "e": 36.6,
+    "p": 0.99,
+    "check": false
+   },
+   {
+    "w": "sa",
+    "s": 36.6,
+    "e": 36.76,
+    "p": 1.0,
+    "check": false
+   },
+   {
+    "w": "amin?",
+    "s": 36.76,
+    "e": 37.12,
+    "p": 0.92,
+    "check": false
+   }
+  ],
+  "onset": 36.14,
+  "offset": 37.05
+ },
+ {
+  "script": "Of course, siyempre!",
+  "win": [
+   40.9,
+   43.4
+  ],
+  "words": [
+   {
+    "w": "Of",
+    "s": 41.34,
+    "e": 41.68,
+    "p": 0.8,
+    "check": false
+   },
+   {
+    "w": "course,",
+    "s": 41.68,
+    "e": 42.16,
+    "p": 0.95,
+    "check": false
+   },
+   {
+    "w": "siyempre!",
+    "s": 42.32,
+    "e": 42.9,
+    "p": 0.78,
+    "check": false
+   }
+  ],
+  "onset": 41.34,
+  "offset": 43.35
+ },
+ {
+  "script": "Walang problema, madali lang 'yan!",
+  "win": [
+   52.3,
+   55.3
+  ],
+  "words": [
+   {
+    "w": "Walang",
+    "s": 52.78,
+    "e": 53.14,
+    "p": 0.95,
+    "check": false
+   },
+   {
+    "w": "problema,",
+    "s": 53.14,
+    "e": 53.6,
+    "p": 0.99,
+    "check": false
+   },
+   {
+    "w": "madali",
+    "s": 53.96,
+    "e": 54.28,
+    "p": 0.98,
+    "check": false
+   },
+   {
+    "w": "lang",
+    "s": 54.28,
+    "e": 54.46,
+    "p": 1.0,
+    "check": false
+   },
+   {
+    "w": "yan!",
+    "s": 54.46,
+    "e": 54.84,
+    "p": 0.71,
+    "check": false
+   }
+  ],
+  "onset": 52.78,
+  "offset": 54.9
+ },
+ {
+  "script": "Tara na sa Paskong Pinoy Remix!",
+  "win": [
+   56.7,
+   59.6
+  ],
+  "words": [
+   {
+    "w": "Tara",
+    "s": 57.12,
+    "e": 57.34,
+    "p": 0.87,
+    "check": false
+   },
+   {
+    "w": "na",
+    "s": 57.34,
+    "e": 57.66,
+    "p": 0.98,
+    "check": false
+   },
+   {
+    "w": "sa",
+    "s": 57.66,
+    "e": 57.88,
+    "p": 0.69,
+    "check": false
+   },
+   {
+    "w": "Paskong",
+    "s": 57.88,
+    "e": 58.4,
+    "p": 0.94,
+    "check": false
+   },
+   {
+    "w": "Pinoy",
+    "s": 58.4,
+    "e": 58.88,
+    "p": 0.99,
+    "check": false
+   },
+   {
+    "w": "Remix!",
+    "s": 58.88,
+    "e": 59.48,
+    "p": 0.82,
+    "check": false
+   }
+  ],
+  "onset": 57.12,
+  "offset": 59.46
+ },
+ {
+  "script": "See you there! See you there!",
+  "win": [
+   61.6,
+   65.1
+  ],
+  "words": [
+   {
+    "w": "See",
+    "s": 61.99,
+    "e": 62.38,
+    "p": 0.92,
+    "check": false
+   },
+   {
+    "w": "you",
+    "s": 62.38,
+    "e": 62.58,
+    "p": 0.98,
+    "check": false
+   },
+   {
+    "w": "there!",
+    "s": 62.58,
+    "e": 63.12,
+    "p": 1.0,
+    "check": false
+   },
+   {
+    "w": "See",
+    "s": 63.4,
+    "e": 63.62,
+    "p": 0.65,
+    "check": false
+   },
+   {
+    "w": "you",
+    "s": 63.62,
+    "e": 63.84,
+    "p": 1.0,
+    "check": false
+   },
+   {
+    "w": "there!",
+    "s": 63.84,
+    "e": 64.28,
+    "p": 1.0,
+    "check": false
+   }
+  ],
+  "onset": 61.99,
+  "offset": 64.84
+ }
+]
