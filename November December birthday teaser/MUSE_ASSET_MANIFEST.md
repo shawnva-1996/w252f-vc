@@ -99,7 +99,19 @@ Start frames (2048x1152, all PASS — person pixel-faithful, festive sides):
 | B12 | B12_start.png | 1ImKGhRIGGPHG65onYqFm_VGe2a7BP705 |
 | B09 | B09_start.png | 1vmNePeX8l4uNQosZw0t3_P1enwFiX4X5 |
 | B11 | B11_start.png | 16reIsPoEB2eiPkl5MmKMlYZOAse6VZ62 |
+| B13 | B13_start.png | 1VVepM4h9bxXRzwcz7iObYjsxEuX0q2y3 |
+| B01 | B01_start.png | 1xVNpKb6DhoAK5NZdSG_leY87jLpOQDRG |
 
-Still to do: B10 retries x2 (corrected prompt), B09 take 2 + B11 take 2, P2 first
-takes (B01, B02, B05, B06, B08, B13). B13 needs a photo of Hanny without
-sunglasses from Shawn; if none, keep the sunglasses on consistently.
+### Batch 2 (1 Dec 2026) — all 6 PASS by eye
+
+| ID | Take | Drive file ID | QC note (Muse, by eye) |
+|----|------|---------------|------------------------|
+| B13 | Hanny_v3_take1 (PLACEHOLDER) | 1LJvuB7Ks2_n2SY6q7igbY2NtydHMZYEh | PASS: sunglasses on consistently, identity holds. Slice t0-t5. Built from the Drive photo Shawn confirmed is Hanny (1 Dec ~11:05). |
+| B10 | Doc_Bing_v3_take3 | 1z9o-JaHBQmxgMWUbzN-kGaskhaCFFx3H | PASS: corrected prompt worked — dark brown hair (NOT red), face reads as Doc Bing. Slice t0-t5. |
+| B10 | Doc_Bing_v3_take4 | 1KJ8bQEENBcje6pwYpPOTGGTv1JeNMFaf | PASS: dark brown hair, face reads as Doc Bing. Slice t0-t5. Busier red background; white statue-like object at right edge at t1. |
+| B09 | Catherine_v3_take2 | 17zTuQQyqaF0PYkzK15V5_6jSqW3F4J8v | PASS (conditional): eyes closed at t1, open from ~t2. Use slice t2-t7. Model added red lanterns among the parols. |
+| B11 | Susie_v3_take2 | 1KGzy9Epe9UNPvP3j1bk0_LghlGAHA_nB | PASS: identity holds, calm, hand lowers out of frame. Slice t0-t5. Background became a restaurant booth interior. |
+| B01 | Naung_v3_take1 | 144NslIuys0it9bBXgay5VGtjfchDkVzY | PASS: identity holds, hand at chin with gold watch kept, gaze moves from side to camera. Slice t0-t5. |
+
+Still to do: P2 first takes B02, B05, B06, B08 (+ B01 take 2, B13 take 2 next
+message). B13 stays a sunglasses placeholder unless a no-sunglasses photo turns up.
