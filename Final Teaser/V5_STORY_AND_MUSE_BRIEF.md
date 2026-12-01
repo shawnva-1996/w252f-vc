@@ -18,7 +18,9 @@ This replaces the matching parts of [PRODUCTION_SCRIPT_V4_v2_CUT.md](PRODUCTION_
 - The end card keeps the poster on the M7 parol arch. No border is needed there, because it is already a frame.
 - The source file is in project files (`w252f/final-teaser-v2-design/`) and stays out of this public repo.
 
-## 2. No word is ever cut (hard rule)
+## 2. Dialogue flows like a show: overlapping cuts, and no word is ever cut (owner, 2 Dec 07:11)
+- **Overlapping cuts are the default at every speaker change.** The next person's voice starts 4–8 frames *before* the picture cuts to them (J-cut), or the last words of a line carry over the next picture (L-cut). The conversation runs on without gaps, like a TV show: Jessa → Susie, Susie → the phone, Margie → Monica, Monica → Tere, Tere → the trio.
+- The overlap moves only the picture cut. The audio of every line stays whole from its first to its last syllable.
 - Every in and out point comes from the word timings measured on the clean vocal stem ([caption_words_aligned.json](v2_project/caption_words_aligned.json)).
 - A cut sits at least 8 frames before a line's first word and 10 frames after its last syllable.
 - An overlapping (J or L) cut may carry a voice across the cut. It never cuts through a word.
@@ -35,8 +37,8 @@ This replaces the matching parts of [PRODUCTION_SCRIPT_V4_v2_CUT.md](PRODUCTION_
 |---|---|---|---|
 | H1 | Ate Susie finishes "Mga Pangga, sumali na kayo!" and **turns her phone toward the camera**, grinning | 1.5 s | **NEW: Flow/Muse N1** |
 | H2 | The phone screen fills the frame; the real dance plays (M2-style push on the green screen) | 1.0 s | Muse M2 + archive |
-| H3 | Three quick beats on the drum hits: the Santa group, the stage dance, then a **triptych** (three moments side by side, sample B2) | 3.0 s | Archive 0.5–1.5, 43.4–44.4, triptych |
-| H4 | The peak: the crowd on its feet with arms up, with the label "PAST CHRISTMAS HIGHLIGHTS" punching in on the beat | 1.5 s | Archive 79.0–80.5 |
+| H3 | Three quick beats on the drum hits: the Santa group, the stage dance, then a **triptych** (three moments side by side, like sample B2 but without the label) | 3.0 s | Archive 0.5–1.5, 43.4–44.4, triptych |
+| H4 | The peak: the crowd on its feet with arms up, **no on-screen label** (owner, 2 Dec 07:11) | 1.5 s | Archive 79.0–80.5 |
 | H5 | **Reaction payoff:** Monica on the sofa, laughing and dancing along in her seat | 2.0 s | **NEW: Flow/Muse N2** |
 
 That leads straight into Margie: "Sama ka sa amin?" Then Monica: "Of course, siyempre!" The dance plays under the score only, and the archive audio stays muted.
@@ -72,7 +74,7 @@ That leads straight into Margie: "Sama ka sa amin?" Then Monica: "Of course, siy
   - A face-in-caption-zone check.
   - A listen on a phone speaker.
 
-## 6. Muse brief: new footage (Muse video, or Google Flow through Muse's cloud browser)
+## 6. Muse brief: new footage (the full handoff is in [MUSE_HANDOFF_V5.md](MUSE_HANDOFF_V5.md)) (Muse video, or Google Flow through Muse's cloud browser)
 Rules as in [MUSE_BRIEF_V2_TRANSITIONS_3D.md](MUSE_BRIEF_V2_TRANSITIONS_3D.md):
 - 9:16 at 1080×1920 (or 720×1280 upscaled), 24 or 30 fps, one take, no cuts.
 - No new people, no on-screen text, **no new dialogue**: room tone or a natural laugh only.
