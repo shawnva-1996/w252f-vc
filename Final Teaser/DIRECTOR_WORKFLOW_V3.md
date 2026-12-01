@@ -1,6 +1,8 @@
 # Director's Workflow — FINAL TEASER V3
 **Coordinator / director: ChatGPT.** **Muse: generate/review missing AI video.** **Claude: edit/stitch, grade, music, graphics, optional properly licensed InsightFace corrections.** **Google Drive: source + deliverables.** **GitHub: immutable directions, code and shot manifest.** Updated 2026-12-01.
 
+> **LATEST OVERRIDE — 2026-12-01:** Read [APPROVED_70S_DRAFT_AND_MEDIA_INTAKE_2026-12-01.md](APPROVED_70S_DRAFT_AND_MEDIA_INTAKE_2026-12-01.md) FIRST. The owner explicitly approves the latest **70-second** uploaded cut as the current draft; it supersedes this document's older 58s runtime assumption. Four new MOV files A–D await owner identification and upload. Muse and Claude have Gemini API keys, and both must follow the **W252F birthday approved clips' frontier-grade QA bar**. Do not claim a face by visual inference. No face swapping without person consent and model rights. Keep this V3 document for scene history and intent, not as the current duration authority.
+
 ## Production authority and versions
 - Current casting/script is **Final Teaser V3** ([PRODUCTION_SCRIPT_V3.md](PRODUCTION_SCRIPT_V3.md)), not V2.
 - Latest owner-uploaded rough video is **70 seconds**; the V3 written rundown still says **58 seconds**. Keep both as references, log and propose reconciliation rather than guessing which to discard.
