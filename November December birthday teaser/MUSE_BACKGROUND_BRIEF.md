@@ -30,3 +30,22 @@ The celebrants keep their own clip backgrounds. On 1 Dec at 4:15 pm Kathryn deci
 ## Context
 - All 13 celebrant clips are now face-swapped and approved for the review cut. This brief is only about backgrounds.
 - Shawn approves before any final render.
+
+---
+
+# Round 2: BG4 and BG5 (Kathryn, 1 Dec 2026 5:30 pm)
+
+BG1–BG3 arrived and are in review cut v4. They passed the checks: 10 s, 720p, no people, no text, and the edit reads well over them.
+
+Kathryn now wants the last **hand-drawn** backgrounds replaced with AI-generated CGI. Make two more loops, with the same rules as above: no people, no text, no logos, calm darker centre, 16:9, 10 s, smooth camera.
+
+| ID | Scene | Replaces | Used for | Length |
+|---|---|---|---|---|
+| BG4 | Cinematic CGI celebration burst. Golden light rays explode outward from the centre. A shower of colourful confetti and streamers falls through the frame, with gold sparkles and warm bokeh. Rich red, gold, magenta and teal, Filipino fiesta palette. The centre must stay slightly darker, because a big "HAPPY BIRTHDAY!" title sits on top. | Claude's drawn rotating sunburst | "HAPPY BIRTHDAY" burst (23.3–27.5 s) | 10 s (only about 4 s is used) |
+| BG5 | Warm, cosy CGI Christmas still life with a slow push-in. Seen from slightly above, a soft cream or kraft-paper surface (like a table or a big planner page) is softly lit. Around the edges only: pine sprigs, a small capiz parol, gold ribbon, fairy lights and a few gift boxes. The **centre 70% must be plain, light and empty**, because a November–December calendar grid with the celebrants' photos sits on top of it. The overall tone stays light, cream to warm beige, not dark. | Claude's flat cream page | Calendar scene (79.9–88 s) | 10 s |
+
+## Delivery for round 2
+- Drive "W252F Birthday Teaser — Muse outputs" / `backgrounds/` as `BG4_take1.mp4` and `BG5_take1.mp4`.
+- **Keep each file under 10 MB**, for example 1280x720 at a moderate bitrate. Claude's Drive connector can't download anything bigger. If a file has to be bigger, set it to "Anyone with the link can view".
+- Priority: BG5 first, because the cream page is the most obviously hand-drawn scene. BG4 second.
+- One take each, and a second only if one fails the checks. Log each file in `MUSE_ASSET_MANIFEST.md` with: prompt, tool and model, credits used, and resolution.
