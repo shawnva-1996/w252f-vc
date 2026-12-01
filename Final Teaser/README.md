@@ -1,6 +1,8 @@
 # Paskong Pinoy Remix — Final Teaser
 
-## 2 DEC 2026 — DIRECTOR REVIEW v1 RENDERED (review only, not approved for publishing)
+## 2 DEC 2026 — DIRECTOR REVIEW v1: REJECTED BY OWNER (below the birthday-video bar)
+
+**Owner verdict 00:38 Manila:** jarring cuts (Monica jump cuts), too much dead air, subtitles out of sync. No render work until the v2 plan is agreed: **[assessment and v2 plan](FINAL_TEASER_REVIEW_v1_ASSESSMENT.md)**.
 
 - **Review video:** `Paskong_Pinoy_Remix_Final_Teaser_V3_70s_DIRECTOR_REVIEW_v1.mp4` rendered and verified; its home is Drive [Final Teaser / Director Reviews](https://drive.google.com/drive/folders/1voGFSVnTEJlwrzTipLL-kIeHpdSDUMtY), but the upload is **pending** (the Drive connector caps uploads at 10 MB; see the technical QA). The approved 70 s draft is untouched.
 - **What changed and why (EDL):** [FINAL_TEASER_70S_EDIT_DECISIONS.md](FINAL_TEASER_70S_EDIT_DECISIONS.md)
