@@ -1,6 +1,8 @@
 # Director's Workflow — FINAL TEASER V3
 **Coordinator / director: ChatGPT.** **Muse: generate/review missing AI video.** **Claude: edit/stitch, grade, music, graphics, optional properly licensed InsightFace corrections.** **Google Drive: source + deliverables.** **GitHub: immutable directions, code and shot manifest.** Updated 2026-12-01.
 
+> **LATEST VERIFIED SOURCES — 2026-12-01:** Owner has labeled all four short films: A=Tere P13, B=Ate Joy (left)/Renee (center)/Ate Ana (right) P14, C=Ate Margie P09, D=Ate Leizel P11. Originals and the approved 70s draft were uploaded to the correct W252F Media Team / Final Teaser Google Drive folders, with IDs recorded in [intake file](APPROVED_70S_DRAFT_AND_MEDIA_INTAKE_2026-12-01.md). Muse should NOT regenerate these roles without a demonstrated QA failure and separate authorization; Claude can proceed to 70s shot mapping and post, with dialogue QA before final release. 58-second timing is historical.
+
 > **LATEST OVERRIDE — 2026-12-01:** Read [APPROVED_70S_DRAFT_AND_MEDIA_INTAKE_2026-12-01.md](APPROVED_70S_DRAFT_AND_MEDIA_INTAKE_2026-12-01.md) FIRST. The owner explicitly approves the latest **70-second** uploaded cut as the current draft; it supersedes this document's older 58s runtime assumption. Four new MOV files A–D await owner identification and upload. Muse and Claude have Gemini API keys, and both must follow the **W252F birthday approved clips' frontier-grade QA bar**. Do not claim a face by visual inference. No face swapping without person consent and model rights. Keep this V3 document for scene history and intent, not as the current duration authority.
 
 ## Production authority and versions
