@@ -44,15 +44,28 @@ The new display rule:
 | 14 | Trio S15 | 61.9 → 65.13 | 3.2 s | M6 confetti on the last "See you there!" |
 | 15 | End card on the M7 background | still | 3.5–4 s | Fade on the final chord |
 
-**Total with the draft's own material: about 45–48 s.** The talking shots are now tight, so the remaining length depends on the dance archive and the end card.
+**Total: about 52–55 s** with the full archive (see below). The talking shots are now tight, so the remaining length depends on the dance archive and the end card.
 
-## Gap: the full dance archive
-- The draft contains only **5 s** of the past-event dance.
-- The original file, `sa_dance_past_vids.mp4`, is linked in the handoff as Drive `1dx3IawJIjKxQ61XdyHBTm2u23tjTSLuW`. That link now returns **404**, and a Drive search finds no copy.
-- The V3 script used three windows from it (43–46 s, 59–62 s and 69–74 s), about 11 s in total.
-- With that file, the dance memory can run 9–11 s on the beat, which brings the teaser to **about 55 s**.
-- Without it, the best cut is about 47 s.
-- **Ask the owner:** re-share the archive file.
+## Dance archive: full source found (2 Dec 01:05)
+The owner re-shared the archive through OneDrive. `Messenger_creation_1077076772037790.mp4` (368×656, 30 fps, 149.8 s, SHA-256 `0be2baf20b3ca7bd…`) is `sa_dance_past_vids.mp4`: the draft's two archive takes match it frame for frame at **43.4 s** and **60.0 s**.
+- The file is kept off this public repo.
+- The share also holds three landscape clips from another Christmas party and one clip with burned-in text. They are not used.
+- From 2:15 on, the file contains photos with "CHAMPION" signs. They are not used.
+
+**v2 dance memory, about 10 s, cut on the beat.** Footage is unaltered apart from the vertical reframe and the frame composite.
+
+| Beat | Source window | Content | Motion |
+|---|---|---|---|
+| A1 | 0.5–3.0 | The whole group in red-and-white Santa outfits on stage | High (camera settling) |
+| A2 | 43.4–45.9 | Stage dance, as in the draft | Medium |
+| A3 | 60.0–62.5 | Red-outfit dancers, as in the draft | Medium |
+| A4 | 79.0–81.5 | The audience on its feet with arms up, the peak | High |
+
+**New runtime estimate: about 52–55 s.**
+- The tight dialogue takes about 40 s.
+- The dance memory takes about 10 s.
+- The Muse in and out transitions take about 2 s.
+- The end card on the M7 background takes about 3.5 s.
 
 ## Audio
 - Per the V3 script, the archive's own audio is muted unless it is cleared; the Suno 1A bed carries the dance.
