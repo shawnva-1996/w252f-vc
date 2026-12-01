@@ -1,6 +1,8 @@
 # MUSE HANDOFF — FINAL TEASER V3
 ## AI-shot production | Director: ChatGPT | Operator: Muse | Editor: Claude
 
+> **ASSET STATUS UPDATED — 2026-12-01:** A–D were identified by owner and uploaded to [Labeled Source Clips](https://drive.google.com/drive/folders/1cCUWWyxb86dOLEd9glfu5hibWLi8BVqV): **A P13 Tere**, **B P14 Ate Joy (left) + Renee (male center) + Ate Ana (right)**, **C P09 Ate Margie**, **D P11 Ate Leizel**. The **70-second approved master is in [Approved Drafts](https://drive.google.com/file/d/1a1mdDDcQskUbo2YCV_BmY2phJu3cqHLa/view)**. These clips replace old "missing/hold" assumptions for P09/P11/P13/P14. Audit exact spoken lines and image quality before any generation. Don't spend credits regenerating them merely because of previous pending-state descriptions. See [verified intake and URLs](APPROVED_70S_DRAFT_AND_MEDIA_INTAKE_2026-12-01.md).
+
 > **LATEST OVERRIDE — 2026-12-01:** Follow [APPROVED_70S_DRAFT_AND_MEDIA_INTAKE_2026-12-01.md](APPROVED_70S_DRAFT_AND_MEDIA_INTAKE_2026-12-01.md) as the current production authority. **70s is now approved draft runtime.** Four new short MOVs A–D have arrived and await owner names; first inspect them and the 70s cut, then identify *actual* gaps. There are now Leizel portrait candidates and a trio reference image in the connected W252F Media Team / teaser 3 Drive folder; do NOT continue treating them as unfindable. Muse has Gemini API keys, per owner, but never put tokens in GitHub. W252F birthday video QC is baseline for quality. No extra generation until confirmed need, faces, permission, and credits.
 
 **Last production workflow decision:** 2026-12-01.
