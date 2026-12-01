@@ -17,7 +17,7 @@ M3 (the picture frame) is no longer used.
 
 ## Rules for every new shot
 1. **9:16 portrait, at least 1080×1920.** If the tool makes 720×1280, upscale with Lanczos. 24 or 30 fps, one continuous take, no cuts, no letterbox or black bars.
-2. **Same person, same look.**
+2. **Same person, same look.** Follow the **Likeness** section below: references, agent instruction and face check.
    - Make every people shot **image-to-video from the exact start frame named below**. Export that frame from the Drive clip at the given time as a PNG and save it next to the take.
    - Keep the outfit, hair, glasses, jewellery and room.
    - **Face check:** compare the face in the first, middle and last frames with the start frame. Reject a take where the face changes: younger, rounder, or a different nose or eyes. (Last night's P04 retake drifted younger.) Make at most 2 takes per shot. If both fail, report it and skip; the editor has a fallback.
@@ -27,10 +27,46 @@ M3 (the picture frame) is no longer used.
 6. **Green screens** must be flat #00FF00, evenly lit, with sharp edges and no reflections. **Overlay animations** go on pure #000000 black.
 7. **Deliver** to Drive `Final Teaser/Muse Transitions v2/` using the exact file names below. Add a row per take to `MUSE_V2_ASSET_MANIFEST.md`: prompt, tool and model, credits, resolution, which take, and the face-check result.
 
+## Likeness: reference images and the InsightFace pass (owner, 2 Dec 07:13)
+The owner wants each animated person to be **the right person** and to **flow with the whole scene**. Every people shot (N1–N3) gets three things.
+
+### 1. Correct reference images, attached to every generation
+Use Flow's **"Frames to video"** with the start frame, **plus "Ingredients" (reference images)** for identity. In Muse video, attach the same set as reference images. Take every image from the person's **own approved footage in the 70 s draft**, never from a newer AI take, because takes can drift.
+
+| Person | Start frame (scene + pose) | Identity references (clear, frontal, eyes open) | Scene reference |
+|---|---|---|---|
+| **Ate Susie** (N1) | Draft **28.50 s**, right after her line, laughing | Draft **26.20 s**, **27.00 s** and **28.80 s** | Draft 27.0 s (tree, lighting) |
+| **Monica** (N2) | Draft **1.00 s** | Draft **1.00 s**, **4.62 s** and **41.50 s** | Draft 1.0 s |
+| **Monica** (N3) | Draft **52.60 s** | Draft **1.00 s**, **41.50 s** and **52.60 s** | Draft 52.6 s (room) |
+
+- "Draft" means `Paskong_Pinoy_Remix_Final_Teaser_APPROVED_DRAFT_70s_2026-12-01.mp4` (Drive `1a1mdDDcQskUbo2YCV_BmY2phJu3cqHLa`).
+- Export each frame as a full-resolution PNG and save it in `Muse Transitions v2/refs/` as `<shot>_<role>_<time>.png`.
+- **N1 changed:** it now starts from the *draft's* Ate Susie, not the P04 retake, because that retake drifted younger.
+
+**Agent instruction (paste into every people-shot prompt):**
+> Use the attached reference images as the identity source. This is the same real person in all of them. Keep her face exactly: face shape, eyes, eyebrows, nose, lips, skin tone, age, glasses, hair colour and grey streaks, hairline, and jewellery. Do not make her younger, slimmer or more "beautified". Keep the same outfit, room, Christmas-tree bokeh, colour temperature, lens and camera height as the start frame, so the shot cuts seamlessly into the existing scene. Natural, small, believable movement only. No text, no new people, no speech.
+
+### 2. Face check (Muse, before delivery)
+- Compare frames at 0 %, 25 %, 50 %, 75 % and 100 % against the identity references, using ArcFace or InsightFace similarity if available, otherwise by eye.
+- **Pass:** similarity **≥ 0.60** at every checkpoint, eyes open, and no morphing.
+- Log the five scores in the manifest.
+- Make at most **2 takes** per shot. If both fail, deliver the better one marked `NEEDS_SWAP`.
+
+### 3. InsightFace pass (editor, after delivery)
+The editor (Claude) runs the same face pass that was used for the birthday video on every people take, including the P04 "Mga Pangga" retake:
+- InsightFace detection, inswapper with the person's own draft face as the source, then GFPGAN restoration blended at about 50 %.
+- It only tightens likeness to the same real person: the hair, outfit and movement stay from the take.
+- The ArcFace score is checked before and after, and the pass is kept only where it improves the score **and** looks natural by eye.
+
+**Conditions:**
+- The owner confirms that the participants consent to the AI likeness.
+- The InsightFace inswapper model weights are licensed for **non-commercial use only**. That suits this church event teaser. Re-check before any paid or commercial use.
+- Authentic dance footage is **never** face-swapped.
+
 ## A. New scenes (Google Flow or Muse video, image-to-video)
 
 ### N1 — Ate Susie shows her phone (2 s), `N1_susie_shows_phone_take1.mp4`
-- **Start frame:** `Labeled Source Clips/P04_Susie_MgaPangga_take1.mp4` at **3.90 s**, just after she says the line.
+- **Start frame:** the 70 s draft at **28.50 s** (the real Ate Susie, right after her line). See the reference table above. The editor matches it to the P04 retake with the InsightFace pass.
 - **Action:** she keeps smiling, lifts a smartphone from just below the frame and turns its screen squarely to the camera by **1.2 s**, then holds it steady to 2.0 s. The screen is **flat #00FF00 green**: no UI, no reflections. Her face stays visible above or beside the phone.
 - **Camera:** locked, with a very slight push-in. Same tree bokeh and lighting.
 - **Prompt starter:** "The same young Filipina woman in the white striped off-shoulder top, denim overalls and crescent choker, smiling warmly, lifts her smartphone and turns the screen toward the camera, screen is solid bright green, warm Christmas tree bokeh behind, locked camera, natural motion, no text."
