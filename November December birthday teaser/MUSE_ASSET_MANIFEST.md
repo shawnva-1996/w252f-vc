@@ -149,7 +149,16 @@ Now" takes, for Claude's compile.
 
 Still to do: take 2s/3s for any P1/P2 take Claude scores under 0.50; take 2s for
 B02/B05/B06/B08 (each has only one take so far). B13 stays a sunglasses
-placeholder unless a no-sunglasses photo turns up. Note (1 Dec ~11:21, from a
-WhatsApp banner in Shawn's screen recording): Paula says Hanny can't make the
-actual day and suggested leaving her out of the video — Shawn's call, not
-acted on.
+placeholder unless a no-sunglasses photo turns up. Hanny decision (Shawn,
+1 Dec ~11:27): keep her in the video — Paula's suggestion to leave her out
+(she can't make the actual day) is NOT followed.
+
+## Background loops (BG1–BG3, 1 Dec 2026)
+
+Brief: `MUSE_BACKGROUND_BRIEF.md` (branch claude/muse-background-brief, commit 664cd18; Kathryn approved the mix; BG4 people backdrops dropped 1 Dec 4:15 pm). All three text-to-video, no people, no text, no logos. Native 1280×720, 16:9, 10.0 s, 24 fps, H.264+AAC. Tool: Muse built-in video pipeline (media.generate_video). Credits: $0.00 — no paid credits. Drive folder: `backgrounds/` under `W252F Birthday Teaser — Muse outputs` (folder ID 1GRSWYkihA95kGvzAHK1FB_83_VHcMU4k). QC notes in `backgrounds/QC_NOTES.md` (local).
+
+| ID | Take | Drive file ID | Prompt | QC note (Muse, by eye) |
+|----|------|---------------|--------|------------------------|
+| BG1 | BG1_take1.mp4 | 1lw05Ajj_5UokCuUymfnnHxfBjTUrYab_ | Landscape 16:9 video, 10 seconds. Singapore Marina Bay skyline at night, fireworks bursting over the water. Rows of glowing Filipino parol star lanterns (five-point stars, red, gold and white capiz) hang in the foreground on a string. Slow push-in. The centre of the frame stays calm and darker, with the busy detail around the edges and in the upper third. No people, no faces, no text, no readable signs, no logos. Smooth camera, no cuts. | PASS: MBS + ArtScience + Helix bridge, fireworks over the water, parol string in the foreground, slow push-in. Lower-centre water stays dark for titles; fireworks grow into the upper centre by t9. No people/text/logos. Opener (0–11.6 s) + final card (95.5–104 s). |
+| BG2 | BG2_take1.mp4 | 1EQCcYY4dxqDl8aMS6ppQPh9jyp_xwz2t | Landscape 16:9 video, 10 seconds. A Philippine-style night street plaza decorated for Christmas: many glowing parols, colourful banderitas triangle bunting, and warm string lights. Warm golden bokeh, shallow depth of field, slow sideways drift. The centre of the frame stays calm and darker, with the busy detail around the edges and in the upper third. No people, no faces, no text, no readable signs, no logos. Smooth camera, no cuts. | PASS: parols, banderitas, string lights, warm bokeh, slow drift. Centre busy in the opening ~2 s (tight parol close-up), calms into a dark street centre mid-clip (t4–t7), denser parols at the right by t9. No people/text/logos. Face-grid chorus (11.6–23.3 s) + family mosaic (56.7–60.5 s). |
+| BG3 | BG3_take1.mp4 | 1Z9i4V7yorOMtkz7iist0nL-22JALapAo | Landscape 16:9 video, 10 seconds. An abstract tunnel of glowing gold and red parol star shapes flying toward the camera on a dark background, with sparkles. The centre of the frame stays calm and darker. No people, no faces, no text, no logos. Smooth continuous motion, no cuts. | PASS: tunnel of gold/red parol stars flying toward camera, dark background, sparkles. Stars ring a dark empty centre that stays dark at t1/t5/t9. No people/text/logos. Parol constellation (88–95.5 s). |
