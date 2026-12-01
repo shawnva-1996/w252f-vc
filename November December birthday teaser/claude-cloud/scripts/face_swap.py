@@ -18,7 +18,8 @@ import cv2, numpy as np, insightface
 from insightface.app import FaceAnalysis
 
 ap = argparse.ArgumentParser()
-ap.add_argument("--models", required=True); ap.add_argument("--photo", required=True)
+ap.add_argument("--models", required=True); ap.add_argument("--photo", required=True, action="append", help="repeat for several photos of the same person; identities are averaged")
+ap.add_argument("--restore", type=float, default=0.0, help="0-1 blend of GFPGAN 1.4 face restoration after the swap (models/gfpgan_1.4.onnx)")
 ap.add_argument("--src"); ap.add_argument("--still"); ap.add_argument("--out", required=True)
 ap.add_argument("--start", type=float, default=0); ap.add_argument("--end", type=float, default=1e9)
 ap.add_argument("--feather", type=float, default=0.06)
@@ -30,14 +31,31 @@ app.prepare(ctx_id=-1, det_size=(640, 640), det_thresh=0.3)
 swapper = insightface.model_zoo.get_model(a.models + "/inswapper_128.onnx", providers=["CPUExecutionProvider"])
 
 def biggest(fs): return max(fs, key=lambda f: (f.bbox[2] - f.bbox[0]) * (f.bbox[3] - f.bbox[1])) if fs else None
-photo = cv2.imread(a.photo)
-src = biggest(app.get(photo))
-if src is None: sys.exit("no face found in the real photo")
+srcs = [biggest(app.get(cv2.imread(p))) for p in a.photo]
+if any(x is None for x in srcs): sys.exit("no face found in one of the real photos")
+src = srcs[0]
+if len(srcs) > 1:
+    e = np.mean([x.normed_embedding for x in srcs], axis=0); n = np.linalg.norm(e)
+    src.embedding = e / n * np.linalg.norm(srcs[0].embedding)  # inswapper reads .normed_embedding = embedding/|embedding|
+import onnxruntime as ort
+gfp = ort.InferenceSession(a.models + "/gfpgan_1.4.onnx", providers=["CPUExecutionProvider"]) if a.restore > 0 else None
+FFHQ = np.array([[0.37691676, 0.46864664], [0.62285697, 0.46912813], [0.50123859, 0.61331904],
+                 [0.39308822, 0.72541100], [0.61150205, 0.72490465]], np.float32) * 512
+
+def restore(img, kps):
+    M = cv2.estimateAffinePartial2D(kps.astype(np.float32), FFHQ, method=cv2.LMEDS)[0]
+    crop = cv2.warpAffine(img, M, (512, 512), borderMode=cv2.BORDER_REPLICATE)
+    x = (crop[:, :, ::-1].astype(np.float32) / 255 - 0.5) / 0.5
+    y = gfp.run(None, {"input": x.transpose(2, 0, 1)[None]})[0][0].transpose(1, 2, 0)
+    y = ((np.clip(y, -1, 1) + 1) / 2 * 255)[:, :, ::-1].astype(np.uint8)
+    y = cv2.addWeighted(y, a.restore, crop, 1 - a.restore, 0)
+    return cv2.warpAffine(y, cv2.invertAffineTransform(M), (img.shape[1], img.shape[0]), borderMode=cv2.BORDER_REPLICATE)
 
 def swap(frame):
     tgt = biggest(app.get(frame))
     if tgt is None: return frame, False
     sw = swapper.get(frame.copy(), tgt, src, paste_back=True)
+    if gfp is not None: sw = restore(sw, tgt.kps)
     lm = tgt.landmark_2d_106.astype(np.float32)
     hull = cv2.convexHull(lm)
     top = lm[:, 1].min(); h = lm[:, 1].max() - top
