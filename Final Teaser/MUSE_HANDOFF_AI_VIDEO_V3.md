@@ -1,6 +1,8 @@
 # MUSE HANDOFF — FINAL TEASER V3
 ## AI-shot production | Director: ChatGPT | Operator: Muse | Editor: Claude
 
+> **LATEST OVERRIDE — 2026-12-01:** Follow [APPROVED_70S_DRAFT_AND_MEDIA_INTAKE_2026-12-01.md](APPROVED_70S_DRAFT_AND_MEDIA_INTAKE_2026-12-01.md) as the current production authority. **70s is now approved draft runtime.** Four new short MOVs A–D have arrived and await owner names; first inspect them and the 70s cut, then identify *actual* gaps. There are now Leizel portrait candidates and a trio reference image in the connected W252F Media Team / teaser 3 Drive folder; do NOT continue treating them as unfindable. Muse has Gemini API keys, per owner, but never put tokens in GitHub. W252F birthday video QC is baseline for quality. No extra generation until confirmed need, faces, permission, and credits.
+
 **Last production workflow decision:** 2026-12-01.
 **Project:** Paskong Pinoy Remix — FINAL TEASER (not Teaser 3).
 **Canonical story and cast:** [PRODUCTION_SCRIPT_V3.md](PRODUCTION_SCRIPT_V3.md). This overrides V2 casting/wording.
