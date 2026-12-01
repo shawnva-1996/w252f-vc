@@ -53,6 +53,8 @@ Use Flow's **"Frames to video"** with the start frame, **plus "Ingredients" (ref
 - Make at most **2 takes** per shot. If both fail, deliver the better one marked `NEEDS_SWAP`.
 
 ### 3. InsightFace pass (editor, after delivery)
+**Who does it:** Claude, by default (owner, 2 Dec 07:14). **Muse delivers its takes without a face swap**, as raw generations. Muse may also send its own face-corrected version, as `<file>_muse_swap.mp4` next to the raw take. Claude compares ArcFace scores and looks at both by eye, and uses Muse's version only where it is equal or better.
+
 The editor (Claude) runs the same face pass that was used for the birthday video on every people take, including the P04 "Mga Pangga" retake:
 - InsightFace detection, inswapper with the person's own draft face as the source, then GFPGAN restoration blended at about 50 %.
 - It only tightens likeness to the same real person: the hair, outfit and movement stay from the take.
