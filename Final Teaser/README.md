@@ -1,5 +1,16 @@
 # Paskong Pinoy Remix — Final Teaser
 
+## CURRENT PRODUCTION PIPELINE — 2026-12-01
+
+**ChatGPT directs → Muse generates consented missing AI video → Claude stitches and optionally performs appropriately licensed InsightFace face-consistency correction on approved AI clips → owner reviews.** Media stays in Google Drive; production docs and code stay in GitHub.
+
+- **[Director workflow and execution gates](DIRECTOR_WORKFLOW_V3.md)**
+- **[Muse: AI video shot audit and generation handoff](MUSE_HANDOFF_AI_VIDEO_V3.md)**
+- **[Claude: editing, captions, audio and optional InsightFace handoff](CLAUDE_HANDOFF_EDIT_INSIGHTFACE_V3.md)**
+- **[Latest Suno instrumental samples / 30-credit ledger](SUNO_INSTRUMENTAL_OPTIONS_2026-12-01.md)**
+
+The latest owner-uploaded rough cut is **70 seconds**, while the existing V3 detailed script is a **58-second plan**. Neither automatically supersedes the other; Claude must reconcile the timing with actual source and prepare clearly labeled review options. Preserve all V3 owner corrections (Susie **“Mga Pangga”**, Ate Margie P09, Ate Leizel P11, and Kuya Rene + Ate Ana + Ate Joy together for P14). **No Muse or Claude run was initiated just by writing these handoffs.** External execution starts when the operator uses the respective prompt.
+
 **Current canonical production name:** **FINAL TEASER**, not "Teaser 3".
 
 ## Director's current production script
