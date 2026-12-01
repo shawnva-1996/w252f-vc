@@ -1,0 +1,120 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;background:transparent}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+<script src="./node_modules/opentype.js/dist/opentype.min.js"></script>
+</head><body>
+<script type="module">
+import * as THREE from 'three';
+import { TTFLoader } from 'three/addons/loaders/TTFLoader.js';
+import { Font } from 'three/addons/loaders/FontLoader.js';
+import { TextGeometry } from 'three/addons/geometries/TextGeometry.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const W = 1920, H = 1080, FOV = 30;
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true, premultipliedAlpha: true });
+renderer.setPixelRatio(1); renderer.setSize(W, H); renderer.setClearColor(0x000000, 0);
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.15;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+document.body.appendChild(renderer.domElement);
+const scene = new THREE.Scene();
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.03).texture;
+const D = (H / 2) / Math.tan(THREE.MathUtils.degToRad(FOV / 2));
+const cam = new THREE.PerspectiveCamera(FOV, W / H, 10, 20000); cam.position.set(0, 0, D);
+const key = new THREE.DirectionalLight(0xfff1d6, 2.2); key.position.set(-600, 900, 1400); scene.add(key);
+const rim = new THREE.DirectionalLight(0xff7ab0, 1.6); rim.position.set(900, -300, -400); scene.add(rim);
+scene.add(new THREE.AmbientLight(0xffffff, 0.35));
+
+const load = (u) => new Promise(r => new TTFLoader().load(u, j => r(new Font(j))));
+const FONTS = { anton: await load('./fonts/Anton-Regular.ttf'), pop: await load('./fonts/Poppins-ExtraBold.ttf') };
+const candy = (c) => () => new THREE.MeshPhysicalMaterial({ color: c, metalness: 0.15, roughness: 0.2, clearcoat: 1, clearcoatRoughness: 0.05 });
+const neon = (c) => () => new THREE.MeshPhysicalMaterial({ color: c, emissive: c, emissiveIntensity: 0.75, metalness: 0.0, roughness: 0.15, clearcoat: 1, clearcoatRoughness: 0.03 });
+const MAT = {
+  gold: () => new THREE.MeshPhysicalMaterial({ color: 0xffc845, metalness: 1.0, roughness: 0.22, clearcoat: 1, clearcoatRoughness: 0.08 }),
+  ivory: candy(0xfff4e0), white: candy(0xffffff), red: candy(0xe8303f), teal: candy(0x2fd3c2), pink: candy(0xff4f9a),
+  ncyan: neon(0x3fe8ff), npink: neon(0xff4fb0), nyellow: neon(0xffd76a),
+};
+const P = (x, y) => new THREE.Vector3(x - W / 2, H / 2 - y, 0);
+const hash = (s) => { let h = 2166136261; for (const c of s) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return (h >>> 0) / 4294967296; };
+
+const cache = new Map(); // key -> items
+function itemsFor(k) {
+  if (cache.has(k)) return cache.get(k);
+  for (const [kk, its] of cache) { for (const it of its) { scene.remove(it.m); it.m.geometry.dispose(); it.m.material.dispose(); } cache.delete(kk); }
+  const its = (window.SPEC.items[k] || []).map(s => {
+    const sz = 100;
+    const g = new TextGeometry(s.txt, { font: FONTS[s.font], size: sz, depth: sz * 0.22, curveSegments: 5, bevelEnabled: true,
+      bevelThickness: sz * 0.035, bevelSize: sz * 0.022, bevelSegments: 2 });
+    g.computeBoundingBox(); const b = g.boundingBox; g.translate(-(b.max.x + b.min.x) / 2, -(b.max.y + b.min.y) / 2, -sz * 0.11);
+    const m = new THREE.Mesh(g, (MAT[s.mat] || MAT.ivory)()); m.visible = false; scene.add(m);
+    const k0 = s.tw / Math.max(1, b.max.x - b.min.x);
+    const r = hash(s.id), r2 = hash(s.id + 'x');
+    const [dx, dy] = s.dir;
+    const from = [(-dx * 1000) + (r - 0.5) * 600 + (dx === 0 ? (r2 < 0.5 ? -700 : 700) : 0), (dy * 450) + (r2 - 0.5) * 300, -2400 - r * 1200];
+    const spin = (r2 < 0.5 ? -1 : 1) * (0.9 + r * 0.7) * (s.role === 'hero' ? 1.3 : 1);
+    return { s, m, k0, from, spin, home: P(s.x, s.y), exitDir: dx === 0 ? (r < 0.5 ? -1 : 1) : dx };
+  });
+  cache.set(k, its); return its;
+}
+
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const outExpo = x => x >= 1 ? 1 : 1 - Math.pow(2, -10 * x);
+const outBack = x => { const c1 = 2.2, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+const inCubic = x => x * x * x;
+const ENTER = 0.42, EXIT = 0.28;
+
+function pose(it, t) {
+  const s = it.s, m = it.m, lt = t - s.t;
+  if (lt < 0 || t > s.end + EXIT) { m.visible = false; return; }
+  m.visible = true;
+  const [dx, dy, dz] = it.from; const home = it.home;
+  let px, py, pz, sc = 1, ry = 0, rx = 0, rz = THREE.MathUtils.degToRad(s.rot || 0);
+  if (lt < ENTER) {
+    const u = clamp(lt / ENTER), e = outExpo(u);
+    px = home.x + dx * (1 - e) * (1 - e); py = home.y + dy * (1 - e); pz = dz * (1 - e);
+    sc = 0.6 + 0.4 * outBack(clamp(lt / (ENTER * 0.9)));
+    ry = it.spin * (1 - e); rx = -0.35 * (1 - e); rz += 0.15 * (1 - e) * Math.sign(it.spin);
+  } else if (t > s.end) {
+    const e = inCubic(clamp((t - s.end) / EXIT));
+    px = home.x + it.exitDir * 950 * e; py = home.y + 120 * e; pz = 900 * e; ry = -0.8 * e * it.exitDir; sc = 1 + 0.2 * e;
+  } else {
+    const k = lt - ENTER;
+    px = home.x; py = home.y + 6 * Math.sin(k * 2.1 + s.t); pz = 0;
+    ry = 0.10 * Math.sin(k * 1.3 + s.t * 3); rx = 0.04 * Math.sin(k * 1.7);
+  }
+  m.position.set(px, py, pz); m.scale.setScalar(sc * it.k0); m.rotation.set(rx, ry, rz);
+}
+
+const acc = new Float32Array(W * H * 4), px = new Uint8Array(W * H * 4);
+const gl = renderer.getContext();
+const out2d = document.createElement('canvas'); out2d.width = W; out2d.height = H; const c2 = out2d.getContext('2d');
+// returns '' when the layer is empty, else a PNG data URL (straight alpha)
+window.renderLayer = (t, k, layer, N) => {
+  const its = itemsFor(k);
+  const live = its.filter(it => it.s.layer === layer && t >= it.s.t - 0.03 && t <= it.s.end + EXIT + 0.03);
+  if (!live.length) return '';
+  acc.fill(0);
+  for (let i = 0; i < N; i++) {
+    const tt = t + (i / N - 0.5) * (0.75 / 30);
+    for (const it of its) { pose(it, tt); if (it.s.layer !== layer) it.m.visible = false; }
+    renderer.render(scene, cam);
+    gl.readPixels(0, 0, W, H, gl.RGBA, gl.UNSIGNED_BYTE, px);
+    for (let j = 0; j < px.length; j++) acc[j] += px[j];
+  }
+  const img = c2.createImageData(W, H), d = img.data; let any = false;
+  for (let y = 0; y < H; y++) {
+    const sr = (H - 1 - y) * W * 4, dr = y * W * 4;
+    for (let x = 0; x < W * 4; x += 4) {
+      const a = acc[sr + x + 3] / N;
+      if (a < 0.5) { d[dr + x + 3] = 0; continue; }
+      any = true; const f = 255 / a / N;
+      d[dr + x] = Math.min(255, acc[sr + x] * f); d[dr + x + 1] = Math.min(255, acc[sr + x + 1] * f); d[dr + x + 2] = Math.min(255, acc[sr + x + 2] * f); d[dr + x + 3] = a;
+    }
+  }
+  if (!any) return '';
+  c2.putImageData(img, 0, 0);
+  return out2d.toDataURL('image/png');
+};
+window.READY = true;
+</script></body></html>
