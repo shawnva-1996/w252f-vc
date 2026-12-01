@@ -1,6 +1,8 @@
 # CLAUDE HANDOFF — FINAL TEASER V3
 ## Assembly, editorial finishing, selective InsightFace, QA and export
 
+> **LATEST OVERRIDE — 2026-12-01:** The approved visual baseline is now the user's **latest uploaded 70-second cut**, not a tentative version choice. See [APPROVED_70S_DRAFT_AND_MEDIA_INTAKE_2026-12-01.md](APPROVED_70S_DRAFT_AND_MEDIA_INTAKE_2026-12-01.md) for actual 70s source hash and four unlabelled A–D MOV clips. **Do not shorten to 58 seconds unless owner later directs.** Claude has Gemini API keys, per owner. Prebuild a 70s editable project with accurate source timing; after owner labels and Drive upload, use those new clips only if approved to replace particular sections. **W252F birthday approved QC** is the minimum; final 9:16 output at 1080×1920/30fps (upscaled where needed), impeccable mouth/audio, natural faces, color, transitions and caption safe zones. InsightFace optional only after consent/licensing check. Suno instrumental may be used for an internal preview but must be selected and cleared for public-use licensing first.
+
 **Director:** ChatGPT | **Generative video operator:** Muse | **Editor/technical executor:** Claude
 **Latest production workflow owner direction:** 2026-12-01.
 **Project:** Paskong Pinoy Remix — FINAL TEASER.
