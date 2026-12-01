@@ -101,6 +101,10 @@ Start frames (2048x1152, all PASS — person pixel-faithful, festive sides):
 | B11 | B11_start.png | 16reIsPoEB2eiPkl5MmKMlYZOAse6VZ62 |
 | B13 | B13_start.png | 1VVepM4h9bxXRzwcz7iObYjsxEuX0q2y3 |
 | B01 | B01_start.png | 1xVNpKb6DhoAK5NZdSG_leY87jLpOQDRG |
+| B02 | B02_start.png | 1LgTs4FwdZITQKdwiT2fxvdhCHvSTXLUg |
+| B05 | B05_start.png | 1UbM_rE9vKwlgXtk81MP1m_KlBYXE3Irl |
+| B06 | B06_start.png | 1aThgeUXbOPtS-lN8jV1l6trzvx18FYbY |
+| B08 | B08_start.png | 1uX_tGmJ_WGQCei3MV91FaACE5SLC4yTx |
 
 ### Batch 2 (1 Dec 2026) — all 6 PASS by eye
 
@@ -113,5 +117,17 @@ Start frames (2048x1152, all PASS — person pixel-faithful, festive sides):
 | B11 | Susie_v3_take2 | 1KGzy9Epe9UNPvP3j1bk0_LghlGAHA_nB | PASS: identity holds, calm, hand lowers out of frame. Slice t0-t5. Background became a restaurant booth interior. |
 | B01 | Naung_v3_take1 | 144NslIuys0it9bBXgay5VGtjfchDkVzY | PASS: identity holds, hand at chin with gold watch kept, gaze moves from side to camera. Slice t0-t5. |
 
-Still to do: P2 first takes B02, B05, B06, B08 (+ B01 take 2, B13 take 2 next
-message). B13 stays a sunglasses placeholder unless a no-sunglasses photo turns up.
+### Batch 3 (1 Dec 2026) — all 6 PASS by eye
+
+| ID | Take | Drive file ID | QC note (Muse, by eye) |
+|----|------|---------------|------------------------|
+| B02 | Sabel_v3_take1 | 1-ayV2H2iJyd_LFtuVMUN518BZmsUuSyU | PASS: identity holds t1/t3/t5, red dress, white flower choker. Slice t0-t5. |
+| B05 | Ate_Joy_v3_take1 | 1cB0nXBw4hSVpClWH_-61BZs8PRzRYsZO | PASS: identity holds; eye-close ~t3 is a blink (t2/t4/t7/t9 open). Slice t0-t5. FIRE EXIT sign from her real photo shows at t9 — slice avoids it. |
+| B06 | Rea_v3_take1 | 1OjdSAmkMzNpG7LqUyU-6lVkT1UDas8Mp | PASS: identity holds, broad smile, red lipstick, long black hair. Slice t0-t5. Face large (47% — tight selfie). |
+| B08 | Juvelyn_v3_take1 | 1_U6UUdGQkrCdlhxQ69GDU1R-jOltFW6h | PASS: identity holds; hand lowers from temple to railing t1-t3, eye-close ~t3 is a blink. Slice t0-t5. |
+| B01 | Naung_v3_take2 | 1jiYyJv22NAA9aQvexO3qGJTUaXk2yEsm | PASS: identity holds, hand at chin with gold watch, gaze to camera from t1. Slice t0-t5. |
+| B13 | Hanny_v3_take2 | 1pDXSqN_OP5Nu37-Uv4ZGB9XaNPk6M3_G | PASS: sunglasses on consistently, smiling more than take 1. Slice t0-t5. One large orange confetti square upper centre at t1, not on her face. |
+
+Still to do: B03 Charie (P3, if quota allows) + B04 Sheinna May (P3, optional)
+first takes; take 2s/3s for any P1/P2 take Claude scores under 0.50. B13 stays a
+sunglasses placeholder unless a no-sunglasses photo turns up.
