@@ -1,6 +1,8 @@
 # CLAUDE — EXECUTE V10 CAST REPLACEMENTS (NOT GLOBAL NAME REPLACE)
 **Project:** Paskong Pinoy Remix — Final Teaser. **Owner update:** 2 Dec 2026.
 
+> **V10.1 SUPERSEDING UPDATE — 2 DEC 2026:** Owner confirmed **"Anna" = typo for ATE ANA** (same actor already visible as the RIGHT member of P14 trio); authentic [Ate Ana portrait](https://drive.google.com/file/d/1EnZ08L8JhYSd_XRpfhvOg5jTPWdtnaa8/view) is verified. Owner also uploaded the new genuine [**Ate Weng / Rowena portrait**](https://drive.google.com/file/d/1qpz7FwexMXEr38Hb_eV3IHHwOma06I9t/view), independently verified in Final Teaser / Identity References. Two older legacy W2 images are named `w2_rowena_wheng.jpeg` and `w2_rowena_wheng_two.jpeg` in the Teaser 3 Drive folder. **These role identities and reference images are NOW RESOLVED.** **ADRIAN replaces CLAUDE as the MASTER EDITOR**. **MUSE uses Google Flow via its own cloud browser** to generate only missing consented Liezel, Ate Ana and Weng videos with QA + voice WAVs. Read [CURRENT V10.1 cast/workflow](V10_1_CAST_AND_EDITOR_WORKFLOW_2026-12-02.md), [Muse Google Flow handoff](MUSE_GOOGLE_FLOW_HANDOFF_V10_1.md) and [Adrian manual edit guide](ADRIAN_MANUAL_EDIT_GUIDE_V10_1.md) before using anything below. Previous assertions that Anna/Ana or Rowena/Weng references are unresolved and that Claude edits the master are **OBSOLETE / historical only**.
+
 **Highest-authority casting document:** [V10 Casting Override](V10_CASTING_OVERRIDE_2026-12-02.md). Read [Muse V10 handoff](MUSE_HANDOFF_V10_ROLE_RECAST.md) and [birthday frontier baseline](../video-standard/FRONTIER_STYLE_W2N4_NOVDEC_BDAY.md). Older V8/V9 are *historical* wherever role/person assignments conflict.
 
 ## 1. Definitive new scene mapping
