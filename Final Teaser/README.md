@@ -1,5 +1,15 @@
 # Paskong Pinoy Remix — Final Teaser
 
+## CURRENT CAST — V10 OVERRIDE (2 DEC 2026)
+
+**Latest owner replacements, role-based:** **Monica → Liezel** as MAIN protagonist; **former Liezel/Leizel P11+late spoken role → Anna**; **Tita/ Mommy Tere P13 → Ate Weng (Rowena)**. These are three **different old role slots**, **NOT** a global name string replacement. The P14 trio **Ate Joy / Renee / Ate Ana remains unchanged**, and **Anna ≠ confirmed Ate Ana** without further identity evidence.
+
+**[V10 authoritative casting decision](V10_CASTING_OVERRIDE_2026-12-02.md)** · **[Stable role map JSON](CAST_V10_ROLE_MAP.json)** · **[Muse V10 handoff](MUSE_HANDOFF_V10_ROLE_RECAST.md)** · **[Claude V10 handoff](CLAUDE_HANDOFF_V10_ROLE_RECAST.md)**.
+
+**Known source readiness:** owner-supplied **Liezel** photo [Drive `1RbSGaHX5R_ybN1SptpdNJailfVmjOYBB`](https://drive.google.com/file/d/1RbSGaHX5R_ybN1SptpdNJailfVmjOYBB/view) is already verified; older filename `Leizel` is an alias, and existing Leizel P11 video is **NOT** Anna. **Anna source portrait/voice** still requires verification. **Ate Weng = Rowena is owner-confirmed as a name**, but the checked [Nov–Dec birthday's 13 approved sources](https://drive.google.com/drive/folders/1-nm2Trddu-3UheSaUkKJDkqOq5qT5evm) name **Rea**, not Rowena; no exact Rowena clip was established. Do not assume Rea==Rowena. **No Anna/Weng generation without their actual identified references.** [New Muse V10 delivery folder](https://drive.google.com/drive/folders/1eTK4q06C0vc_aijwLKXV3rBRP246-u3C) is ready and empty.
+
+**Previous V9 cast maps / Muse and Claude instructions are SUPERSEDED where they retain Liezel in P11 or Tere in P13.** V5/V6 cinematic style, authentic archive, original artwork, 55–60s target, continuous extracted Suno score, no-running-subtitle rule and birthday frontier technical bar stay in place. No V10 finished video has been produced or authorized merely by these documentation updates.
+
 ## CURRENT OWNER/LEADER DIRECTION — 2 DEC 2026: V9 LEIZEL IS THE MAIN CHARACTER
 
 **"Si Leizel lagay sa main, replace si Monica."** The new **V9 working recast** makes **Ate Leizel the protagonist THROUGHOUT the teaser** (opening greeting, phone/invitation reaction, dance response, acceptance, dance practice, later invitation and closing roll call) instead of Monica; this **supersedes the limited V8 change** that replaced just Monica's last line. Other cast, true archive dance and confirmed program artwork remain. The existing 70s approved draft and V5/V6/V8 sources remain untouched as history. **A V9 film has NOT been generated, stitched or approved.**
