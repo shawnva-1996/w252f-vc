@@ -2,6 +2,8 @@
 ## Director's current source of truth: Casting + Google Flow + Adrian manual master edit
 **Decision date:** 2 December 2026 · **Status:** Authoritative workflow/role assignment, NOT an approved V10.1 video render.
 
+> **MUSE LIVE STATUS & P-NUMBER MAPPING (2 DEC 2026 evening):** Read [**verified Muse V10.1 P-number replacement map**](V10_1_P_NUMBER_REPLACEMENT_STATUS_2026-12-02.md) FIRST. New Liezel `L10-01 T2` = **P01** (PASS); `A10-02 Ate Ana T2` = **P12** (PASS, T1 superseded for identity drift); `W10-01 Ate Weng T1` = **P13** (PASS). **`A10-01` replacing P11 has NOT been generated or uploaded**, confirmed by latest Muse QA manifest and 12-file Drive folder. P02 Liezel L10-02, L10-03/04/05 and conditional L10-06 are also not delivered. Original P14 trio unchanged. Muse reported **23 credits spent and 27 left** at its latest recorded check (not necessarily live balance). **No further credits spent or Flow runs authorized just by documenting these gaps.** Adrian remains master editor; Claude is not assigned.
+
 ### 1. Owner-locked casting — role-slot replacement, NOT global name replacement
 
 | Story function | OLD performer | CURRENT | Identity source | Generation |
