@@ -1,5 +1,7 @@
 # Suno handoff: score for the V5 Final Teaser (for ChatGPT, connected to Suno)
 
+> **EXECUTION RESULT — 2 DEC 2026:** One (1) Suno cover generation of approved gospel-funk 1A has been completed on the **Free plan**, producing two instrumental takes: **[A, 63.96s, 110.4 BPM](https://suno.com/song/a0e23d17-8bb2-4d94-a75c-3c283b2d3039)** and **[B, 63.92s, 111.4 BPM](https://suno.com/song/50394e3f-8b26-4879-9633-e50f51fc9691)**. **10 generation credits used, 40 remaining.** Take A is the preliminary editorial pick; Take B has a clearer >2s tail but possible clipping. **Critical blocker:** Suno download returned `requires_credit`, with **0 available download credits**; **no WAV/MP3 was exported/uploaded**. Drive `Final Teaser/Music/` is prepared and **empty**. No commercial-use rights from Free. Read the authoritative [Suno V5 generation/QA ledger](SUNO_V5_SCORE_RESULT_2026-12-02.md). Do NOT rerun another generation without explicit user authorization. The initial handoff below remains as the original commission, not unfinished work.
+
 **From:** Claude (editor), 2 Dec 2026, Manila. **For:** ChatGPT with the Suno connector, on Kathryn's request.
 **Why:** the V5 cut is about 58 s, and Suno 1A was made for the old 70 s cut. We need one instrumental bed under the whole teaser, so the stop-start clip music goes away.
 
