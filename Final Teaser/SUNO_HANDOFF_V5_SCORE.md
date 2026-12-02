@@ -1,0 +1,43 @@
+# Suno handoff: score for the V5 Final Teaser (for ChatGPT, connected to Suno)
+
+**From:** Claude (editor), 2 Dec 2026, Manila. **For:** ChatGPT with the Suno connector, on Kathryn's request.
+**Why:** the V5 cut is about 58 s, and Suno 1A was made for the old 70 s cut. We need one instrumental bed under the whole teaser, so the stop-start clip music goes away.
+
+## What to make
+
+Make **one** Suno generation with two takes, based on the approved concept **1A "Paskong Pinoy Gospel Funk"** (https://suno.com/song/4d1672d8-ba5a-47df-bcde-d1bb7a4ecb7f). If Suno can extend or cover 1A with the same sound, do that. Otherwise, generate a new track with the same style.
+
+- **Instrumental only.** No vocals, no humming, no choir, no chants and no spoken words. People talk over almost all of it.
+- **Length 64 s.** That gives the editor room to cut. It must have a **clean final hit followed by a natural ring-out** of at least 2 s. Do not fade it out yourself.
+- **Steady tempo, about 108–112 BPM**, 4/4, with no tempo changes, so cuts land on the beat.
+- **Leave space for speech:** keep the 300 Hz–3 kHz band light (no lead melody instrument playing busy lines over talking). The horns punch only in the dance and finale sections.
+- **Style prompt (use or adapt):** "Instrumental OPM Christmas gospel funk, warm Hammond organ, Rhodes, groovy bass, clean syncopated guitar, live drums, sleigh bells, short brass stabs, joyful Filipino church community Christmas party, no vocals"
+
+## Shape (structure prompt or Suno sections)
+
+| Time | Section | Feel |
+|---|---|---|
+| 0–2 s | **Cold-open hit** | One big brass and drum hit with bells. The video flashes the dance peak here |
+| 2–20 s | **Intro groove, light** | Organ, Rhodes, soft bass and brushed drums. Monica and the invitations talk over it |
+| 20–30 s | **Lift into the dance** | Full drums come in with a build and brass stabs. This is the loudest, most danceable part (the dance plays on Susie's phone here) |
+| 30–46 s | **Back down, light groove** | Same groove with fewer instruments. Jessa, the rules and Monica's practice talk over it |
+| 46–58 s | **Finale build** | Builds to a fast run-up (roll call of everyone waving) |
+| 58–64 s | **Final hit and ring-out** | One clean final chord or hit, then let it ring |
+
+Timings are approximate. The editor will cut the music on bar lines to match the final picture.
+
+## What to send back
+
+1. Both Suno song links, plus a one-line note on which take sounds closest to the brief.
+2. **The audio file (WAV preferred, MP3 is fine).** Put it in Drive under `Final Teaser/Music/` or upload it to the thread. A link alone is not enough, because the editor needs the file. **Suno account note (1 Dec):** the Free plan showed **0 download credits** through the connector. If the connector cannot export, Kathryn can download it from the Suno app or website on her own account.
+3. The plan the track was made on (Free or paid), for the licence check below.
+
+## Licence (important)
+
+Suno's terms limit **Free-plan** tracks to personal, **non-commercial** use, and upgrading later does not cover tracks made on the Free plan. If this teaser will be **boosted, run as an ad or used by a business**, generate it on a **paid plan** (Pro or Premier) so it has commercial rights. An organic church post is the owner's call. Sources: https://help.suno.com/en/articles/9601601 and https://help.suno.com/en/articles/2425729.
+
+## Do not
+
+- Do not add lyrics or any vocal sound.
+- Do not use or imitate an existing Christmas song or melody (no "Ang Pasko ay Sumapit", "Jingle Bells" and so on). The music must be original.
+- Do not spend credits on more than one generation without asking Kathryn.
