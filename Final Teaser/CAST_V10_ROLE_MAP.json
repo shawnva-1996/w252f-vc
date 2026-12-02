@@ -1,0 +1,116 @@
+{
+  "schemaVersion": "1.0",
+  "project": "Paskong Pinoy Remix — Final Teaser",
+  "revision": "V10",
+  "effectiveDate": "2026-12-02",
+  "authoritativeDecision": "Final Teaser/V10_CASTING_OVERRIDE_2026-12-02.md",
+  "mappingType": "ROLE_SLOT_NOT_GLOBAL_STRING_REPLACEMENT",
+  "casting": [
+    {
+      "roleId": "LEAD",
+      "legacyRole": "Monica protagonist",
+      "currentName": "Liezel",
+      "historicalAliases": [
+        "Leizel"
+      ],
+      "status": "REFERENCE_VERIFIED_FOOTAGE_PENDING",
+      "refImageDriveId": "1RbSGaHX5R_ybN1SptpdNJailfVmjOYBB",
+      "secondaryHistoricalVideoId": "1HfWpG73UmyXe3OZrHXgtQxqDgWFSjRQl",
+      "scenes": [
+        "opening_greeting",
+        "phone_discovery",
+        "dance_reaction",
+        "acceptance",
+        "practice",
+        "lead_roll_call"
+      ],
+      "museShots": [
+        "L9-A",
+        "L9-B",
+        "L9-C",
+        "L9-D",
+        "L9-E",
+        "L9-F"
+      ],
+      "notes": "Previously assigned to Monica. Existing original Liezel/Leizel P11 footage may be re-used for Liezel ONLY if editorially suitable; never as Anna."
+    },
+    {
+      "roleId": "PHONE_RULES_SUPPORT",
+      "legacyRole": "Liezel / Leizel P11 and later V8 speaking",
+      "currentName": "Anna",
+      "status": "REFERENCE_NOT_VERIFIED",
+      "refImageDriveId": null,
+      "scenes": [
+        "P11_phone",
+        "post_rules_invitation"
+      ],
+      "dialogue": "Kayang kaya, tara sali na!",
+      "potentialSamePersonAs": "Ate Ana in P14 - UNVERIFIED",
+      "notes": "Do not relabel P11_AteLeizel source or V8 L8 Leizel videos as Anna; no verified portrait or video."
+    },
+    {
+      "roleId": "HEARTFELT_INVITE_P13",
+      "legacyRole": "Tita Tere / Mommy Tere",
+      "currentName": "Ate Weng",
+      "nameAliasConfirmedByOwner": "Rowena",
+      "status": "BIRTHDAY_SOURCE_NOT_LOCATED",
+      "refImageDriveId": null,
+      "scenes": [
+        "P13_invitation",
+        "roll_call"
+      ],
+      "dialogue": "Tara na sa Paskong Pinoy Remix!",
+      "notes": "Birthday approved roster has Rea, not named Rowena. Do not infer Rea==Rowena. Do not use Tere footage."
+    },
+    {
+      "roleId": "TRIO_P14",
+      "status": "UNCHANGED",
+      "performers": [
+        {
+          "name": "Ate Joy",
+          "position": "LEFT"
+        },
+        {
+          "name": "Renee",
+          "position": "CENTER"
+        },
+        {
+          "name": "Ate Ana",
+          "position": "RIGHT"
+        }
+      ],
+      "sourceDriveId": "1OlisR42bSUJsncxIXcN9JXvcBBdP8nNV",
+      "notes": "Ate Ana in P14 is not identified as Anna for P11 without owner/source confirmation."
+    }
+  ],
+  "unchangedRoles": [
+    {
+      "roleId": "P03",
+      "name": "Jessa"
+    },
+    {
+      "roleId": "P04",
+      "name": "Ate Susie"
+    },
+    {
+      "roleId": "P09",
+      "name": "Ate Margie"
+    }
+  ],
+  "sourceLocations": {
+    "leadPhotoFolder": "https://drive.google.com/drive/folders/1DjYSbAVLTJ7EyCn7ywAGlgRMCBeQEI3t",
+    "birthdayVerifiedRosterFolder": "https://drive.google.com/drive/folders/1-nm2Trddu-3UheSaUkKJDkqOq5qT5evm",
+    "museV10Output": "https://drive.google.com/drive/folders/1eTK4q06C0vc_aijwLKXV3rBRP246-u3C"
+  },
+  "renderPolicy": {
+    "mustWaitForPersonReference": true,
+    "noGlobalNameReplacement": true,
+    "provenanceVerifiedBeforeFaceGeneration": true,
+    "birthdayFrontierStandard": true,
+    "previewBeforeFinalRender": true
+  },
+  "pendingIdentityQuestions": [
+    "Exact Anna reference (including whether Anna equals P14 Ate Ana)",
+    "Exact Rowena/Weng birthday video URL and timestamp or authentic portrait"
+  ]
+}
