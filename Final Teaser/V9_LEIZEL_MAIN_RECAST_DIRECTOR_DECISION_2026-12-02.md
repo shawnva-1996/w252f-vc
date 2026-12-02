@@ -3,6 +3,8 @@
 **Source of instruction:** W2/N4 leaders' feedback relayed by owner: **"si Leizel lagay sa main replace si Monica"**. Owner supplied another genuine photograph labeled **Ate Leizel**.  
 **Status:** **AUTHORITATIVE CASTING DIRECTION; not yet a completed render.** V9 is a *working recast revision* from the V5–V8 story/technical iteration, not a claim that V9 is approved for release. Keep previous rendered masters untouched.
 
+> **SUPERSEDED CAST MAP — V10 LATER ON 2 DEC 2026:** Owner clarified **Monica → Liezel as main**, **old Liezel P11/late line → Anna**, **Tita/ Mommy Tere P13 → Ate Weng (Rowena)**. Do **NOT** follow this V9 document for P11 or P13 performers, nor reuse old Leizel P11 or V8 clips as Anna. New authoritative source: [V10 casting override](V10_CASTING_OVERRIDE_2026-12-02.md); [Muse V10](MUSE_HANDOFF_V10_ROLE_RECAST.md); [Claude V10](CLAUDE_HANDOFF_V10_ROLE_RECAST.md). The photo in this V9 doc still belongs to **Liezel** for the main role.
+
 ## 1. Read this first — exact meaning of casting change
 
 **Ate Leizel replaces Monica as the PRINCIPAL PROTAGONIST throughout the story.** This is **not merely** the prior V8 change where Leizel speaks once at ~0:39. Replace all original Monica-led narrative shots: the Christmas/family opener, phone/invitation discovery, smiling reaction to dance, acceptance, practice attempt, and the protagonist's participation in the closing roll call. Related closeups, phone POVs and body/sleeve shots must also belong to Leizel where the person is recognisable.
