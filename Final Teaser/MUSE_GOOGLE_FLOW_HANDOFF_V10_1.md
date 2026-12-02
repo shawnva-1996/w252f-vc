@@ -3,6 +3,8 @@
 **Role:** AI video shot generator ONLY. **Director:** ChatGPT. **MASTER EDITOR:** **Adrian**, not Claude.  
 **Target:** three validated performers, source clips + voices + manifest in Google Drive. **Do not stitch master video.**
 
+> **MUSE LIVE STATUS & P-NUMBER MAPPING (2 DEC 2026 evening):** Read [**verified Muse V10.1 P-number replacement map**](V10_1_P_NUMBER_REPLACEMENT_STATUS_2026-12-02.md) FIRST. New Liezel `L10-01 T2` = **P01** (PASS); `A10-02 Ate Ana T2` = **P12** (PASS, T1 superseded for identity drift); `W10-01 Ate Weng T1` = **P13** (PASS). **`A10-01` replacing P11 has NOT been generated or uploaded**, confirmed by latest Muse QA manifest and 12-file Drive folder. P02 Liezel L10-02, L10-03/04/05 and conditional L10-06 are also not delivered. Original P14 trio unchanged. Muse reported **23 credits spent and 27 left** at its latest recorded check (not necessarily live balance). **No further credits spent or Flow runs authorized just by documenting these gaps.** Adrian remains master editor; Claude is not assigned.
+
 ### Read before opening Flow
 - [V10.1 owner-corrected cast + Adrian workflow](V10_1_CAST_AND_EDITOR_WORKFLOW_2026-12-02.md) and [machine-readable cast map](CAST_V10_ROLE_MAP.json).
 - [Birthday frontier reference](../video-standard/FRONTIER_STYLE_W2N4_NOVDEC_BDAY.md): natural likeness and eyes, clean props, lighting continuity, stable motions, no fake AI words.
