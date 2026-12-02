@@ -2,6 +2,8 @@
 **Director's revision:** 2 Dec 2026, Philippines time.  
 **Priority:** Owner/leader instruction **"si Leizel lagay sa main replace si Monica"**. This means **FULL STORY PROTAGONIST RECAST**, not just the V8 0:39 voice-line substitution. **No V9 final render is authorized by this document alone.**
 
+> **V10 OVERRIDE (2 DEC 2026):** Current cast is **Liezel as main lead**, **Anna replacing prior Liezel P11+late `Kayang kaya` supporting role**, and **Ate Weng / Rowena replacing Tita Tere P13**. This V9 document is outdated as to those supporting roles, V8 reuse and final roll-call roster. **DO NOT use the old Liezel P11 footage/V8 talking clips as Anna. DO NOT use Tere footage in V10.** P14 Joy/Renee/Ate Ana unchanged; Anna/ Ana identity not verified. Read **[Claude V10 handoff](CLAUDE_HANDOFF_V10_ROLE_RECAST.md)** and **[V10 casting map](CAST_V10_ROLE_MAP.json)** before editing.
+
 ## 0. READ ORDER and latest-authority warning
 
 1. [V9 director's recast decision](V9_LEIZEL_MAIN_RECAST_DIRECTOR_DECISION_2026-12-02.md) — NEW top authority, with verified reference image and shot mapping.
