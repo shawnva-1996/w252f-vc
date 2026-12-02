@@ -97,3 +97,22 @@ Native generation 640×1168, 24 fps; finals upscaled to 1080×1920 (lanczos), CR
 **Duration note:** brief asked ~2.6 s, but the generator speaks the line slower than the 2.5 s TTS voice (t1 2.8 s, t2 3.6 s), so the honest windows covering the whole line with a smile at both ends are 3.5 s (t1) and 4.2 s (t2). No retiming applied — speeding a talking person would look wrong. The editor can trim head/tail to fit the ~0:39 slot.
 
 **v8 batch complete — both takes pass the face check (2 video files + 2 voice WAVs).**
+
+## V10.1 proofs (2 Dec 2026) — L10-01 Liezel, A10-02 Ate Ana, W10-01 Ate Weng / Rowena
+
+Brief: Google Flow handoff `Final Teaser/MUSE_GOOGLE_FLOW_HANDOFF_V10_1.md` (V10.1: Liezel replaces Monica as lead; Ate Ana takes the P11 line "Kayang kaya, tara sali na!"; Ate Weng = Rowena replaces Tita Tere at P13). Master editor is Adrian, not Claude — Muse delivers source clips + voices + manifest only, never stitches. Owner-approved budget: 360p proofs, max 15 credits; retakes approved 9 credits.
+Tool: Google Flow, project "Paskong Pinoy Remix — V10.1 Character Pickups" (https://flow.google.com/project/191409a2-b550-4ddc-8976-c2c483e060fc), model Omni 1.2 Flash, 9:16 vertical, 360p, 1 output, Ingredients-to-Video with each performer's own owner-supplied reference photo. Free plan — 50 credits, refresh daily 02:00. Spent: 23 credits (14 proofs + 9 retakes). Remaining: 27.
+Delivery: Drive `Final Teaser/Muse V10 Recast/` (folder 1eTK4q06C0vc_aijwLKXV3rBRP246-u3C). Isolated voice WAVs are 48 kHz mono stems extracted from the generated videos (Flow-generated speech). Full record: `Final Teaser/MUSE_V10_1_REGISTER_2026-12-02.md`. Local copies: `~/workspace/w252f-v101/proofs/`.
+Identity refs: Liezel owner photo 1RbSGaHX5R_ybN1SptpdNJailfVmjOYBB; Ate Ana ate_ana.jpeg 1EnZ08L8JhYSd_XRpfhvOg5jTPWdtnaa8; Ate Weng owner photo 1qpz7FwexMXEr38Hb_eV3IHHwOma06I9t. Face check by eye at first/middle/last frames vs the reference photo.
+
+| ID | File | Duration | Resolution | Drive file ID | Spoken line | QC |
+|----|------|----------|------------|---------------|-------------|----|
+| L10-01 t1 | L10_01_Liezel_Greeting_T1.mp4 | 5.03 s | 360×640, 24 fps | 196fPnT0UWFXR5bmUyJ-pCATdirmPWTWC | "Merry Christmas sa inyo, miss na miss ko na kayo." | SUPERSEDED — face match strong, but Flow burned in subtitles despite "no captions" in the prompt. Voice WAV 1AmyQXTQYr_IGWv3IkdjdS-X-C4Fd80Ku. |
+| L10-01 t2 | L10_01_Liezel_Greeting_T2.mp4 | 5.03 s | 360×640, 24 fps | 1tlmNYEa3bbQ-y2qt8fw-G1Z674nyYLPS | Same line | PASS — no subtitles/captions/text anywhere (verified at 2.5 s and 4.0 s); face match strong, hands out of frame, natural lip-sync, held smile. Voice WAV 195KVIQ_wp22EBELOBj3zk9DTP-WqmZ8w. |
+| A10-02 t1 | A10_02_AteAna_Line_T1.mp4 | 4.03 s | 360×640, 24 fps | 1cKnhdXLnHTkI1dsQlUzlw1W3l-eUbdp5 | "Kayang kaya, tara sali na!" | SUPERSEDED — identity drift: long loose hair, slimmer younger-looking face vs tied-back hair and rounder face in the reference; mostly profile framing. Voice WAV 1Vd50P9VCO536fsb0m4Lq2jgRLYQWVYaZ. |
+| A10-02 t2 | A10_02_AteAna_Line_T2.mp4 | 4.03 s | 360×640, 24 fps | 1Dna-GBxOoBpDefMMlu1082rWjWusscS3 | Same line | PASS — hair pulled back and tied, face-on from the first frame, rounder fuller face much closer to the reference; clear line, good front-facing lip-sync, broad held smile. Note: hands gesture into the bottom of the frame mid-line (natural delivery). Voice WAV 1WfZyWhHPwQRNva0nDBn23e36Mz_NoU9d. |
+| W10-01 t1 | W10_01_AteWeng_Line_T1.mp4 | 5.03 s | 360×640, 24 fps | 1bvbL_u2yVQDip1SrS1JtunSqRlM3l4SO | "Tara na sa Paskong Pinoy Remix!" | PASS — best of the three: tied-back hair, small hoop earrings, yellow top, brown cardigan, Christmas tree; clear line, welcoming open-palm gesture, warm smile held. Not retaken. Voice WAV 1wg7ZTwPoQPeuhSChvpoT9GswNlDrc6q4. |
+
+QA manifest in the Drive folder: V10_1_PROOFS_QA_MANIFEST.md (current copy 17q9ZWLEdCvjm6oLFsiIZdSxa-ysAJ4nY, 4,904 bytes; an older 3,352-byte copy 1N_QnEGXd5T12Aqn2Xbb_BYvGlqIkfr32 also sits in the folder and is superseded).
+
+**V10.1 proofs complete — all three PASS (Liezel T2, Ana T2, Weng T1).** Take 2 is the maximum per shot under the handoff — no third takes. Next: director approval of the proofs, then the full 9-shot queue (L10-02..06, A10-01, W10-01 full take) — NOT generated yet. Nothing published or posted.
