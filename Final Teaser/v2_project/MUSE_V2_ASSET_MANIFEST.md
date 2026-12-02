@@ -38,5 +38,30 @@ Refs in this folder under `refs/` (folder 1t90sS9l7Y01pSvVQiBAu0nLDkC-06bkK).
 
 **v5 batch complete — all 8 shots delivered, no shot failed the face check.**
 
+## v6 batch (2 Dec 2026) — V1 parol tunnel, V2 banderitas wipe, V3 poster out of phone, V4 falling parols loop, V5 light hit
+
+Brief: Claude handoff 2 Dec 10:20 (Final Teaser v6; Kathryn approved the whole elevation list 10:11/10:14 — title in poster lettering, no running subtitles, 0:22 dance shot becomes a parol tunnel). Assets only — no video edits until Kathryn says go.
+Tool: Muse video generation. Cost: $0.00 for every file.
+Delivery: Drive `Final Teaser/Muse V6/` (folder 1ihRNBjRZrnex7UEdUQmwwuxnd1rD8fVA), NOT the v2 folder. Full prompts + measurements: local `transitions-v2/v6/MANIFEST.md`.
+Native generation 720×1280 (V3: 704×1232), 24 fps; finals upscaled to 1080×1920 (lanczos), CRF 17, no audio.
+
+| ID | File | Duration | Resolution | Drive file ID | Prompt (short) | QC |
+|----|------|----------|------------|---------------|----------------|----|
+| V1 t1 | V1_parol_tunnel_take1.mp4 | 3.33 s | 1080×1920, 24 fps | 1hTftQ1jLhEifT5HOD384KmFvkd-XnAr0 | Camera pulls through a flat green phone screen into a glowing capiz-parol tunnel, flies through 3 large parol stars with flat green windows, ends in a white-gold bloom | PASS — frame 0 full green (97% green); bloom at end; green flat #00FF00-class. Note: star approaches measured ~0.8/1.5/2.5 s vs briefed 1.1/2.2/3.0 — slip dance clips ~0.3–0.5 s in the edit. |
+| V1 t2 | V1_parol_tunnel_take2.mp4 | 3.29 s | 1080×1920, 24 fps | 1FEeDB43-nn0UFgLtOgfjV-J9CpwripYf | Same prompt as take 1 | FAIL — only one star approach; no closing bloom, ends inside the green window. Single-star variant only. |
+| V2 t1 | V2_banderitas_wipe_take1.mp4 | 0.83 s | 1080×1920, 24 fps | 1jHuH3oVSOU9WnIngnncYZyou-IkkWEJI | Fiesta banderitas string swings left → right in 3D on pure black, covers most of the frame at midpoint | PASS — coverage 15% → 76% at midpoint → 0% at end; peak 85%. Note: flags mixed rectangles/swallowtails, not all triangular; orange appears. |
+| V2 t2 | V2_banderitas_wipe_take2.mp4 | 0.83 s | 1080×1920, 24 fps | 1WKvfY9nDmlJWbIShgmIUEQjuGCsJwxG2 | Same prompt as take 1 | FAIL — coverage rises to 67% with no exit; midpoint 54% (under 70%). A cover, not a wipe. |
+| V3 t1 | V3_poster_out_of_phone_take1.mp4 | 2.00 s | 1080×1920, 24 fps | 1xU3jVh10iO7_kh-qjxZeaBcCrmsD9ex1 | Card rises out of the phone screen in 3D, flips toward camera, fills ~80% of frame; flat green face; arm/sleeve only, no face (ref: draft 1.00 s frame) | FAIL — Monica's face visible throughout; card ends ~50% width. |
+| V3 t2 | V3_poster_out_of_phone_take2.mp4 | 2.00 s | 1080×1920, 24 fps | 1lIBrl6uQVK-Z2dnqDmLWBYmYK3aKV00P | Same prompt as take 1 | FAIL — face visible throughout; card ends ~65% width. Better card motion of the two. |
+| V4 t1 | V4_falling_parols_take1.mp4 | 10.00 s | 1080×1920, 24 fps | 1k75vDCgt2ApbTGCJV7Q-r1a4bWQHrnDf | Small capiz parols, gold confetti + sparkles drift down at three depths on pure black, seamless loop | PASS — loop seam 0.94 after 1 s fade-in/out (raw seam 37.56). |
+| V4 t2 | V4_falling_parols_take2.mp4 | 10.00 s | 1080×1920, 24 fps | 1QliiO95fTQ2mrHX08p9AQGeS7VXRgW0Y | Same prompt as take 1 | PASS with notes — seam 0.95. Bells + holly sprigs are off-brief extras; opening frame half-empty on the left. Take 1 is cleaner. |
+| V5 t1 | V5_light_hit_take1.mp4 | 0.42 s | 1080×1920, 24 fps | 1eKx7H1IEgYgVmbOwEPTcUVSZJVZdhsik | Short warm-gold lens flash with star glint on pure black, peak by frame 3 | PASS — peak at frame 3 (YAVG 74.6). Note: starts already bright, no black lead-in. |
+| V5 t2 | V5_light_hit_take2.mp4 | 0.42 s | 1080×1920, 24 fps | 1yRjoeBkn2sDssiXNbnL9OfsAKR1tz5rP | Same prompt as take 1 | PASS — peak at frame 3 (YAVG 104.3). Bigger, brighter multi-ray starburst; the stronger hit. Same no-black-lead-in note. |
+| V3 r1 | V3_poster_out_of_phone_retake1.mp4 | 2.00 s | 1080×1920, 24 fps | 1ppCjPChAnLYg6dJeFJH6nra9Sz44fH6O | Same prompt as take 1, cropped arms/phone-only reference (no face in ref) | FAIL — opening is clean (neck-down, no face) and the card rises/flips flat green, but a lips/chin sliver enters the top edge from ~1.5 s; card ends 73% width. |
+| V3 r2 | V3_poster_out_of_phone_retake2.mp4 | 2.00 s | 1080×1920, 24 fps | 129ijjzUroCfFrLXCfKT0Q8N2ATH7VWYu | Same prompt as retake 1 | PASS with notes — delivered final is the face-free window raw t7.5–9.5 s: no face at first or last frame, flat green centre (0,236,10), card ~89% width, all four corners sharp. NOTE: static hold, not the rise+flip — the rise happens earlier in the raw while the face is visible. Usable for pinning the poster; the rise is still undelivered. |
+
+**v6 batch complete — V1–V5 all generated (12 files). V3's rise motion is still undelivered (see Still to come).**
+
 ## Still to come
-- Nothing — v2 shots M1–M8 and all 8 v5 shots (N1/N2/N3/N4/A1/A2/A3/A4) are delivered.
+- **V3 rise motion** — retake 2 is a static hold; the rise out of the phone + flip is not delivered clean. Next attempt needs a different method (pure text-to-video with no reference image, or practically filmed phone + green card) — Kathryn's call.
+- **V1 take 1 timing** — star approaches measured ~0.8/1.5/2.5 s vs briefed 1.1/2.2/3.0 s; slip the dance clips ~0.3–0.5 s in the edit, or re-time the tunnel if Kathryn wants exact hits.
