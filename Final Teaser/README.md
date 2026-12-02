@@ -1,5 +1,13 @@
 # Paskong Pinoy Remix — Final Teaser
 
+## LATEST PRODUCTION STATUS — 2 DEC 2026: V5 SCORE GENERATED
+
+**Current editorial authority:** [V5 story & Muse brief](V5_STORY_AND_MUSE_BRIEF.md) (new **~58s** cut, not the older 70s V3), [V5 Muse handoff](MUSE_HANDOFF_V5.md), and [Muse completed asset manifest](v2_project/MUSE_V2_ASSET_MANIFEST.md). **Muse v5 batch completed with 8 assets** (N1/N2/N3/N4 and A1/A2/A3/A4, owner-confirmed creation at $0 generation charge). The prior 70s director review v1 was **rejected** due to jarring cuts, dead air and off-sync captions; current V5 production corrects these through word-safe J/L cuts, a branded frame, a compact dance-on-phone sequence and beat-locked music.
+
+**Suno V5 score produced 2 Dec:** One cover generation from approved Gospel Funk 1A made [Take A](https://suno.com/song/a0e23d17-8bb2-4d94-a75c-3c283b2d3039) and [Take B](https://suno.com/song/50394e3f-8b26-4879-9633-e50f51fc9691) for **10 credits**. **40 credits remain**; both songs complete and instrumental. Take A is the provisional editorial preference. **IMPORTANT: Suno Free account has 0 download credits, so neither song's WAV/MP3 is yet available.** The [Final Teaser/Music folder](https://drive.google.com/drive/folders/1_PzeISslEthQbS8IWZosvofAND8rWW7E) is created but empty. See [full song IDs, beat/sound QA, licence and export blocker](SUNO_V5_SCORE_RESULT_2026-12-02.md).
+
+**No claim that V5's final stitched review/master has been exported or approved.** The V3/70s production handoffs farther down this README are historical; do not resume them by default. Source music needs an authorized file export before Claude can mix it. Suno Free output is non-commercial, and later upgrading does not automatically license earlier songs for commercial use.
+
 ## 2 DEC 2026 — DIRECTOR REVIEW v1: REJECTED BY OWNER (below the birthday-video bar)
 
 **Owner verdict 00:38 Manila:** jarring cuts (Monica jump cuts), too much dead air, subtitles out of sync. No render work until the v2 plan is agreed: **[assessment and v2 plan](FINAL_TEASER_REVIEW_v1_ASSESSMENT.md)**.
