@@ -60,8 +60,21 @@ Native generation 720×1280 (V3: 704×1232), 24 fps; finals upscaled to 1080×19
 | V3 r1 | V3_poster_out_of_phone_retake1.mp4 | 2.00 s | 1080×1920, 24 fps | 1ppCjPChAnLYg6dJeFJH6nra9Sz44fH6O | Same prompt as take 1, cropped arms/phone-only reference (no face in ref) | FAIL — opening is clean (neck-down, no face) and the card rises/flips flat green, but a lips/chin sliver enters the top edge from ~1.5 s; card ends 73% width. |
 | V3 r2 | V3_poster_out_of_phone_retake2.mp4 | 2.00 s | 1080×1920, 24 fps | 129ijjzUroCfFrLXCfKT0Q8N2ATH7VWYu | Same prompt as retake 1 | PASS with notes — delivered final is the face-free window raw t7.5–9.5 s: no face at first or last frame, flat green centre (0,236,10), card ~89% width, all four corners sharp. NOTE: static hold, not the rise+flip — the rise happens earlier in the raw while the face is visible. Usable for pinning the poster; the rise is still undelivered. |
 
-**v6 batch complete — V1–V5 all generated (12 files). V3's rise motion is still undelivered (see Still to come).**
+**v6 batch complete — V1–V5 all generated (12 files). V3's rise motion was delivered by the text-to-video retry below.**
+
+## V3 — Poster out of the phone, TEXT-TO-VIDEO RETRY (2 Dec 2026)
+
+Brief: follow-up to the v6 batch — pure text-to-video, NO image reference (the method change that fixed the face problem). Assets only — no video edits until Kathryn says go.
+Tool: Muse video generation. Cost: $0.00 for every file.
+Delivery: Drive `Final Teaser/Muse V6/` (folder 1ihRNBjRZrnex7UEdUQmwwuxnd1rD8fVA). Full prompt + measurements: local `transitions-v2/v6/MANIFEST.md`.
+Native generation 720×1280, 24 fps; finals upscaled to 1080×1920 (lanczos), CRF 17, no audio.
+
+| ID | File | Duration | Resolution | Drive file ID | Prompt (short) | QC |
+|----|------|----------|------------|---------------|----------------|----|
+| V3 to1 | V3_poster_out_of_phone_textonly_take1.mp4 | 2.00 s | 1080×1920, 24 fps | 1bNDZhtFtuVQwEZiNH1tftf51AzhxHuyq | Pure text-to-video, no reference. Camera frames chest-down only — no face, no head, no shoulders. Card rises out of the phone screen in 3D, flips toward camera, fills ~80% of frame; flat green face; corners sharp | PASS — NO FACE in any frame (0/25/50/75/100% by eye); card rises/flips, flat green (centre RGB 13,253,8), corners sharp. Card ends 72% width (brief ~80% — close). **The V3 rise is delivered.** |
+| V3 to2 | V3_poster_out_of_phone_textonly_take2.mp4 | 2.00 s | 1080×1920, 24 fps | 1bk_cWH5JFe-MUqQKF6srH9r5pG32VlPF | Same prompt as take 1 | FAIL — no face, flat green, corners sharp, rise+flip correct — but the card ends only ~48% width vs briefed ~80%: too small to carry the poster. |
+
+**Method verdict:** dropping the reference image fixed the face problem — neither text-only take shows a face at any point, where all four reference-based takes did.
 
 ## Still to come
-- **V3 rise motion** — retake 2 is a static hold; the rise out of the phone + flip is not delivered clean. Next attempt needs a different method (pure text-to-video with no reference image, or practically filmed phone + green card) — Kathryn's call.
 - **V1 take 1 timing** — star approaches measured ~0.8/1.5/2.5 s vs briefed 1.1/2.2/3.0 s; slip the dance clips ~0.3–0.5 s in the edit, or re-time the tunnel if Kathryn wants exact hits.
