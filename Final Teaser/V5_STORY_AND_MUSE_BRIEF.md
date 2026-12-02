@@ -1,5 +1,7 @@
 # Final Teaser v5: branded frame, tighter dance, new scenes and Muse/Flow brief
 
+> **AUDIO FILE DELIVERED — 2 DEC 2026:** The owner supplied an iPhone screen recording playing **“Paskong Pinoy Remix V5 — Gospel Funk Instrumental Score”**. Its audio was extracted and **both [AAC/M4A](https://drive.google.com/file/d/1RlVOXDk3-Vw_RoSfc3I-ExOIuGEV_juo/view?usp=drivesdk) (64.603s) and [editor WAV](https://drive.google.com/file/d/1-85LVk2noGVSlG-EhrnO_7D_0sbAXC1l/view?usp=drivesdk) (64.596s)** are now in the verified [Final Teaser / Music](https://drive.google.com/drive/folders/1_PzeISslEthQbS8IWZosvofAND8rWW7E) folder. **This supersedes all earlier statements in this document that no audio file has been uploaded.** Exact Take A/B identity is unverified because the screenshot shows no song ID. First ~0.795s is silent; peaks reach 0 dBFS (inspect for clipping). Free-plan non-commercial licensing remains unchanged. **Read [the audio extraction/Drive/Claude handoff ledger](V5_MUSIC_AUDIO_FILE_DELIVERY_2026-12-02.md)** before editing. No extra Suno credits used for extraction.
+
 **Owner notes, 2 Dec 2026, 07:03 Manila:**
 - Do not blur logos.
 - No word may ever be cut off.
