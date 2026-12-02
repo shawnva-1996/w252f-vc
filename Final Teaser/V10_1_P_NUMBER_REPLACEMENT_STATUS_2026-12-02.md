@@ -1,6 +1,8 @@
 # V10.1 — EXACT NEW MP4 → OLD P NUMBER REPLACEMENTS (2 Dec 2026, evening SGT)
 **Authoritative status following direct verification of Muse's latest GitHub register, current Drive QA manifest and physical V10 Recast folder listing.**
 
+> **LATEST CLIENT FEEDBACK — 2 DEC 2026, CREATIVE PAUSE (overrides prior V10.1 queue):** Do **not** continue charged Muse generations or Adrian full master edit until the shortened, more expressive teaser is approved. See [V11 client-pause + expressive Omni/VO plan](V11_CLIENT_FEEDBACK_PAUSE_AND_EXPRESSIVE_VO_2026-12-02.md). Client requests more festive anticipation, energy and emotion; proposed line **"Mga Kapatid… are you ready? 2 days to go na lang Christmas Party na! We see you there!"** is DATE-DEPENDENT: **2 days** is only correct for **Friday 4 Dec** before **Sunday 6 Dec** event. The owner will film **Kath and Cristy** to provisionally replace **P14 existing trio**; **REMOVE P13 Tita Tere / Weng** entirely for shorter cut (retain archived files). **IMPORTANT factual correction:** A10-01 **Ate Ana P11 PHONE T1 MP4 DOES NOW EXIST and passed latest Muse Drive QC**: [file ID `1A_8zeW01qXHGb_oeKGmQtqIOw4-cGWqV`](https://drive.google.com/file/d/1A_8zeW01qXHGb_oeKGmQtqIOw4-cGWqV/view). The older 'A10-01 missing' lines farther below are **STALE**. Newer V10 Rian T3 takes may have poor speech; not automatically preferred to validated T2. **Adrian remains human master editor; Muse operates Google Flow only when new generation approved.**
+
 **Director's new clarification:** `W10-01 = NEW P13`. `A10-02 = NEW P12`. `A10-01 is the missing NEW P11`.
 
 | P-number from previous teaser | Previous actor / function | **Current actor and Muse shot** | Actual file / verified Drive link | Status / Adrian action |
