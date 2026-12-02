@@ -3,6 +3,8 @@
 **Your role:** create only the newly necessary portrait/voice shots and bridging footage for Ate Leizel, deliver verified source files to Drive. **Claude assembles/edit-mixes**.  
 **Creative authority:** [V9 director casting decision](V9_LEIZEL_MAIN_RECAST_DIRECTOR_DECISION_2026-12-02.md); prior [V8 Leizel shot](MUSE_HANDOFF_V8_LEIZEL.md), [V6 special effects](MUSE_HANDOFF_V6.md), [frontier-quality standard](../video-standard/FRONTIER_STYLE_W2N4_NOVDEC_BDAY.md).
 
+> **V10 OVERRIDE (2 DEC 2026):** This V9 handoff's **Liezel protagonist L9-A/B/C/D/E/F** tasks remain useful, but it wrongly leaves **Liezel** in the P11+V8 support slot and **Tere** in P13 under the newest casting direction. Both supporting roles changed: **Anna now P11/late rules voice**; **Ate Weng (Rowena) now P13**. Stop/hold those until genuine new actor references are verified, and **never assign Liezel images to Anna**. Read **[Muse V10 handoff](MUSE_HANDOFF_V10_ROLE_RECAST.md)** and **[V10 casting map](CAST_V10_ROLE_MAP.json)** first.
+
 ## 0. Owner/leader change you must follow
 
 **"Si Leizel lagay sa main, replace si Monica."** The **whole protagonist** is now Ate Leizel, **NOT** Monica. Prior V8 only swapped one line and is not enough. Do **not** use Monica's face/voice/body/sleeve in new lead-character shots or generate a deceptive face-replacement of Monica's old performances. Leave other actors unchanged.
