@@ -78,3 +78,22 @@ Native generation 720×1280, 24 fps; finals upscaled to 1080×1920 (lanczos), CR
 
 ## Still to come
 - **V1 take 1 timing** — star approaches measured ~0.8/1.5/2.5 s vs briefed 1.1/2.2/3.0 s; slip the dance clips ~0.3–0.5 s in the edit, or re-time the tunnel if Kathryn wants exact hits.
+
+## v8 batch (2 Dec 2026) — L8 Ate Leizel talking clip, "Kayang kaya, tara sali na!"
+
+Brief: Claude handoff 2 Dec 12:30 (owner Kathryn approved 12:26). Leizel now says "Kayang kaya, tara sali na!" at ~0:39 in the V8 cut, replacing Monica's "Walang problema, madali lang yan!", just before Mommy Tere's "Tara na sa Paskong Pinoy Remix!". Assets only — no video edits made.
+Tool: Muse video generation (model not reported by the tool). Voice: Gemini TTS (gemini-2.5-flash-preview-tts, voice Leda). Cost: $0.00 for every file (no paid credits spent).
+Delivery: Drive `Final Teaser/Muse V8/` (folder 1FbcI16fCS6K9jGI-SAxOmUhYtJ5XMLVV). Full prompts + measurements: local `transitions-v2/v8/MANIFEST.md`.
+Image-to-video from the P11 frame at 1.00 s (`P11_AteLeizel_phone_source_D_v1.mov`, Drive 1HfWpG73UmyXe3OZrHXgtQxqDgWFSjRQl); no updated Leizel photo had arrived in Drive by 12:38. Face check by eye at first/middle/last frames vs the start frame; voice verified by faster-whisper transcription.
+Native generation 640×1168, 24 fps; finals upscaled to 1080×1920 (lanczos), CRF 17, voice muxed in (generated audio replaced).
+
+| ID | File | Duration | Resolution | Drive file ID | Prompt (short) | QC |
+|----|------|----------|------------|---------------|----------------|----|
+| L8 t1 | L8_leizel_t1.mp4 | 3.50 s | 1080×1920, 24 fps | 1f0GmBuZywGnW5v9Q0cuyhYangVxsll8c | Same woman, dark navy top, warm Christmas tree bokeh living room; chest-up, looks into lens, smiles, lowers phone out of frame, says "Kayang kaya, tara sali na!" with a small "come on" wave on "tara"; face exactly as in the reference frame | PASS — face holds at first/middle/last by eye, no younger/rounder drift; phone already out of frame; open-palm wave up mid-clip on "tara"; ends on a big smile. Voice (2.56 s) delayed 0.38 s, onset ~0.40 s. Note: mouth runs ~0.3 s past the voice at the tail. |
+| L8 t2 | L8_leizel_t2.mp4 | 4.21 s | 1080×1920, 24 fps | 1YeRsP36fvQVSiD_zcNbQ3t96-KGsvMTF | Same prompt as take 1 | PASS with notes — face holds at first/middle/last; the "come on" wave is the clearer of the two (open palm, held up at the end). Notes: (1) phone still up in the first ~1.5 s, showing the teaser poster — the source frame's own prop, not added text; it lowers by ~t3. Take 1 is the phone-free option. (2) Mouth runs ~1.1 s past the voice at the tail (slower delivery). |
+| L8 t1 wav | L8_leizel_t1_voice.wav | 2.56 s | 48 kHz mono | 1bgN7rd0ClH0QzGT0w51nNbQLE3C-PaqJ | Gemini TTS Leda — "Kayang kaya, tara sali na!" | Voice only — transcribed back "Kayang kaya. Tara, sali na!". |
+| L8 t2 wav | L8_leizel_t2_voice.wav | 2.48 s | 48 kHz mono | 1M0tz9J2YiTLjGwRuZ0eWbkRhwJpTk5r- | Gemini TTS Leda — "Kayang kaya, tara sali na!" | Voice only — transcribed back "Kayang kaya, Tara, sali na." (take 2's call hit the free-tier 429 on gemini-1 and gemini-2 first, succeeded on gemini-3). |
+
+**Duration note:** brief asked ~2.6 s, but the generator speaks the line slower than the 2.5 s TTS voice (t1 2.8 s, t2 3.6 s), so the honest windows covering the whole line with a smile at both ends are 3.5 s (t1) and 4.2 s (t2). No retiming applied — speeding a talking person would look wrong. The editor can trim head/tail to fit the ~0:39 slot.
+
+**v8 batch complete — both takes pass the face check (2 video files + 2 voice WAVs).**
