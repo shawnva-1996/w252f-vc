@@ -1,5 +1,7 @@
 # Paskong Pinoy Remix — Final Teaser
 
+> **MUSE CAST-VERIFICATION AUDIT — 3 DEC 2026:** The owner is uploading the compiled **60.33s Prelude** directly to Muse. Before revising cast lists, Muse must perform independent **video-first visual and audio analysis**, assign neutral `PERSON_A...` IDs per scene, timecode exact actual speech, report recurring people and evidence-based discrepancies versus the old GitHub cast, and **not name the two closing participants as Kath/Cristy**. [Read the full multimodal Muse handoff](MUSE_PRELUDE_MULTIMODAL_CAST_AUDIT_HANDOFF_2026-12-03.md). **Read-only analysis; no Flow generation, credit spend, or video modification.**
+
 ## SEPARATE CURRENT PRELUDE — OWNER UPLOAD 3 DEC 2026 (60.33s)
 
 **The 60.333-second Prelude is a NEW, SEPARATE production item**; it does not replace the distinct owner's 16.533-second teaser pinned below. [Watch Prelude MP4](https://drive.google.com/file/d/1WKqB4h9nuWOJ4WxHBp4Zpab4NO0SUFTs/view) (verified Drive ID `1WKqB4h9nuWOJ4WxHBp4Zpab4NO0SUFTs`). **Latest owner correction: Kath and Cristy ARE NOT the two real-life closing speakers.** The final ~53–60-second two-person closing scene is **unidentified** until owner/boss names the people. Do not place Kath/Cristy labels in its EDL, credits, prompts or caption. The working earlier named cast assignments remain Liezel, Jessa, Susie, Margie, Ate Ana, Ate Weng/Rowena, Ate Joy and Renee; the historic dance contributors also remain unnamed.
