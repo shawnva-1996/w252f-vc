@@ -87,7 +87,7 @@ Code: `scripts/`. `build_audio.py` (mix), `mdx_separate.py` (music stem), `compo
 
 ## Legal / release flags
 
-1. **Music under the duo: source and rights unknown.** Confirm before release.
+1. **Music under the duo:** source not identified. Shawn confirmed on 3 Dec 2026 (14:25 SGT) that this teaser is for **personal use only, not commercial distribution**, so rights are not a release blocker. Re-check if that ever changes.
 2. "2 days to go" is date-sensitive: true only on Fri 4 Dec 2026.
 3. The two people should be named only if the owner confirms who they are.
 4. The CITY HARVEST CHURCH backdrop and the N420F & W252F poster are the organisers' own materials. Nothing was altered.

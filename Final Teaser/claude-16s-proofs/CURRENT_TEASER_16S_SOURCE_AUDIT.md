@@ -66,7 +66,7 @@ Heard by two Whisper passes on the teaser mix and again on the clean unedited fo
 
 ## 5. Music and rights
 
-- The music under the duo has **not been identified**. It is not separable from the current teaser except with AI stem separation (MDX-Net Kim_Vocal_2, used only as a ducked bed in the proof). **Its rights are unknown.** Confirm the source before anyone publishes.
+- The music under the duo has **not been identified**. It is not separable from the current teaser except with AI stem separation (MDX-Net Kim_Vocal_2, used only as a ducked bed in the proof). Shawn confirmed on 3 Dec 2026 that the teaser is **personal use only, not commercially distributed**, so the unidentified music is not a release blocker.
 - The envelope opening and the poster sparkle sounds come from the current teaser's own mix and keep whatever licence they already have.
 - Per the handoff, the old Suno score (Free plan, non-commercial) was **not** brought in.
 
