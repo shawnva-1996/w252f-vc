@@ -3,6 +3,8 @@
 **Date of user upload:** 3 December 2026.  
 **STATUS:** NEW SEPARATE PRELUDE production track, *not* a replacement or extension of the owner's separate current 16.53s teaser. **Cast/creative changes awaiting boss confirmation; no finalized revised master, no new Muse generation, no publish approval.**
 
+> **OWNER CAST CORRECTION — 3 DEC 2026 (latest): KATH AND CRISTY ARE NOT THE REAL-LIFE FINALE.** Do not assign either name to the last two visible people or describe Kath/Cristy as appearing in this uploaded prelude. The final two on-screen participants' names are **NOT VERIFIED**; retain the real footage unchanged pending owner/boss confirmation. This supersedes the provisional row and 10-person count in earlier drafts.
+
 ## 1. Exact source / delivery evidence
 - User-uploaded source file \`9e91e6bd-1691-4fcb-aecb-95d682996f8f.mp4\`, SHA256 \`5b971a4015a762737531d45ee8b6d2300929f1a5701e295040827a1a2b53aea0\`, original **37,314,574 bytes**.
 - ffprobe **60.333333s**, **1810 video frames**, video **512×910 H.264 / 30fps**, audio **AAC stereo / 48000 Hz**. Do NOT assume the spoken words were transcribed from this uploaded audio; frame analysis plus earlier production script mapping establishes a working cast.
@@ -27,16 +29,16 @@
 | 7 | **Ate Joy** | P14 original group LEFT | ~44–46s | Group invitation | Confirm KEEP vs CUT |
 | 8 | **Renee** | P14 original group CENTER (male) | ~44–46s | Group invitation | Confirm KEEP vs CUT |
 | — | **Ate Ana (same person as #5)** | P14 original group RIGHT | ~44–46s | Group invitation; counted once | Do NOT count as another actor |
-| 9–10 | **Kath and Cristy** (provisional labels from owner's earlier plan) | New real-person ending after original program/flyer | ~53–60s | Actual two-person filmed invitation in front of City Harvest Church step-and-repeat | **Verify names/positions against actual source**; the video alone does not independently establish their identities |
+| — | **Two on-screen speakers — names UNCONFIRMED; NOT Kath/Cristy** | Recorded closing section after original program/flyer (no individual P-number verified) | ~53–60s | Two-person footage in front of City Harvest Church step-and-repeat | **Identity of both participants must be confirmed by owner/boss**; do not invent names or labels |
 
-**WORKING DISTINCT NAMED PEOPLE: 10** (Liezel, Jessa, Susie, Margie, Ana, Weng, Joy, Renee, Kath, Cristy) **plus unidentified real historical dancers**. Some names are owner-assigned in past production files; the final pair is still only provisional based on filming plan. **Current upload includes Weng and original trio as well as live two-person outro despite previous December 2 request to remove/replace**. Do NOT silently delete, recast or claim boss approval.
+**WORKING DISTINCT NAMED ACTOR ASSIGNMENTS: 8** (Liezel, Jessa, Susie, Margie, Ate Ana, Ate Weng, Ate Joy, Renee), **plus two visually present closing speakers whose names are unverified, and additional uncredited real historical dancers**. The eight names reflect previous owner-labeled production assignments; they are not independently identified from the uploaded video. **Kath and Cristy are explicitly NOT the closing speakers per owner correction.** Current upload appears to include Weng and the original trio despite earlier calls to remove those; ask boss whether each scene remains. Do not silently delete, recast or claim boss approval.
 
 ### Observed non-cast scenes
 - ~0s current branded Paskong Pinoy Remix / dance hook.
 - ~14–21s genuine past Christmas dance footage.
 - ~30–33s actual contest-rules graphic (poster not to be AI rewritten).
 - ~47–53s event program/flyer hold; existing festive border/title graphics.
-- ~53–60s real two-person finale after flyer.
+- ~53–60s genuine two-person recorded closing segment after flyer; **both speaker names unverified and not Kath/Cristy**.
 
 ## 3. User's requested creative changes (3 Dec 2026)
 
@@ -44,11 +46,11 @@
 2. **Make “Ang saya naman dito!” MORE JOYFUL**. Previous P02 lead was Monica and recast as **Liezel**. Confirm in actual source who speaks it and the exact words. Target natural bright surprise, eyes light up, happy laugh, joyful upswing in vocal timbre and clear Taglish diction, brief happy held smile; not screaming, no voice/name drift or added words. **One 3–5s emotional image+voice proof first**, no unapproved full batch.
 3. **If possible, raise EVERY character's emotional energy** without replacing people or making everyone shout: gentle warmth in greeting, playful curiosity in invitations, genuinely enthusiastic smile/gesture in accepted participation, warm high energy for Weng and group, *real live two-person ending stays authentic*. Emotion can be built via Flow's voice/performance features where available, Gemini TTS, careful soundtrack, pacing and reaction cut timing.
 4. Preserve birthday-frontier technical standard (real 3D type, subtle transitions, accurate captions/type, readable poster, non-clipped speech, authentic human faces, professional mix, 9:16 1080×1920 upscale appropriately, phone/projector QA).
-5. **DO NOT REGENERATE THE WHOLE 60s including the real archive and the real Kath/Cristy ending**. “All actors happier” should mean selective new performances of the AI actor shots only; static official poster text inserted by editor, stage footage not synthesized.
+5. **DO NOT REGENERATE THE WHOLE 60s including the real archive and the genuine two-person closing footage (actors' names unverified; NOT Kath/Cristy)**. “All actors happier” means selective new performances of approved AI actor shots only; official poster text is inserted by the editor, and historic stage footage stays authentic.
 
 ## 4. Authoritative execution order
 
-- **First:** boss confirms working 10-person roster and whether Weng plus trio remain in the prelude; confirms last pair names and whether to retain the existing phone/rules sequence after removing Ana spoken sentence.
+- **First:** boss checks the **eight working named cast assignments**, confirms the names of the **two unidentified closing speakers (not Kath/Cristy)**, decides whether Weng plus the trio remain in the prelude, and confirms whether to retain the phone/rules sequence after removing Ana's spoken sentence.
 - **Next:** Claude technical operator creates actual dialogue EDL from source and trims the P12 spoken line; builds 1 clean post-P12 sequence proof. Adrian is the HUMAN master editor, final manual integration and exports. No fake lip-sync replacement.
 - **Muse:** if director/owner approves, use Google Flow cloud browser + Omni Voice Performance/voice reference (only controls actually available) to make a **single expressive P02 proof**. After approved result and cost, generate other selected **AI** speaking parts; no added spoken words or burned subtitles, preserve consented face and authentic vocal identity where permitted. Source details in [Muse prelude emotional-performance handoff](MUSE_PRELUDE_EXPRESSIVE_GOOGLE_FLOW_HANDOFF_2026-12-03.md).
 - **Claude** also prepares the new prelude's mastering/technical layers for Adrian (drop-out-free audio transitions, authentic fixed 3D titles and frame treatment, music ducking). No parallel independent full edit.
