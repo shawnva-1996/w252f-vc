@@ -73,6 +73,56 @@ original clip + `liezel_owner.jpg`.
    quoted 12 credits (its 720p price) for an approved 360p plan. Reject a
    wrong quote and have the plan corrected rather than paying for a
    resolution you did not approve.
+10. **"Save new voice" silently fails unless the "Sample dialogue" field is
+    filled.** Flow gives no error — the voice just doesn't save. Fill the
+    standard sample dialogue for every new voice, and confirm the voice
+    appears in the project's Voices list (the list only refreshes after
+    closing/reopening the ingredients panel) before generating with it.
+11. **A generation can fail at the audio step with a refund.** 3 Dec: S05
+    failed with "Audio generation failed. Please try a different prompt or
+    send feedback." — 0 credits net, refund promised. The frame and the
+    saved voice stay in place, so a retry is a fresh 4-credit generation
+    and needs the owner's call; never click Retry on a Failed card without
+    it.
+12. **Editing a saved custom voice's direction may not persist — verify the
+    read-back before generating.** 3 Dec: "Achernar custom" was edited to
+    the S10 direction and saved, but still showed the P02 direction
+    afterwards, so S10 was generated carrying the P02 direction. Check the
+    voice text reads back correctly; never assume an edit stuck, and never
+    write in an instruction that a voice text is "already saved" without
+    having verified it.
+13. **Whisper first-word timestamps of 0.00 s are unreliable — verify speech
+    onset with audio energy before calling a pre-roll a fail.** 3 Dec:
+    S10 and S09 both showed a first word at 0.00 s, but RMS energy showed
+    ~1 s of near-silence before speech on both. Measure the onset; don't
+    trust the timestamp alone.
+
+## What happened — retake batch, 3 Dec 17:11–17:44 (S10, S04, S05, S09)
+
+Shawn: "Your P02 passes is more expressive so let's do the same for the
+rest." Four P02-style generations, image + audio only, Omni 1.2 Flash,
+9:16, 360p, 4 s. **Three succeeded, S05 failed at the audio step (see
+rule 11). Cost 12 credits; balance 46 → 34.** S15 not generated (held
+pending the boss KEEP decision). QC: `RETAKES_S10_S04_S09_QA.md`
+(Drive "Expressive Flow Proofs" folder).
+
+- **S10 "Of course, siyempre!" (Liezel): PASS with caveats** — line once,
+  pre-roll ~1.0 s, post-roll 1.77 s, identity pass. Caveats: generated
+  with the P02 voice direction, not the S10 direction (rule 12); odd
+  ~1.2 s pause between "Of" and "course" — verify by ear; no parol
+  border, tighter crop.
+- **S04 "Gusto mo bang sumali?" (PERSON_B): FLAG, verify by ear** — heard
+  as "Gusto mo bang sumale?" by both faster-whisper small AND medium. If
+  the voice really says "sumale", the take is wrong. Everything else
+  passes (pre-roll ~0.8 s, post-roll ~1.0 s, identity pass, parol border
+  intact).
+- **S09 "Sama ka sa amin?" (PERSON_D): PASS with caveats** — words
+  correct, pre-roll ~1.0 s, post-roll 1.93 s, identity pass, parol
+  border intact. Caveat: transcribed as a statement ("amin!") rather
+  than a question — the inviting-question lift may not have landed;
+  verify by ear.
+- New voices saved: "S04 Aoede custom", "S05 Autonoe custom",
+  "S09 Callirrhoe custom" (rule 10 applied — sample dialogue filled).
 
 ## Artefacts left in place
 
@@ -84,6 +134,8 @@ original clip + `liezel_owner.jpg`.
 - `liezel_owner.jpg`, `ate_ana.jpg`, `ate_weng_rowena.jpg` remain in the Flow
   project "Paskong Pinoy Remix — V10.1 Character Pickups"; custom voice
   "Achernar custom" remains saved in the project.
-- Flow balance at time of writing: 50 credits (free plan, refreshes 02:00).
+- Flow balance at time of writing: 34 credits (3 Dec ~17:44, after the
+  S10/S04/S09 batch; free plan, refreshes 02:00). P02-era balance was
+  50 → 46.
 - P12/S14 removal stands: whole shot out (36.33–39.67 s, frames 1090–1190),
   57.00 s EDL in `PRELUDE_V2_57S_EDL.md` (local; Claude/Adrian own the edit).
