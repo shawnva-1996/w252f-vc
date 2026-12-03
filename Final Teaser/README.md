@@ -1,5 +1,19 @@
 # Paskong Pinoy Remix — Final Teaser
 
+## SEPARATE CURRENT PRELUDE — OWNER UPLOAD 3 DEC 2026 (60.33s)
+
+**The 60.333-second Prelude is a NEW, SEPARATE production item**; it does not replace the distinct owner's 16.533-second teaser pinned below. [Watch Prelude MP4](https://drive.google.com/file/d/1WKqB4h9nuWOJ4WxHBp4Zpab4NO0SUFTs/view) (verified Drive ID `1WKqB4h9nuWOJ4WxHBp4Zpab4NO0SUFTs`). **Latest owner correction: Kath and Cristy ARE NOT the two real-life closing speakers.** The final ~53–60-second two-person closing scene is **unidentified** until owner/boss names the people. Do not place Kath/Cristy labels in its EDL, credits, prompts or caption. The working earlier named cast assignments remain Liezel, Jessa, Susie, Margie, Ate Ana, Ate Weng/Rowena, Ate Joy and Renee; the historic dance contributors also remain unnamed.
+
+**Current requested Prelude edits:** **REMOVE** Ate Ana's “Kayang kaya, tara sali na!” line/shot; make **“Ang saya naman dito!”** genuinely happier and assess more warmth/excitement in other RETAINED AI performances, not real archival dancing or the authentic two-person closing footage. The boss must confirm KEEP/CUT for Weng and P14 trio; don't quietly follow outdated assumptions. No new Muse credits or final cut approved yet.
+
+- [**Prelude source, corrected boss-check cast list and scene decisions**](PRELUDE_60S_SOURCE_CAST_BOSS_REVIEW_2026-12-03.md).
+- [**Muse Google Flow emotional P02 proof handoff**](MUSE_PRELUDE_EXPRESSIVE_GOOGLE_FLOW_HANDOFF_2026-12-03.md) — selective consented expressive clips only after cost/owner approval; never fabricate closing speaker names.
+- [**Claude audio-removal and technical edit-proof handoff**](CLAUDE_PRELUDE_AUDIO_P12_REMOVAL_2026-12-03.md) — create word-safe cut of Ana sentence; Adrian retains human master editor role.
+
+**The 16.53s teaser section below remains correct for that OTHER video**. Do not confuse assets or deadlines between the prelude and short teaser.
+
+---
+
 > **3 DEC 2026 — ORIGINAL UNEDITED MP4 ALSO AVAILABLE:** A **separate 12.8-second owner-supplied original** (512×910/30fps H.264/AAC) has been uploaded to Drive [here](https://drive.google.com/file/d/1g1b14z-4IrQeMrDxADA4NXVsx9K_X-fK/view), verified as file ID `1g1b14z-4IrQeMrDxADA4NXVsx9K_X-fK`, stored under [Current Teaser Baseline / Original Unedited Footage](https://drive.google.com/drive/folders/1tik5_XWBX3FheTmqhloe33uWZMqbrhCX). **The original is raw-source material; the previously uploaded 16.533s edited teaser REMAINS current creative baseline.** Claude must compare both and preserve the user's real voice, performances and usable edit handles; Adobe/Remotion/etc technical proofs go to Adrian for final master assembly. Read [source provenance and exact specs](ORIGINAL_UNEDITED_SOURCE_2026-12-03.md). Neither video overwritten.
 
 ## PRIMARY SOURCE OF TRUTH — CURRENT 16.53s TEASER (3 DECEMBER 2026)
