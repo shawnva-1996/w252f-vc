@@ -3,6 +3,8 @@
 **Date of user upload:** 3 December 2026.  
 **STATUS:** NEW SEPARATE PRELUDE production track, *not* a replacement or extension of the owner's separate current 16.53s teaser. **Cast/creative changes awaiting boss confirmation; no finalized revised master, no new Muse generation, no publish approval.**
 
+> **INDEPENDENT AUDIT COMPLETED 3 DEC 2026:** [Muse verified 18-shot multi-modal audit](https://drive.google.com/file/d/18cJ8UW_6pidQxGrZh_agG_lYC0FmFWBn/view) found **11 distinct foreground screen performers (range 9–11 if ambiguous doubles)**, plus genuine archive dancers. Eight previously named roles remain **casting hypotheses pending owner scene confirmation**, not video-based identities; especially P14-right's apparent difference from P11. CLOSING_PERSON_1 and CLOSING_PERSON_2 are NOT Kath/Cristy. **PRELUDE V2 DIRECTOR CUT:** remove S14 entire frames 1090–1189 (36.33–39.67s), not only mute its “Kayang kaya!” / “Tara, sali na!” audio; ~57.00s provisional runtime, preserve S11 silent phone. For happier retakes, see [post-audit Muse handoff](PRELUDE_V2_POST_AUDIT_HAPPY_FLOW_HANDOFF_2026-12-03.md). This overrides the earlier roster's unverified cast-count implications.
+
 > **OWNER CAST CORRECTION — 3 DEC 2026 (latest): KATH AND CRISTY ARE NOT THE REAL-LIFE FINALE.** Do not assign either name to the last two visible people or describe Kath/Cristy as appearing in this uploaded prelude. The final two on-screen participants' names are **NOT VERIFIED**; retain the real footage unchanged pending owner/boss confirmation. This supersedes the provisional row and 10-person count in earlier drafts.
 
 ## 1. Exact source / delivery evidence
