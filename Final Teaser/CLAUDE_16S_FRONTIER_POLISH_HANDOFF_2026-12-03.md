@@ -3,6 +3,8 @@
 **This is a NEW assignment, not resumption of the old V3/V5/V10 multi-person cut.**  
 **Video owner/director:** W252F team / ChatGPT. **Claude:** technical editing, compositing and proof generation. **ADRIAN:** human master editor, controls final assembled project and sign-off.
 
+> **SOURCE UPDATE — ORIGINAL UNEDITED FOOTAGE DELIVERED (3 DEC 2026):** Before any technical edit, download **TWO DIFFERENT VERIFIED MP4s**: (1) **[owner-described ORIGINAL UNEDITED, 12.800s](https://drive.google.com/file/d/1g1b14z-4IrQeMrDxADA4NXVsx9K_X-fK/view)**, Drive ID `1g1b14z-4IrQeMrDxADA4NXVsx9K_X-fK`, SHA256 `79e81a2a20e9c3a0b1728b10a4719fe61443bfdea4dd4a9d3c00695c5ea7a610`; and (2) **[current selected EDITED TEASER, 16.533s](https://drive.google.com/file/d/1Pmjxdeob_oGnlelcF82Ce2Y2BV7yVEp2/view)**, Drive ID `1Pmjxdeob_oGnlelcF82Ce2Y2BV7yVEp2`. First compare pictures and actual recordings/timecodes. Original 12.8s source is potentially useful for authentic clean speech, longer handles and less baked-in graphics; **do not assume its quality/content before watching/listening**. Retain the 16.53s video as creative/picture authority, original as raw reference. Full read: [ORIGINAL_UNEDITED_SOURCE_2026-12-03.md](ORIGINAL_UNEDITED_SOURCE_2026-12-03.md). **A/B proofs should use the original wherever better than the baked-in current cut.** Adrian remains master; no full render or credits without approval.
+
 ### Source of truth — read in order
 1. [Current 16.53s owner-upload baseline and QA](CURRENT_16S_TEASER_2026-12-03.md).
 2. [W252F birthday frontier standard](../video-standard/FRONTIER_STYLE_W2N4_NOVDEC_BDAY.md): 3D words, natural face detail, transitions, audio and rigorous QA.
