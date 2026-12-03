@@ -1,0 +1,71 @@
+1
+00:00:02,300 --> 00:00:04,200
+[PERSON_A] Ang saya naman dito!
+
+2
+00:00:06,850 --> 00:00:08,270
+[PERSON_B] Gusto mo bang sumali?
+
+3
+00:00:08,550 --> 00:00:10,790
+[PERSON_C] Mga pangga, sumali na kayo!
+
+4
+00:00:23,810 --> 00:00:24,750
+[PERSON_D] Sama ka sa amin?
+
+5
+00:00:25,090 --> 00:00:26,510
+[PERSON_A] Of course, siyempre!
+
+6
+00:00:36,800 --> 00:00:38,400
+[PERSON_E] Kayang kaya!
+
+7
+00:00:38,600 --> 00:00:39,600
+[PERSON_E] Tara, sali na!
+
+8
+00:00:39,600 --> 00:00:42,000
+[PERSON_F] Tara na sa Paskong Pinoy Remix!
+
+9
+00:00:42,400 --> 00:00:43,520
+[TRIO G+H+I] See you there!
+
+10
+00:00:44,080 --> 00:00:44,960
+[TRIO G+H+I] See you there!
+
+11
+00:00:53,200 --> 00:00:53,920
+[CLOSING_PERSON_1] Mga kapatid!
+
+12
+00:00:54,040 --> 00:00:55,160
+[CLOSING_PERSON_1] [UNINTELLIGIBLE — candidates: "December 6 na lang" / "Tuloy-tuloy na lang"] Christmas party na!
+
+13
+00:00:55,260 --> 00:00:55,880
+[CLOSING_PERSON_1] Ready na ba kayo?
+
+14
+00:00:56,060 --> 00:00:56,240
+[CLOSING_PERSON_2] Kami?
+
+15
+00:00:56,540 --> 00:00:57,100
+[CLOSING_PERSON_2] Ready, ready na!
+
+16
+00:00:57,260 --> 00:00:58,020
+[CLOSING_PERSON_1 + CLOSING_PERSON_2] See you there!
+
+17
+00:00:58,260 --> 00:00:58,800
+[CLOSING_PERSON_1 + CLOSING_PERSON_2] See you there!
+
+18
+00:00:59,020 --> 00:01:00,100
+[CLOSING_PERSON_1 + CLOSING_PERSON_2] Yes, see you there!
