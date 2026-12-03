@@ -1,5 +1,7 @@
 # Paskong Pinoy Remix — Final Teaser
 
+> **3 DEC 2026 — ORIGINAL UNEDITED MP4 ALSO AVAILABLE:** A **separate 12.8-second owner-supplied original** (512×910/30fps H.264/AAC) has been uploaded to Drive [here](https://drive.google.com/file/d/1g1b14z-4IrQeMrDxADA4NXVsx9K_X-fK/view), verified as file ID `1g1b14z-4IrQeMrDxADA4NXVsx9K_X-fK`, stored under [Current Teaser Baseline / Original Unedited Footage](https://drive.google.com/drive/folders/1tik5_XWBX3FheTmqhloe33uWZMqbrhCX). **The original is raw-source material; the previously uploaded 16.533s edited teaser REMAINS current creative baseline.** Claude must compare both and preserve the user's real voice, performances and usable edit handles; Adobe/Remotion/etc technical proofs go to Adrian for final master assembly. Read [source provenance and exact specs](ORIGINAL_UNEDITED_SOURCE_2026-12-03.md). Neither video overwritten.
+
 ## PRIMARY SOURCE OF TRUTH — CURRENT 16.53s TEASER (3 DECEMBER 2026)
 
 **The owner has uploaded and designated a NEW 16.533-second vertical video as "This is now the teaser."** This is the **only current picture/editing baseline**. All older **70s, 58s, and V9–V11 P-number/casting/generation plans below are historical**; do **NOT** resume their missing-shot queues or accidentally replace this new short cut with the older narrative. Existing AI/media assets may be reused **only if they improve THIS 16s video**. This owner selection is **not automatic approval for public release or a new paid Muse generation**.
