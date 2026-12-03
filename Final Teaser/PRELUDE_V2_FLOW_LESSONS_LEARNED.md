@@ -22,8 +22,11 @@ original clip + `liezel_owner.jpg`.
   in the editor); balance stayed at 50 (refunded or never deducted).
 - **Route 3 — image + audio only (the V10.1 method):** `liezel_owner.jpg` +
   saved custom voice "Achernar custom", agent prompt route, NO video file
-  attached. Attempted 3 Dec ~16:45 on Shawn's call. Outcome: _to be recorded
-  here when the run reports._
+  attached. Attempted 3 Dec ~16:45 on Shawn's call. FAILED with a generic
+  agent error — "Something went wrong. Please try again." after ~45 s of
+  thinking, before any confirmation or generation. No policy wording, no
+  reason given; possibly transient, but the run was stopped per instruction
+  rather than retried. No video produced, no credits spent, balance still 50.
 
 ## Rules for next time — do not repeat these mistakes
 
@@ -55,6 +58,11 @@ original clip + `liezel_owner.jpg`.
 7. **The original S02 take is already joyful (audit §4).** The bar for
    replacing it is high: if the working route cannot beat the original on
    authentic happiness AND identity/lip fidelity, KEEP THE ORIGINAL.
+8. **A generic "Something went wrong. Please try again." is NOT a policy
+   refusal.** It carries no reason and may be transient — but it is still a
+   stop-and-report, not an automatic retry. A single retry of the identical
+   approved generation after a generic error is the owner's call; a policy
+   refusal is never retried.
 
 ## Artefacts left in place
 
