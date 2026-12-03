@@ -22,11 +22,16 @@ original clip + `liezel_owner.jpg`.
   in the editor); balance stayed at 50 (refunded or never deducted).
 - **Route 3 — image + audio only (the V10.1 method):** `liezel_owner.jpg` +
   saved custom voice "Achernar custom", agent prompt route, NO video file
-  attached. Attempted 3 Dec ~16:45 on Shawn's call. FAILED with a generic
-  agent error — "Something went wrong. Please try again." after ~45 s of
-  thinking, before any confirmation or generation. No policy wording, no
-  reason given; possibly transient, but the run was stopped per instruction
-  rather than retried. No video produced, no credits spent, balance still 50.
+  attached. First attempt 3 Dec ~16:45 FAILED with a generic agent error —
+  "Something went wrong. Please try again." after ~45 s of thinking, before
+  any confirmation or generation. No policy wording, no reason given. **Single
+  approved retry 3 Dec ~16:50 SUCCEEDED — the generic error was transient.**
+  Proof: 4 s, 360×640, 4 credits (balance 50 → 46). Note: on the retry the
+  agent first quoted 12 credits (its 720p price); that quote was rejected and
+  the plan corrected to 360p / 4 s / 4 credits before approving. QC:
+  `P02_ORIGINAL_VS_HAPPIER_QA.md` (Drive "Expressive Flow Proofs" folder);
+  verdict QC PASS with caveats — no parol border, tighter crop, synthetic
+  voice; director's call, default keep-original.
 
 ## Rules for next time — do not repeat these mistakes
 
@@ -62,7 +67,12 @@ original clip + `liezel_owner.jpg`.
    refusal.** It carries no reason and may be transient — but it is still a
    stop-and-report, not an automatic retry. A single retry of the identical
    approved generation after a generic error is the owner's call; a policy
-   refusal is never retried.
+   refusal is never retried. (3 Dec: the retry succeeded — the error was
+   transient.)
+9. **Read the credit quote before approving.** On the P02 retry the agent
+   quoted 12 credits (its 720p price) for an approved 360p plan. Reject a
+   wrong quote and have the plan corrected rather than paying for a
+   resolution you did not approve.
 
 ## Artefacts left in place
 
