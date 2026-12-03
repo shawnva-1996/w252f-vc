@@ -1,5 +1,8 @@
 # Working rules for AI assistants
 
+## Continuous production improvement (owner directive, 3 Dec 2026)
+For reusable video engineering, follow [the shared learning loop](https://github.com/shawnva-1996/shawnlemuel.ai/blob/main/content/youtube/CONTINUOUS_IMPROVEMENT.md) at startup and closeout: safely inspect latest commits, reuse existing tested code, identify failure-prevention checks, compare matched-source previews to the applicable approved baseline, measure actual QC/time/storage/credits, and append verified improvements with scoped commits and a next-session handoff. Keep the W252F frontier standard's management approval status and project/client-specific rules intact. Do not transfer church media or personal data to other repos. No unlicensed commercial assets/weights, new spending or destructive cleanup without applicable approval. For MacBook Air M4 work, check projected peak space and preserve a 10 GB working reserve (prefer 15 GB); stop heavy work below reserve unless owner approves an exception. Only delete verified session-owned temporary files. Do not claim unimplemented checks or unmeasured gains.
+
 ## Video edits: frontier style (Kathryn, 1 Dec 2026; management approval pending)
 
 Every video edit made from this repo meets the standard in
