@@ -22,15 +22,15 @@ def seq(pattern,start,n,audio,a0,dur,out,fade=0.12,lab=None):
     fc+=f"[{ai}:a]aresample=48000,apad,atrim=0:{dur:.4f},afade=t=in:d=0.01,afade=t=out:st={dur-fade:.4f}:d={fade}[a]"
     run(['ffmpeg','-v','error','-y',*inp,'-filter_complex',fc,'-map','[v]','-map','[a]',*X264,*AAC,'-t',f'{dur:.4f}',out])
 GOLD=(255,214,90,255); CY=(120,230,255,255)
-MIX='audio/proposed_15s_mix.wav'; ORIG='src/src.wav'
+MIX='audio/proposed_16s_mix.wav'; ORIG='src/src.wav'
 # PROOF 1 reveal
 seq('fr/src/%04d.jpg',0,246,ORIG,0,246/30,'out/_p1A.mp4',lab=label('A · CURRENT','teaser 0.00-8.20 s, untouched',CY))
 seq('fr/B/%04d.png',0,188,MIX,0,188/30,'out/_p1B.mp4',lab=label('B · PROPOSED','same lines, 1.97 s sooner',GOLD))
 seq('fr/B/%04d.png',0,188,MIX,0,188/30,'out/PROOF1_reveal_B_clean.mp4')
 # PROOF 2 end card
 seq('fr/src/%04d.jpg',352,144,ORIG,352/30,144/30,'out/_p2A.mp4',fade=0.05,lab=label('A · CURRENT','teaser 11.73-16.53 s, untouched',CY))
-seq('fr/B/%04d.png',293,157,MIX,293/30,157/30,'out/_p2B.mp4',fade=0.05,lab=label('B · PROPOSED','poster readable for 3.6 s',GOLD))
-seq('fr/B/%04d.png',293,157,MIX,293/30,157/30,'out/PROOF2_endcard_B_clean.mp4',fade=0.05)
+seq('fr/B/%04d.png',293,203,MIX,293/30,203/30,'out/_p2B.mp4',fade=0.05,lab=label('B · PROPOSED','16.53 s cut, poster readable 4.9 s',GOLD))
+seq('fr/B/%04d.png',293,203,MIX,293/30,203/30,'out/PROOF2_endcard_B_clean.mp4',fade=0.05)
 for p in ('1_reveal','2_endcard'):
     k=p[0]
     run(['ffmpeg','-v','error','-y','-i',f'out/_p{k}A.mp4','-i',f'out/_p{k}B.mp4','-filter_complex','[0:v][0:a][1:v][1:a]concat=n=2:v=1:a=1[v][a]','-map','[v]','-map','[a]',*X264,*AAC,f'out/PROOF{p}_AB.mp4'])

@@ -1,19 +1,21 @@
-# 16 s teaser: Claude A/B technique proofs, round 1 (3 Dec 2026)
+# 16 s teaser: Claude A/B technique proofs, round 2 (3 Dec 2026)
+
+**Round 2 (06:15 UTC):** Shawn chose to keep the total at **16.53 s**. The extra time goes into the poster hold, and the date pop moves later so the program list reads clean first. Proof 1 picture is unchanged.
 
 **Status:** review proofs only. **No full master rendered or published.** Waiting for the director's go.
 Roles: owner/director decides; **Adrian is the human master editor** and owns the final timeline; Claude made these proofs and layers.
 
 ## Proof files (media is not in git)
 
-Full quality: project files `final-teaser-16s/proofs-r1/`. Phone previews (720×1280, CRF 27) in Drive **Director Reviews**: [PROOF1_reveal_AB](https://drive.google.com/file/d/1uStA59eqlyPVz3-AvS7VpIr-rkY3vZJe/view) (`1uStA59eqlyPVz3-AvS7VpIr-rkY3vZJe`) and [PROOF2_endcard_AB](https://drive.google.com/file/d/15rW9TxqlL73RTvpLlFNuMt_58qbC0eq8/view) (`15rW9TxqlL73RTvpLlFNuMt_58qbC0eq8`). The 1080p files are over the 10 MB upload limit from the cloud session, so they are only in project files. Each `_AB` file plays the current version (labelled **A · CURRENT**, cyan), then the proposal (**B · PROPOSED**, gold). The `_B_clean` files have no labels, so Adrian can drop them straight into a timeline.
+Full quality: project files `final-teaser-16s/proofs-r2/` (round 1, the 15.0 s version, is kept in `proofs-r1/`). Phone previews (720×1280, CRF 27) in Drive **Director Reviews**: [PROOF1_reveal_AB](https://drive.google.com/file/d/1uStA59eqlyPVz3-AvS7VpIr-rkY3vZJe/view) (`1uStA59eqlyPVz3-AvS7VpIr-rkY3vZJe`) and the round-2 [PROOF2_endcard_AB_r2](https://drive.google.com/file/d/1Ljs2DgLUKQCF2F2dt3PcGjXDb1BKMWZM/view) (`1Ljs2DgLUKQCF2F2dt3PcGjXDb1BKMWZM`). The round-1 15.0 s end card is `15rW9TxqlL73RTvpLlFNuMt_58qbC0eq8`. The 1080p files are over the 10 MB upload limit from the cloud session, so they are only in project files. Each `_AB` file plays the current version (labelled **A · CURRENT**, cyan), then the proposal (**B · PROPOSED**, gold). The `_B_clean` files have no labels, so Adrian can drop them straight into a timeline.
 
 | File | Length | SHA-256 of the project-files copy (first 12) |
 |---|---|---|
-| `PROOF1_reveal_AB.mp4` | 14.49 s (A 8.20 + B 6.27) | `646b4adcf62b` |
-| `PROOF1_reveal_B_clean.mp4` | 6.27 s | `2931f99752bf` |
-| `PROOF2_endcard_AB.mp4` | 10.05 s (A 4.80 + B 5.23) | `d0cb7a1d9ad5` |
-| `PROOF2_endcard_B_clean.mp4` | 5.23 s | `d3e1fc4c967a` |
-| `proposed_15s_mix.wav` (audio only) | 15.00 s | `d6ce19b67682` |
+| `PROOF1_reveal_AB.mp4` | 14.49 s (A 8.20 + B 6.27) | `888499cc1154` |
+| `PROOF1_reveal_B_clean.mp4` | 6.27 s | `0382f6c0d42f` |
+| `PROOF2_endcard_AB.mp4` | 11.58 s (A 4.80 + B 6.77) | `57e8562ced54` |
+| `PROOF2_endcard_B_clean.mp4` | 6.77 s | `728c25452e6f` |
+| `proposed_16s_mix.wav` (audio only) | 16.53 s | `adc70fcaea46` |
 
 Output specs, measured with ffprobe: 1080×1920, 30 fps CFR, H.264 High, yuv420p, BT.709 tagged, CRF 17; AAC LC 48 kHz stereo 256 kbps; faststart. Every file decodes with no errors. **Upscaled from 512×910 phone footage, not native 1080p.**
 
@@ -40,26 +42,26 @@ What changed:
 | Stray polaroid template frames | 2 frames (13.50–13.57 s) | **removed** |
 | Near-black dip | 0.47 s | **none** |
 | Audio drop-out at the cut | 13.30–13.50 s | **bridged** (sparkle SFX starts 0.18 s earlier, plus music ring-out) |
-| Readable poster | ~1.0 s, 512 px | **3.4 s** clean poster, from the **941×1671 original JPEG** |
-| Date/venue on a phone | small, in the poster's green band | **2.1 s pop-out**: large 3D "6TH DECEMBER 2026" + "SUNTEC RM.606A&B \| 1PM - 5PM" |
-| Ending | music stops at 13.3 s | music rings out (convolution tail, RT60 3.6 s); silent by the last frame |
+| Readable poster | ~1.0 s, 512 px | **4.9 s** clean poster, from the **941×1671 original JPEG** (program list clean for 1.7 s before the pop) |
+| Date/venue on a phone | small, in the poster's green band | **3.1 s pop-out** (lands at 13.9 s): large 3D "6TH DECEMBER 2026" + "SUNTEC RM.606A&B \| 1PM - 5PM" |
+| Ending | music stops at 13.3 s | music rings out over ~4 s (convolution tail, held to 13.1 s, then fades to −65 dB by 16.0 s); silent by the last frame |
 
-The date/venue words are **copied exactly from the poster**. No day name, countdown or other wording was invented. The plate covers the poster's own date band and part of "Where tradition meets innovation" for the last 2.1 s. The Program list stays visible.
+The date/venue words are **copied exactly from the poster**. No day name, countdown or other wording was invented. The plate covers the poster's own date band and part of "Where tradition meets innovation" for the last 3.1 s. The Program list stays visible.
 
 ## Audio: before and after
 
-| | Current teaser | Proposed mix (whole 15 s) | Proof 1 B | Proof 2 B |
+| | Current teaser | Proposed mix (whole 16.53 s) | Proof 1 B | Proof 2 B |
 |---|---|---|---|---|
-| Integrated loudness | −8.0 LUFS | **−13.9 LUFS** | −14.5 | −13.3 |
+| Integrated loudness | −8.0 LUFS | **−13.9 LUFS** | −14.6 | −13.5 |
 | True peak | **+1.6 dBTP** | **−1.5 dBTP** | −3.7 | −2.9 |
-| Loudness range | 5.0 LU | 3.6 LU | | |
+| Loudness range | 5.0 LU | 7.9 LU (includes the fade-out) | | |
 | Speech-recognition confidence on the dialogue (Whisper medium, same 9.5 s of speech) | 0.856 | **0.894** | | |
 
 How: the voices come from the **owner's unedited, music-free footage**, aligned to the picture at +4.0412 s. They were cleaned with an 85 Hz high-pass, light FFT denoise (8 dB), −2 dB at 250 Hz, +3 dB presence at 3.2 kHz and 3:1 compression. The music bed under the voices is an MDX-Net stem of the current teaser (the music's own file was not available). It is cut 4 dB, dipped 3 dB at 1.8 kHz, and side-chain ducked 5:1 under every phrase. The result went through a limiter at −1 dBFS, then 2-pass EBU R128 normalisation. **Still to do: listen on an iPhone speaker and a projector.** Measurement is not a substitute for that.
 
-## Why 15.0 s, not 16.53 s
+## Length: 16.53 s (director's choice)
 
-Speeding up the envelope saves 1.97 s. The proposal spends 1.0 s of that on a longer poster hold and drops the other 1.0 s, so the total is 15.0 s. If the director wants exactly 16.5 s, the poster hold can grow to about 5 s at no extra cost. That decision is the director's.
+Speeding up the envelope saves 1.97 s, and all of it goes to the ending: the poster is on screen from 11.37 s to 16.53 s. The program list reads clean for 1.7 s, then the date/venue pop holds for 3.1 s while the music rings out. Round 1 tested a 15.0 s cut; it is still in `proofs-r1/` for comparison.
 
 ## Existing assets used (no new generation, no credits)
 

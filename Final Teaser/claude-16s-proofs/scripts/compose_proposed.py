@@ -55,7 +55,7 @@ def frame(o):
         if 330<=o<=345: f=zoom(f,1+0.05*smooth((o-330)/15),540,900)   # accelerate into the cut
     else: f=None
     if o>=341:   # poster with slow 4% push
-        po=zoom(POSTER,1+0.04*smooth((o-341)/108),540,965)
+        po=zoom(POSTER,1+0.045*smooth((o-341)/154),540,965)
         if o<=349 and f is not None: f=f*(1-smooth((o-341)/8))+po*smooth((o-341)/8)
         else: f=po
     # ---- light & particle track V2 (screen blends, existing V5/V6 Muse library) ----
@@ -69,11 +69,11 @@ def frame(o):
     if 0<=k<13: f=screen(f,asset('V5_light_hit_t2',k),0.85)          # poster hit
     k=o-352
     if 0<=k<45: f=screen(f,asset('A2_shine',k),0.75)                 # gold shine across poster
-    k=o-378
-    if 0<=k<72: f=screen(f,asset('M6_confetti',k),0.5)               # confetti on the date pop
+    k=o-400
+    if 0<=k<78: f=screen(f,asset('M6_confetti',k),0.5)               # confetti on the date pop
     # ---- graphics track V3: info plate + 3D words ----
-    if o>=379:
-        u=ease((o-379)/9); s=0.86+0.14*u
+    if o>=401:
+        u=ease((o-401)/9); s=0.86+0.14*u
         a=np.clip(zoom(PL_A,s,540,966),0,1)*u; rgb=zoom(PL_RGB,s,540,966)
         f=over(f,rgb,a)
     for d in ('txt_hero','txt_end'):
