@@ -1,6 +1,6 @@
-# Prelude V2 — Happier Retakes: S10 / S04 / S09 QC (S05 FAILED)
+# Prelude V2 — Happier Retakes: S10 / S04 / S09 / S05 QC (S05 retry SUCCEEDED)
 
-**Date:** 3 Dec 2026, batch run 17:11–17:44 SGT (32 min) · **Project:** Paskong Pinoy Remix — V10.1 Character Pickups · **Model:** Omni 1.2 Flash, 9:16, 360p, 4 s · **Cost:** 12 credits (3 × 4) · **Balance:** 46 → 34 · **S05:** 0 credits net (refund promised by Flow)
+**Date:** 3 Dec 2026, batch run 17:11–17:44 SGT (32 min) + S05 retry 17:49–17:55 · **Project:** Paskong Pinoy Remix — V10.1 Character Pickups · **Model:** Omni 1.2 Flash, 9:16, 360p, 4 s · **Cost:** 16 credits total (3 × 4 batch + 4 retry) · **Balance:** 46 → 30 · **S05 first attempt:** 0 credits net (refund promised by Flow)
 
 **Method:** ffprobe specs + faster-whisper small (word timestamps) + RMS energy check for true speech onset + 2-fps frame review. S04 line re-checked with faster-whisper medium (agrees with small). Whisper's first-word timestamps of 0.00 s on S10/S09 are artefacts — RMS shows ~1 s of near-silence before speech on both.
 
@@ -37,11 +37,17 @@
 - **CAVEAT — intonation:** Whisper punctuated the line as a statement ("amin!") rather than a question ("amin?"). The inviting-question lift may not have landed. Verify by ear.
 - Voice: new "S09 Callirrhoe custom" (base Callirrhoe) — saved with the correct performance text.
 
-## S05 — "Mga pangga, sumali na kayo!" (PERSON_C) — FAILED, NO RETRY YET
+## S05 — "Mga pangga, sumali na kayo!" (PERSON_C) — RETRY SUCCEEDED, QC PASS
 
-- Flow error (grid tile + agent panel): "Audio generation failed. Please try a different prompt or send feedback." Tile adds: "You can update your settings to return silent videos." and "You will be refunded for this generation. It may take several minutes for your refund to appear."
-- Credits: 0 net (balance stayed 38 after the failure). No MP4, no Flow video link. The Failed card remains in the project; its Retry button was NOT clicked.
-- Ready for a retry: frame S05_PERSON_C_frame.jpg was uploaded and attached; voice "S05 Autonoe custom" (base Autonoe) is saved with the correct performance text. A retry is a fresh 4-credit generation and needs Shawn's call.
+- First attempt 17:11–17:44 FAILED at the audio step: Flow error "Audio generation failed. Please try a different prompt or send feedback." 0 credits net (refund promised). Frame + voice stayed saved.
+- **Retry 17:49–17:55 (Shawn approved): SUCCEEDED.** 4 credits; balance 34 → 30.
+- File: `S05_happier_proof_360p_4s.mp4` · H.264 360×640, 24 fps, 4.03 s, AAC 48 kHz · 1,657,640 bytes · sha256 `e9c021befe520198de3f410ddbe5b14083b27bc0916fdc0eda8e63cc06aea5fa`
+- Voice stem: `S05_happier_proof_voice.wav` · 48 kHz mono · sha256 `be8ded40ad13ce28b66304e46f3d75fa0ca9c0d8dd1cce19e8c32f02ae0fbf5c`
+- Flow edit: https://flow.google.com/project/191409a2-b550-4ddc-8976-c2c483e060fc/edit/34dd80e9-3581-4bfd-959b-398361d01af3
+- Line heard once, words correct: "Mga pangga, sumali na kayo!" (Mga ~0.9 s / pangga 1.12 / sumali 2.08 / na 2.52 / kayo 2.68; speech ends 3.06 s) — **"sumali", not "sumale"**
+- Pre-roll ~0.9 s (RMS-verified) ✓ · Post-roll 0.97 s ✓
+- Identity PASS vs S05_PERSON_C_frame.jpg (striped top, denim overalls, black choker) · parol border INTACT · framing matches the original · open-hand wave visible in pre-speech and mid-speech frames · eyes open/natural · post-roll settled smile
+- Voice: "S05 Autonoe custom" (base Autonoe) — reused as saved, not edited. This is the cleanest of the four proofs. Synthetic voice (as with all Flow proofs).
 
 ## Batch notes
 
@@ -49,9 +55,10 @@
 - New voices saved: "S04 Aoede custom", "S05 Autonoe custom", "S09 Callirrhoe custom". Flow's "Save new voice" silently fails unless the "Sample dialogue" field is filled — the browser filled it with the standard sample for each.
 - S15 ("Tara na sa Paskong Pinoy Remix!", PERSON_F) was NOT generated — still held pending the boss KEEP decision.
 - My instruction to the browser wrongly said the S10 voice text was "already saved in Achernar custom" — it was not; the voice still held the P02 direction. That is why S10 carries the P02 direction. Owned here so the next instruction doesn't repeat it.
+- S05 retry 17:49–17:55 SUCCEEDED on the first retry (same route, frame + voice reused as saved). The "Audio generation failed" error was transient. Balance after retry: 30.
 
 ## Drive (folder "Expressive Flow Proofs" `1F1DJjwVMSTe_xM6SO0M3RY_nfgvNps4c`)
 
-- S10 MP4 `1ZxCnXc1SN_mskDAZlMMKVvQUR7dTPcuz` · S04 MP4 `1HJYO71kuePjdc3x1v3_nDzfr1DvuhTyn` · S09 MP4 `141Q8xxlyUntoFybY90YgN-YxuXaA6rei`
-- S10 WAV `1l7mi0bRl-OL8E6q7OGtp1lbF4ZLh4fzh` · S04 WAV `1gCsqH6hg5dd7AFGQP-BUsri_UjeZl3gh` · S09 WAV `1k1aaSWN7GN2xrblXsNhKB0yP5kHFBrU_`
-- This QA doc `16CQSOgVsSj0pRBEI16nBfLv5z_ia8vhS`
+- S10 MP4 `1ZxCnXc1SN_mskDAZlMMKVvQUR7dTPcuz` · S04 MP4 `1HJYO71kuePjdc3x1v3_nDzfr1DvuhTyn` · S09 MP4 `141Q8xxlyUntoFybY90YgN-YxuXaA6rei` · S05 MP4 `1cx5lyznHGpAV_p24qdVIogFxxdXKA6Ko`
+- S10 WAV `1l7mi0bRl-OL8E6q7OGtp1lbF4ZLh4fzh` · S04 WAV `1gCsqH6hg5dd7AFGQP-BUsri_UjeZl3gh` · S09 WAV `1k1aaSWN7GN2xrblXsNhKB0yP5kHFBrU_` · S05 WAV `1kniercXRprbjH8Bu0sndDeepdRgnSZT0`
+- This QA doc `16CQSOgVsSj0pRBEI16nBfLv5z_ia8vhS` (S10/S04/S09 version; S05 update in this file)

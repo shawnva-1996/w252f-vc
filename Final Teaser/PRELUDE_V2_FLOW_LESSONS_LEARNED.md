@@ -121,8 +121,13 @@ pending the boss KEEP decision). QC: `RETAKES_S10_S04_S09_QA.md`
   border intact. Caveat: transcribed as a statement ("amin!") rather
   than a question — the inviting-question lift may not have landed;
   verify by ear.
-- New voices saved: "S04 Aoede custom", "S05 Autonoe custom",
-  "S09 Callirrhoe custom" (rule 10 applied — sample dialogue filled).
+- **S05 retry 17:49–17:55 (Shawn approved): SUCCEEDED on the first retry**
+  — same route, frame + "S05 Autonoe custom" voice reused as saved,
+  quoted exactly 4 credits, balance 34 → 30. The "Audio generation
+  failed" error was transient. QC PASS (cleanest of the four proofs):
+  "Mga pangga, sumali na kayo!" once, "sumali" not "sumale", pre-roll
+  ~0.9 s, post-roll 0.97 s, identity pass, parol border intact. See
+  `RETAKES_S10_S04_S09_QA.md` (updated).
 
 ## Artefacts left in place
 
@@ -134,8 +139,8 @@ pending the boss KEEP decision). QC: `RETAKES_S10_S04_S09_QA.md`
 - `liezel_owner.jpg`, `ate_ana.jpg`, `ate_weng_rowena.jpg` remain in the Flow
   project "Paskong Pinoy Remix — V10.1 Character Pickups"; custom voice
   "Achernar custom" remains saved in the project.
-- Flow balance at time of writing: 34 credits (3 Dec ~17:44, after the
-  S10/S04/S09 batch; free plan, refreshes 02:00). P02-era balance was
-  50 → 46.
+- Flow balance at time of writing: 30 credits (3 Dec ~17:55, after the
+  S05 retry; free plan, refreshes 02:00). P02-era balance was 50 → 46;
+  batch 17:44 balance was 34.
 - P12/S14 removal stands: whole shot out (36.33–39.67 s, frames 1090–1190),
   57.00 s EDL in `PRELUDE_V2_57S_EDL.md` (local; Claude/Adrian own the edit).
