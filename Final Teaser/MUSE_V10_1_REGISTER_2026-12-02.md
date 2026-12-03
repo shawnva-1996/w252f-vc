@@ -16,7 +16,7 @@ Master editor: Adrian (not Claude). Muse role: AI video shot generator ONLY — 
 - Model: Omni 1.2 Flash, 9:16 vertical, 360p, 1 output each, Ingredients-to-Video with each performer's own owner-supplied reference photo.
 - Plan: Free — 50 credits, refreshing daily at 02:00. AI credits: 0.
 - Budget (owner-approved): 360p proofs, max 15 credits (Shawn, 2 Dec ~18:08). Retakes approved: Liezel + Ana, 9 credits (Shawn, 2 Dec ~18:33).
-- Spent: 14 credits (proofs: 5 + 4 + 5) + 9 credits (retakes: 5 + 4) = 23. Remaining: 27.
+- Spent: 14 credits (proofs: 5 + 4 + 5) + 9 credits (retakes: 5 + 4) + 3 credits (A10-01 proof) = 26. Remaining: 24.
 - No generation was refused. No paid credits spent. Nothing published or posted anywhere.
 
 ## Identity references (owner-supplied)
@@ -45,6 +45,8 @@ Local copies: `~/workspace/w252f-v101/proofs/` (MP4s, WAVs, QA manifest) and ref
 | A10_02_AteAna_Line_T2.wav | A10-02 voice stem, take 2 | 4.03 s | 387,150 | 397d8cb74737c289651222028c88fabde3dc499f5fbb3903c6e3e0a07519628a | 1WfZyWhHPwQRNva0nDBn23e36Mz_NoU9d | PASS |
 | W10_01_AteWeng_Line_T1.mp4 | W10-01 Ate Weng line, take 1 | 5.03 s | 1,461,547 | a531a56430e82555646d71bd483ceefe95fc6dd9030c1a9590e1ee427df10d50 | 1bvbL_u2yVQDip1SrS1JtunSqRlM3l4SO | PASS |
 | W10_01_AteWeng_Line_T1.wav | W10-01 voice stem, take 1 | 5.03 s | 483,406 | d534cf047879b9dfb999f2e8626e472bc1bf1c404b246aa651cd314e5a817d57 | 1wg7ZTwPoQPeuhSChvpoT9GswNlDrc6q4 | PASS |
+| A10_01_AteAna_Phone_T1.mp4 | A10-01 Ate Ana phone hold (P11), take 1 | 3.03 s | 1,193,164 | a1cd53e934ccf4f6322b635a05acdd2a5d6d4ae157f0179e34913f8b88df0570 | 1A_8zeW01qXHGb_oeKGmQtqIOw4-cGWqV | PASS |
+| A10_01_AteAna_Phone_T1.wav | A10-01 voice stem, take 1 (silent — room tone only) | 3.03 s | 290,894 | d3b063d041ba6a3e4612878f5b1d745e4a21504e9f06f5f492564785fdb2b21a | 1xNybMstARC1YStnpRuDIEOHkO794_6zn | PASS |
 | V10_1_PROOFS_QA_MANIFEST.md | QA manifest (current copy, 4,904 bytes) | — | 4,904 | — | 17q9ZWLEdCvjm6oLFsiIZdSxa-ysAJ4nY | Current |
 
 (An older 3,352-byte copy of the QA manifest, Drive ID 1N_QnEGXd5T12Aqn2Xbb_BYvGlqIkfr32, also sits in the folder; the 4,904-byte copy above supersedes it.)
@@ -62,8 +64,11 @@ Local copies: `~/workspace/w252f-v101/proofs/` (MP4s, WAVs, QA manifest) and ref
 ### W10-01 Ate Weng / Rowena — "Tara na sa Paskong Pinoy Remix!"
 - Take 1: best of the three. Strong face match — tied-back hair, small hoop earrings, yellow top and brown cardigan, Christmas tree with star and string lights. Line spoken clearly, welcoming open-palm gesture present, warm smile held. No burned-in captions. PASS. Not retaken.
 
+### A10-01 Ate Ana — phone hold (P11 replacement), silent
+- Take 1: face match STRONG (hair tied back, rounder fuller face, black sleeveless top, facing camera); upright phone held with both hands at chest level, front display facing camera — a blank, even, flat chroma green panel with sharp stable corners (same position at 1.5 s and 2.5 s), ready for Adrian to key the real rules; hands natural and accurate; warm parol/tree lights behind. SILENT — no speech found; no text anywhere. Gentle closed-lip smile throughout. PASS.
+
 ## Status
 
 **All three proofs PASS: Liezel T2, Ana T2, Weng T1.** Take 2 is the maximum per shot under the handoff — no third takes.
 
-Next steps (not done): director approval of the proofs, then the full 9-shot queue — L10-02, L10-03, L10-04, L10-05, L10-06 (conditional), A10-01, W10-01 full take — NOT generated yet. Manifest record added to `Final Teaser/v2_project/MUSE_V2_ASSET_MANIFEST.md` (this register's companion push, same commit).
+Next steps (not done): director approval of the proofs, then the full 9-shot queue — L10-02, L10-03, L10-04, L10-05, L10-06 (conditional), A10-01, W10-01 full take — NOT generated yet. Manifest record added to `Final Teaser/v2_project/MUSE_V2_ASSET_MANIFEST.md` (this register's companion push, same commit). Update 3 Dec: the A10-01 proof (3 s silent phone hold for P11, 360p, 3 credits) was generated 2 Dec ~19:04 and PASS — recorded in the Deliverables table and QC section above; the full-take queue is unchanged.
