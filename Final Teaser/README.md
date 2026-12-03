@@ -12,6 +12,7 @@
 
 - [**Prelude source, corrected boss-check cast list and scene decisions**](PRELUDE_60S_SOURCE_CAST_BOSS_REVIEW_2026-12-03.md).
 - [**Multimodal cast & dialogue audit — video-first evidence (3 Dec 2026)**](PRELUDE_MULTIMODAL_CAST_AUDIT_2026-12-03.md) — independent analysis of the actual uploaded 60.33s prelude: 18 shots, 11 performers (neutral `PERSON_A…` IDs), as-spoken transcript, P12 removal cut 36.33–39.67s, closing duo unnamed (not Kath/Cristy). Shot timeline ([PRELUDE_SHOT_TIMELINE.csv](PRELUDE_SHOT_TIMELINE.csv)) and dialogue ([PRELUDE_ACTUAL_DIALOGUE.srt](PRELUDE_ACTUAL_DIALOGUE.srt)) alongside. Contact sheets + evidence images in the [Current Prelude 60s Drive folder](https://drive.google.com/drive/folders/131_zGvA0Tt1kq_Psah8xlvJTf45DFbBn).
+- [**Google Flow lessons learned — P02 retake refusals (3 Dec 2026)**](PRELUDE_V2_FLOW_LESSONS_LEARNED.md) — Flow cannot edit or generate speech for a person in an uploaded video (both routes refused, no credits spent). Working route is image-to-video from a still photo only. Read before planning any retake of a real performer.
 - [**Muse Google Flow emotional P02 proof handoff**](MUSE_PRELUDE_EXPRESSIVE_GOOGLE_FLOW_HANDOFF_2026-12-03.md) — selective consented expressive clips only after cost/owner approval; never fabricate closing speaker names.
 - [**Claude audio-removal and technical edit-proof handoff**](CLAUDE_PRELUDE_AUDIO_P12_REMOVAL_2026-12-03.md) — create word-safe cut of Ana sentence; Adrian retains human master editor role.
 
