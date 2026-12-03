@@ -1,6 +1,8 @@
 # CLAUDE — 60.33-SECOND PRELUDE: REMOVE ATE ANA “KAYANG KAYA” AND CREATE EMOTIONAL EDIT PROOF
 **3 Dec 2026**. Technical editing role; Adrian remains the human master editor. Not the separate 16.53s short teaser. No full master or publication authorized by this handoff.
 
+> **ACTUAL MUSE AUDIT NOW COMPLETE (3 DEC 2026):** Read [Muse full 18-shot source audit](https://drive.google.com/file/d/18cJ8UW_6pidQxGrZh_agG_lYC0FmFWBn/view) FIRST. **Cut S14, frame in 1090 inclusive, frame out 1190 exclusive (36.333–39.667s at 30fps)**. It contains all of PERSON_E's “Kayang kaya!” and “Tara, sali na!” (owner calls the character Ate Ana); remaining runtime precisely 57.000s if no other edits. Join S13 silent PERSON_A fist pump to S15 PERSON_F's invitation; S15 starts immediately with “Tara” around the boundary, **protect the first phoneme**. S11 silent phone remains. Main S02 “Ang saya naman dito!” speaker PERSON_A already sounds happy per audit; one optional proof to improve, not automatic replace. **Source QA:** −13.76 LUFS/−0.26dBTP, no reported clipping; new cut must check music discontinuity. Current emotional retake instructions: [PRELUDE_V2_POST_AUDIT_HAPPY_FLOW_HANDOFF_2026-12-03.md](PRELUDE_V2_POST_AUDIT_HAPPY_FLOW_HANDOFF_2026-12-03.md). **Do not infer cast person identities from faces**; S18 ending not Kath/Cristy. Adrian master editor, Claude technical proof only.
+
 ### Critical latest owner correction
 **Kath and Cristy are NOT the two recorded speakers at the end.** Their names MUST NOT be placed in credits, edit labels, metadata, QA reports or new prompts for the prelude's ~53–60s real closing segment. The two actual speakers remain **unidentified pending owner/boss check**. No facial identification from video. Preserve real people unchanged.
 
