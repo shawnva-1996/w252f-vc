@@ -1,0 +1,11 @@
+id,teaser_in_s,teaser_out_s,frame_in,frame_out,content,audio,observation
+S01a,0.000,1.000,0,29,Red envelope with gold wax seal; tree bokeh,intro music/SFX (teaser mix),calm establishing
+S01b,1.000,3.067,30,91,Envelope flap opens; red smoke,intro music/SFX,slow (frame diff 0.1-1.8)
+S01c,3.067,3.700,92,110,Gold firework burst to near white,burst SFX,white-out luma up to 198 (frames 100-106)
+S02a,3.700,4.500,111,134,Duo revealed through sparks/bokeh inside parol border,music bed starts ~3.9 s,first person visible ~3.7 s
+S02b,4.500,13.467,135,403,Duo to camera before CITY HARVEST CHURCH step-and-repeat under border,dialogue + music bed (hot; 1425 samples >= 0 dBFS),unedited footage = teaser - 4.041 s
+T01,13.467,13.500,404,404,Split-screen double image,dialogue tail,1-frame slide artefact
+T02,13.500,13.567,405,406,Stray polaroid/string-light template frames,audio drop-out 13.30-13.50,unrelated template graphic
+T03,13.567,14.033,407,420,Near-black with thin gold streak,sparkle SFX starts,dip-to-black ~0.47 s
+S03,14.033,15.500,421,464,Gold swirl builds poster bottom-up,sparkle SFX,poster not yet readable
+S04,15.500,16.533,465,495,Paskong Pinoy REMIX poster (single layout) static,SFX decay; audio ends 16.46,~1.0 s readable hold
