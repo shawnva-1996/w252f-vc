@@ -1,6 +1,8 @@
 # FINAL TEASER — CLIENT FEEDBACK PAUSE + EXPRESSIVE VO/OMNI TEST PLAN
 **Date:** 2 Dec 2026, 22:44 Singapore; user confirmed leader/client feedback. **STATUS: EDIT PAUSED BY CLIENT — no extra generation or new master render is authorized.** This is a pending creative revision, not a completed edit or locked final script.
 
+> **SUPERSEDED PICTURE PLAN — 3 DEC 2026:** The owner has since uploaded and designated a **new 16.53-second current teaser**. It contains a cinematic envelope reveal, authentic two-person speaking footage and festival flyer outro. **Do NOT continue this V11 58s Kath/Cristy/P-number generation queue or re-apply the December 2 full-edit pause to a new unrequested long-form master.** This V11 file is kept for client feedback/history: energy, Christmas-party anticipation and the removal of Tere/Weng remain valid creative intent. Current authority: [CURRENT_16S_TEASER_2026-12-03.md](CURRENT_16S_TEASER_2026-12-03.md), [Claude technical proof](CLAUDE_16S_FRONTIER_POLISH_HANDOFF_2026-12-03.md), and [Muse optional 3D decision](MUSE_16S_ASSET_DECISION_BRIEF_2026-12-03.md). No new paid generation or full render without director approval.
+
 ## What the client requested
 Verbatim user-supplied feedback (preserve intent): "Guys, pause muna tayo saglit sa final teaser edit ha ... Dagdagan natin ng konti pang energy at emotion yung characters para mas engaging yung video. Focus tayo sa pag-build ng excitement para sa Christmas Party on Sunday. Peg niya for the vibe: 'Mga Kapatid… are you ready? 2 days to go na lang Christmas Party na! We see you there!'"
 
