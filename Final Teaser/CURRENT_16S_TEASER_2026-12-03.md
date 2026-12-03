@@ -2,6 +2,8 @@
 **W2/N4 W252F — Paskong Pinoy Remix Final Teaser / CURRENT PICTURE AUTHORITY**  
 **State:** Owner says **"This is now the teaser."** This 16.53-second video is the NEW creative/editing baseline. Do not rebuild the old V3 70s or V5–V11 ~58s narrative by default. **This statement establishes the selected source cut, NOT a full final finishing/publishing approval.** The client previously requested a shorter, more enthusiastic Christmas-party teaser. Preserve the existing film and improve its technical finish.
 
+> **NEW ORIGINAL UNEDITED SOURCE AVAILABLE (3 Dec 2026):** The owner supplied a **separate 12.800s original clip**, now uploaded and verified in [Google Drive](https://drive.google.com/file/d/1g1b14z-4IrQeMrDxADA4NXVsx9K_X-fK/view), ID `1g1b14z-4IrQeMrDxADA4NXVsx9K_X-fK`, 512×910/30fps H.264, stereo AAC. **Do not confuse this source with the owner-designated 16.533s current cut** ([edited baseline](https://drive.google.com/file/d/1Pmjxdeob_oGnlelcF82Ce2Y2BV7yVEp2/view)). Read [original file provenance + comparison handoff](ORIGINAL_UNEDITED_SOURCE_2026-12-03.md): Claude should compare both files frame/audio-wise and prefer the genuinely unedited source for clean performance/audio handles where appropriate. Adrian remains master editor. Neither file was overwritten.
+
 ## 1. Exactly verified user-owned source file
 
 - **Uploaded video (original bytes):** \`4701f39f-1135-43a7-b366-961764e03a0c.mp4\`.
