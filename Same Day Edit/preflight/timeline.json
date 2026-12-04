@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-04-draft",
+  "version": "2026-12-06-roster-revision",
   "mode": "post_awards_recap",
   "fps": 30,
   "width": 1920,
@@ -15,7 +15,7 @@
       "title": "Ornament macro",
       "kind": "video",
       "framing": "detail",
-      "owner": "Victor",
+      "owner": "V1",
       "asset": "M01",
       "fallback": "Real parol or ornament"
     },
@@ -28,7 +28,7 @@
       "title": "Tree reveal",
       "kind": "video",
       "framing": "wide",
-      "owner": "Victor",
+      "owner": "V1",
       "asset": "M01",
       "fallback": "Decorated venue"
     },
@@ -41,7 +41,7 @@
       "title": "Venue arrival reveal",
       "kind": "video",
       "framing": "wide",
-      "owner": "Victor",
+      "owner": "V1",
       "asset": "M02",
       "fallback": "Event sign or room wide"
     },
@@ -54,7 +54,7 @@
       "title": "Event title",
       "kind": "graphic",
       "framing": "title",
-      "owner": "Claude",
+      "owner": "EDITOR",
       "asset": "M01",
       "fallback": "Title over real decor"
     },
@@ -67,7 +67,7 @@
       "title": "Guests entering",
       "kind": "video",
       "framing": "wide",
-      "owner": "Victor",
+      "owner": "V3 / V1",
       "asset": "M02",
       "fallback": "Venue filling up"
     },
@@ -80,7 +80,7 @@
       "title": "Hugs and reunions",
       "kind": "video",
       "framing": "medium",
-      "owner": "Ate Lizel",
+      "owner": "V3",
       "asset": "none",
       "fallback": "Friends interacting"
     },
@@ -93,7 +93,7 @@
       "title": "Smiles and waves",
       "kind": "video",
       "framing": "close",
-      "owner": "Ate Lizel",
+      "owner": "V3",
       "asset": "none",
       "fallback": "Candid greetings"
     },
@@ -106,7 +106,7 @@
       "title": "Christmas outfits",
       "kind": "video",
       "framing": "detail",
-      "owner": "Victor",
+      "owner": "V1",
       "asset": "none",
       "fallback": "Guest portraits"
     },
@@ -119,7 +119,7 @@
       "title": "Group greetings",
       "kind": "video",
       "framing": "medium",
-      "owner": "Ate Suzy",
+      "owner": "V4",
       "asset": "none",
       "fallback": "Other authentic greeting"
     },
@@ -132,7 +132,7 @@
       "title": "Fellowship montage",
       "kind": "mixed",
       "framing": "medium",
-      "owner": "Ate Suzy",
+      "owner": "V4",
       "asset": "M02",
       "fallback": "Arrivals and photo booth"
     },
@@ -145,7 +145,7 @@
       "title": "Game setup",
       "kind": "video",
       "framing": "wide",
-      "owner": "Almond",
+      "owner": "V2",
       "asset": "M03",
       "fallback": "Host and participants"
     },
@@ -158,7 +158,7 @@
       "title": "Action sequence A",
       "kind": "video",
       "framing": "wide",
-      "owner": "Almond",
+      "owner": "V2",
       "asset": "none",
       "fallback": "Another game angle"
     },
@@ -171,7 +171,7 @@
       "title": "Action sequence B",
       "kind": "video",
       "framing": "medium",
-      "owner": "Victor",
+      "owner": "V1",
       "asset": "none",
       "fallback": "Another clear game moment"
     },
@@ -184,7 +184,7 @@
       "title": "Funny reaction",
       "kind": "video",
       "framing": "close",
-      "owner": "Ate Lizel",
+      "owner": "V3",
       "asset": "M03",
       "fallback": "Genuine laughter"
     },
@@ -197,7 +197,7 @@
       "title": "Crowd laughter",
       "kind": "video",
       "framing": "medium",
-      "owner": "Ate Lizel",
+      "owner": "V3",
       "asset": "none",
       "fallback": "Audience cheering"
     },
@@ -210,7 +210,7 @@
       "title": "Game climax",
       "kind": "video",
       "framing": "wide",
-      "owner": "Almond",
+      "owner": "V2",
       "asset": "M03",
       "fallback": "High-energy game action"
     },
@@ -223,7 +223,7 @@
       "title": "High fives",
       "kind": "video",
       "framing": "close",
-      "owner": "Ate Suzy",
+      "owner": "V4",
       "asset": "none",
       "fallback": "Team celebration"
     },
@@ -236,7 +236,7 @@
       "title": "Applause bridge",
       "kind": "video",
       "framing": "wide",
-      "owner": "Ate Lizel",
+      "owner": "V3",
       "asset": "M02",
       "fallback": "Real cheers and room sound"
     },
@@ -249,7 +249,7 @@
       "title": "Performance introduction",
       "kind": "video",
       "framing": "wide",
-      "owner": "Almond",
+      "owner": "V2",
       "asset": "M04",
       "fallback": "Stage and host"
     },
@@ -262,7 +262,7 @@
       "title": "Balanced team performance blocks",
       "kind": "mixed",
       "framing": "wide+medium",
-      "owner": "Almond / Victor",
+      "owner": "V2 / V1",
       "asset": "M04",
       "fallback": "Equal allocation; wide plus best move per team"
     },
@@ -275,7 +275,7 @@
       "title": "Audience and judges",
       "kind": "video",
       "framing": "medium",
-      "owner": "Ate Lizel",
+      "owner": "V3",
       "asset": "none",
       "fallback": "Real reactions; no scorecards"
     },
@@ -288,7 +288,7 @@
       "title": "Winner announcement or applause",
       "kind": "video",
       "framing": "wide",
-      "owner": "Almond",
+      "owner": "V2",
       "asset": "M04",
       "fallback": "Post-awards only; otherwise applause"
     },
@@ -301,7 +301,7 @@
       "title": "Celebration or performance bows",
       "kind": "video",
       "framing": "medium",
-      "owner": "Victor",
+      "owner": "V1",
       "asset": "M04",
       "fallback": "Post-awards only for winner shots; otherwise bows"
     },
@@ -314,7 +314,7 @@
       "title": "Food and fellowship",
       "kind": "video",
       "framing": "detail",
-      "owner": "Victor",
+      "owner": "V1",
       "asset": "M05",
       "fallback": "Shared meal and friends"
     },
@@ -327,7 +327,7 @@
       "title": "Gift exchange",
       "kind": "video",
       "framing": "medium",
-      "owner": "Ate Suzy",
+      "owner": "V4",
       "asset": "none",
       "fallback": "Authentic sharing"
     },
@@ -340,7 +340,7 @@
       "title": "Gift reactions",
       "kind": "video",
       "framing": "close",
-      "owner": "Ate Suzy",
+      "owner": "V4",
       "asset": "none",
       "fallback": "Smiles and friendship"
     },
@@ -353,7 +353,7 @@
       "title": "Birthday celebrants",
       "kind": "mixed",
       "framing": "medium",
-      "owner": "Ate Suzy",
+      "owner": "V4",
       "asset": "M05",
       "fallback": "Confirmed celebrants together"
     },
@@ -366,7 +366,7 @@
       "title": "Birthday singing and cake",
       "kind": "video",
       "framing": "wide",
-      "owner": "Almond",
+      "owner": "V4 / V2",
       "asset": "none",
       "fallback": "Birthday or fellowship"
     },
@@ -379,7 +379,7 @@
       "title": "Faith and candlelight",
       "kind": "video",
       "framing": "wide",
-      "owner": "Almond",
+      "owner": "V2",
       "asset": "none",
       "fallback": "If before cutoff; otherwise fellowship"
     },
@@ -392,7 +392,7 @@
       "title": "Warm friendship montage",
       "kind": "mixed",
       "framing": "close",
-      "owner": "Ate Lizel",
+      "owner": "V3",
       "asset": "M05",
       "fallback": "Real warm moments"
     },
@@ -405,7 +405,7 @@
       "title": "Group greetings A",
       "kind": "video",
       "framing": "wide",
-      "owner": "Ate Suzy",
+      "owner": "V4",
       "asset": "M06",
       "fallback": "Across confirmed groups"
     },
@@ -418,7 +418,7 @@
       "title": "Group greetings B",
       "kind": "video",
       "framing": "wide",
-      "owner": "Ate Suzy",
+      "owner": "V4",
       "asset": "M06",
       "fallback": "Across confirmed groups"
     },
@@ -431,7 +431,7 @@
       "title": "Photo wall montage A",
       "kind": "photo",
       "framing": "mixed",
-      "owner": "Part-time team",
+      "owner": "P1 / P2 / P3",
       "asset": "M06",
       "fallback": "Varied faces and groups"
     },
@@ -444,7 +444,7 @@
       "title": "Photo wall montage B",
       "kind": "photo",
       "framing": "mixed",
-      "owner": "Part-time team",
+      "owner": "P1 / P2 / P3",
       "asset": "M06",
       "fallback": "More groups; no repetition"
     },
@@ -457,7 +457,7 @@
       "title": "Grand group reveal",
       "kind": "mixed",
       "framing": "wide",
-      "owner": "Victor / Almond",
+      "owner": "V1 / V2 / P3",
       "asset": "M06",
       "fallback": "Group photo or wide gathering"
     },
@@ -470,12 +470,22 @@
       "title": "Final message",
       "kind": "graphic",
       "framing": "title",
-      "owner": "Claude",
+      "owner": "EDITOR",
       "asset": "M06",
       "fallback": "Real group image and approved title"
     }
   ],
   "final_title": "The best gift of Christmas is being together. Merry Christmas 2026!",
   "music_status": "unselected; silence in preview",
-  "status": "timing draft; not final approved design"
+  "status": "timing draft; not final approved design",
+  "owner_role_legend": {
+    "V1": "Lead cinematographer",
+    "V2": "Main event videographer",
+    "V3": "People and reactions",
+    "V4": "Human stories and greetings (shared)",
+    "P1": "Stage photographer",
+    "P2": "People and reactions photographer",
+    "P3": "Human stories and greetings photographer",
+    "EDITOR": "Claude / human director"
+  }
 }
