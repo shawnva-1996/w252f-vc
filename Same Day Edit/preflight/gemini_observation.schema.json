@@ -1,0 +1,118 @@
+{
+  "title": "Gemini observation contract v1 (internal validation; adapt supported subset to API)",
+  "type": "object",
+  "properties": {
+    "media_id": {
+      "type": "string"
+    },
+    "windows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "in_s": {
+            "type": "number"
+          },
+          "out_s": {
+            "type": "number"
+          },
+          "framing": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "wide",
+              "medium",
+              "close",
+              "detail",
+              "mixed",
+              null
+            ]
+          },
+          "focus": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "exposure": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "stability": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "obstruction": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "visible_action": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "expression": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "speech_audio": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "evidence_timecodes_s": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          },
+          "limitations": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "in_s",
+          "out_s",
+          "framing",
+          "focus",
+          "exposure",
+          "stability",
+          "obstruction",
+          "visible_action",
+          "expression",
+          "speech_audio",
+          "evidence_timecodes_s",
+          "limitations"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "media_id",
+    "windows",
+    "limitations"
+  ],
+  "additionalProperties": false
+}
