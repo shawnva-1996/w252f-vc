@@ -1,5 +1,7 @@
 # Muse — SDE intelligence and visual production handoff
 
+**Latest event-day update:** [FAST_LANE_20MIN.md](FAST_LANE_20MIN.md) is binding for roster role IDs, simultaneous phone-to-Drive and camera-to-workstation ingress, continuous section pre-rendering, and the <20 minute stretch target after last required capture. It supersedes earlier 60-minute primary budgets and Drive-only assumptions. Named crew and footage folder URL supplied privately in the operator prompt. Rehearse on the actual event workstation; no guaranteed deadline until measured.
+
 **Binding portability update (4 Dec):** Read [PORTABLE_EXECUTION_CONTRACT.md](PORTABLE_EXECUTION_CONTRACT.md) first. Google Drive is canonical media/private job state; GitHub is portable intelligence/code; Claude runs on any capable, trusted, authorized environment. This supersedes Mac-only assumptions below. Mac M4 remains a preferred tested event fallback, not a dependency. No VizStudio dependency. Implement and verify cross-machine bootstrap and resume; no new spend.
 
 **4 Dec reuse-first update:** Read [EXISTING_ASSET_REUSE.md](EXISTING_ASSET_REUSE.md) and [canonical motion asset manifest](../SDE_ASSET_MANIFEST.md) before doing any asset work. All 8 MP4s and 8 PNGs are confirmed present in Drive. Reuse them; do not regenerate passing assets. Focus on verified integration, motion-aware photo insertion, any proven quality gaps and calibration.
