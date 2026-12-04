@@ -1,4 +1,6 @@
 # Portable SDE execution contract — owner workflow clarification, 4 Dec 2026
+
+**Latest event-day update:** [FAST_LANE_20MIN.md](FAST_LANE_20MIN.md) is binding for roster role IDs, simultaneous phone-to-Drive and camera-to-workstation ingress, continuous section pre-rendering, and the <20 minute stretch target after last required capture. It supersedes earlier 60-minute primary budgets and Drive-only assumptions. Named crew and footage folder URL supplied privately in the operator prompt. Rehearse on the actual event workstation; no guaranteed deadline until measured.
 This supersedes machine-specific execution assumptions in PRODUCTION_INFRASTRUCTURE.md, PREFLIGHT_HANDOFF.md, EXISTING_ASSET_REUSE.md, SDE_INTELLIGENCE_V1.md and earlier handoffs. Preserve their creative, privacy, scoring and QA constraints. VizStudio is optional. No new paid resources authorized.
 
 ## Owner journey
