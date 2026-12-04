@@ -20,6 +20,11 @@ def score(candidate, slot, mode='post_awards_recap'):
     if missing:
         return {'status': 'review', 'score': None, 'reason': 'missing: ' + ', '.join(missing)}
     c = candidate
+    if mode not in ('post_awards_recap', 'pre_awards'):
+        return {'status': 'review', 'score': None, 'reason': 'unknown screening mode'}
+    flags = ('permission', 'decode_ok', 'authentic', 'private_material', 'winner_reveal', 'severe_defect', 'team_verified')
+    if any(type(c[k]) is not bool for k in flags) or not isinstance(c['media_id'], str) or not c['media_id']:
+        return {'status': 'review', 'score': None, 'reason': 'invalid metadata types'}
     gates = [('permission' , c['permission'] is not True), ('decode', c['decode_ok'] is not True),
              ('authenticity', c['authentic'] is not True), ('privacy', c['private_material'] is not False),
              ('segment mismatch', c['segment'] != slot['segment']),
@@ -85,13 +90,14 @@ def selftest():
            ('bad trim',{'out_s':11},'reject'),('short trim',{'out_s':2},'reject'),
            ('missing permission',{'permission':None},'review'),('close instead of wide',{'framing':'close'},'review'),
            ('mediocre ratings',{'ratings':dict.fromkeys(WEIGHTS,4)},'review'),('low ratings',{'ratings':dict.fromkeys(WEIGHTS,2)},'reject'),
-           ('bad rating',{'ratings':dict.fromkeys(WEIGHTS,8)},'review'),('unverified winner',{'winner_reveal':True},'reject')]
+           ('bad rating',{'ratings':dict.fromkeys(WEIGHTS,8)},'review'),('unverified winner',{'winner_reveal':True},'reject'),('invalid winner flag',{'winner_reveal':'true'},'review')]
     for name,changes,expected in cases:
         c={**good,**changes}; actual=score(c,slot)['status']; assert actual==expected,(name,actual,expected)
     assert score({**good,'winner_reveal':True,'winner_verified':True},slot,'pre_awards')['status']=='reject'
+    assert score(good,slot,'invalid')['status']=='review'
     assert rank([good,{**good,'media_id':'bad','decode_ok':False}],slot)[0]['media_id']=='fixture-good'
     assert len(rank([good,{**good,'media_id':'bad','decode_ok':False}],slot))==1
-    print(f'PASS: {len(cases)+3} synthetic gate/rank assertions (not visual calibration)')
+    print(f'PASS: {len(cases)+4} synthetic gate/rank assertions (not visual calibration)')
 
 
 if __name__=='__main__':
