@@ -1,5 +1,7 @@
 # SDE Intelligence v1 — operational contract (4 Dec 2026)
 
+**Latest adaptive editing rule:** Read [ADAPTIVE_EDITORIAL_POLICY.md](ADAPTIVE_EDITORIAL_POLICY.md) and `adaptive_policy.json`. The 36-slot 255s timeline is a nominal reference, not a mandatory release shape. Shrink/merge/omit optional scarce categories, redistribute only to eligible unlocked material, or shorten rather than pad. Protect factual coverage and team fairness; never bypass quality gates. Preserve locked renders, modular music, actual-duration QA and the <20min target. Claude implements and rehearses dynamic EDL validation separately from the fixed reference validator.
+
 **Binding portability update (4 Dec):** Read [PORTABLE_EXECUTION_CONTRACT.md](PORTABLE_EXECUTION_CONTRACT.md) first. Google Drive is canonical media/private job state; GitHub is portable intelligence/code; Claude runs on any capable, trusted, authorized environment. This supersedes Mac-only assumptions below. Mac M4 remains a preferred tested event fallback, not a dependency. No VizStudio dependency. Implement and verify cross-machine bootstrap and resume; no new spend.
 Status: resumed independently of VizStudio. Claude local-first; Muse concurrent; actual footage unavailable. 4:15 recap and separate pre-awards mode are NOT interchangeable. Do not freeze screening order before confirmation. No new paid generations authorized.
 
