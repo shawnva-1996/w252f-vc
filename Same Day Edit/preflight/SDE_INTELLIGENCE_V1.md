@@ -1,4 +1,6 @@
 # SDE Intelligence v1 — operational contract (4 Dec 2026)
+
+**Binding portability update (4 Dec):** Read [PORTABLE_EXECUTION_CONTRACT.md](PORTABLE_EXECUTION_CONTRACT.md) first. Google Drive is canonical media/private job state; GitHub is portable intelligence/code; Claude runs on any capable, trusted, authorized environment. This supersedes Mac-only assumptions below. Mac M4 remains a preferred tested event fallback, not a dependency. No VizStudio dependency. Implement and verify cross-machine bootstrap and resume; no new spend.
 Status: resumed independently of VizStudio. Claude local-first; Muse concurrent; actual footage unavailable. 4:15 recap and separate pre-awards mode are NOT interchangeable. Do not freeze screening order before confirmation. No new paid generations authorized.
 
 ## Agent authority
