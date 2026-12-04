@@ -1,4 +1,6 @@
 # SDE preflight and hybrid execution contract — 4 Dec 2026
+
+**Binding portability update (4 Dec):** Read [PORTABLE_EXECUTION_CONTRACT.md](PORTABLE_EXECUTION_CONTRACT.md) first. Google Drive is canonical media/private job state; GitHub is portable intelligence/code; Claude runs on any capable, trusted, authorized environment. This supersedes Mac-only assumptions below. Mac M4 remains a preferred tested event fallback, not a dependency. No VizStudio dependency. Implement and verify cross-machine bootstrap and resume; no new spend.
 Status: proposed, not calibrated or rehearsed. Owner clarification: Claude is the sole AI editor/orchestrator; Gemini is Claude's eyes and ears via configured API, not an independent editor. Human director retains final approval. No new paid services or generations authorized. GitHub holds sanitized rules/code, not credentials or private attendee footage.
 
 ## Read first
