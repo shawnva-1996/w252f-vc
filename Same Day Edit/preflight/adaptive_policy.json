@@ -1,0 +1,77 @@
+{
+  "version": "1.0",
+  "mode": "post_awards_recap",
+  "reference_timeline": "timeline.json",
+  "fps": 30,
+  "preferred_total_frames": 7650,
+  "short_fallback_frames": 6300,
+  "shorter_requires_director_approval": true,
+  "section_bounds_are_soft": true,
+  "sections": [
+    {
+      "id": "S01",
+      "preferred_s": 20,
+      "soft_min_s": 12,
+      "soft_max_s": 20,
+      "intent": "Establish event; title"
+    },
+    {
+      "id": "S02",
+      "preferred_s": 35,
+      "soft_min_s": 15,
+      "soft_max_s": 40,
+      "intent": "Connection and welcome"
+    },
+    {
+      "id": "S03",
+      "preferred_s": 50,
+      "soft_min_s": 20,
+      "soft_max_s": 60,
+      "intent": "Playfulness"
+    },
+    {
+      "id": "S04",
+      "preferred_s": 55,
+      "soft_min_s": 40,
+      "soft_max_s": 90,
+      "intent": "Fair performance coverage"
+    },
+    {
+      "id": "S05",
+      "preferred_s": 45,
+      "soft_min_s": 20,
+      "soft_max_s": 60,
+      "intent": "Warmth and togetherness"
+    },
+    {
+      "id": "S06",
+      "preferred_s": 50,
+      "soft_min_s": 25,
+      "soft_max_s": 50,
+      "intent": "Resolution and group memory"
+    }
+  ],
+  "fallback_order": [
+    "alternate_approved_angle_same_moment",
+    "different_authentic_moment_same_editorial_intent",
+    "approved_event_photo_or_natural_audio_with_truthful_visual",
+    "merge_or_shorten_optional_block",
+    "redistribute_unlocked_duration_to_strong_relevant_material",
+    "shorten_total_and_notify_director"
+  ],
+  "hard_constraints": [
+    "consent_and_privacy",
+    "authentic_event_and_correct_context",
+    "verified_team_and_winner_facts",
+    "fair_coverage_of_confirmed_performance_teams",
+    "no_winner_reveal_in_pre_awards_mode",
+    "no_unresolved_placeholders",
+    "no_fabrication_or_misleading_reaction_pairing",
+    "no_out_of_bounds_trims",
+    "no_duplicate_padding",
+    "director_final_approval"
+  ],
+  "freeze": "preserve_locked_sections; adapt only unlocked sections before T+5 EDL freeze",
+  "audio": "modular approved score; cut at verified musical phrases; no arbitrary stretching; maintain natural ending",
+  "qa": "validate actual EDL contiguous frame coverage, actual duration, required coverage and audio; strict 7650-frame reference validator is not release validator for adaptive cuts"
+}
