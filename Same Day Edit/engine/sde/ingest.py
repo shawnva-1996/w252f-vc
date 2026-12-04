@@ -253,7 +253,8 @@ class Ingestor:
         mid = digest[:16]
         self.m.data['seen_sources'][ref] = {'media_id': mid, **{k: v for k, v in meta.items() if k in ('size', 'mtime')}}
         source_rec = {'ref': ref, 'channel': src.get('channel', 'B' if src['type'] == 'local' else 'A'),
-                      'name': name, 'rel': rel, **({'drive_id': meta['drive_id']} if 'drive_id' in meta else {})}
+                      'name': name, 'rel': rel, **({'root': str(src['path'])} if src.get('path') else {}),
+                      **({'drive_id': meta['drive_id']} if 'drive_id' in meta else {})}
         if mid in self.m.media:
             tmp.unlink(missing_ok=True)
             e = self.m.media[mid]

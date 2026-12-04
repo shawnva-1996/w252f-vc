@@ -75,7 +75,7 @@ def qa(master, edl, work, placeholder_check=True):
     c['av_duration_ok'] = c['av_duration_diff_s'] <= 0.05
     c['faststart'] = True
     # one decode pass: black / freeze / loudness / decode errors
-    r = subprocess.run(['ffmpeg', '-v', 'error', '-i', str(master), '-filter_complex',
+    r = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-v', 'info', '-i', str(master), '-filter_complex',
                         '[0:v]blackdetect=d=0.5:pix_th=0.06,freezedetect=n=-55dB:d=1.5[vo];[0:a]ebur128=peak=true[ao]',
                         '-map', '[vo]', '-map', '[ao]', '-f', 'null', '-'], capture_output=True, text=True, timeout=1800)
     err = r.stderr
@@ -88,7 +88,7 @@ def qa(master, edl, work, placeholder_check=True):
     tp = re.findall(r'Peak:\s+(-?[\d.]+) dBFS', err)
     c['loudness_lufs'] = float(m[-1]) if m else None
     c['true_peak_dbfs'] = float(tp[-1]) if tp else None
-    c['decode_errors'] = len([l for l in err.splitlines() if 'error' in l.lower() and 'blackdetect' not in l])
+    c['decode_errors'] = len([l for l in err.splitlines() if re.search(r'error while decoding|corrupt|invalid nal|missing picture', l, re.I)])
     if placeholder_check:
         c['placeholder_hits'] = placeholder_scan(master, edl)
     fails = []

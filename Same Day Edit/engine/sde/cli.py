@@ -426,6 +426,26 @@ def cmd_assemble(a):
     return 0 if rep['pass'] else 5
 
 
+def cmd_music(a):
+    """Register the soundtrack: analyse tempo/bars once, write music.json. Only --approve lets it into a master."""
+    import shutil as _sh
+    from .music import analyze, propose_modules
+    work = Path(a.work)
+    c = read_json(work / 'config.json')
+    md = work / c.get('music_dir', 'music')
+    md.mkdir(exist_ok=True)
+    src = Path(a.file).expanduser()
+    if src.resolve() != (md / src.name).resolve():
+        _sh.copyfile(src, md / src.name)
+    m = analyze(md / src.name)
+    m.update({'file': src.name, 'approved': bool(a.approve), 'approved_by': a.by if a.approve else None,
+              'rights_note': a.rights_note or ''})
+    m['modules'] = propose_modules(m)
+    write_json(work / 'music.json', m)
+    out({'music': src.name, 'bpm': round(m.get('bpm', 0), 2), 'duration_s': m.get('end_s'),
+         'modules': len(m['modules']), 'approved': m['approved']})
+
+
 def cmd_checkpoint(a):
     from .state import checkpoint
     work = Path(a.work)
@@ -509,6 +529,11 @@ def main(argv=None):
         s.add_argument('--work', required=name != 'doctor', default=None)
         s.set_defaults(fn=fn)
         return s
+    s = sub('music', cmd_music, help='register soundtrack (analyse once); --approve to use it in masters')
+    s.add_argument('--file', required=True)
+    s.add_argument('--approve', action='store_true')
+    s.add_argument('--by', default='director')
+    s.add_argument('--rights-note')
     s = sub('doctor', cmd_doctor)
     s.add_argument('--encoder')
     s = sub('init', cmd_init)

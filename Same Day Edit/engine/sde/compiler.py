@@ -32,7 +32,7 @@ SECTION_FRAMING = {'S01': {'detail', 'wide'}, 'S02': {'wide', 'medium', 'close'}
 SHOT_S = {'S01': 3.5, 'S02': 3.0, 'S03': 3.0, 'S04': 4.0, 'S05': 3.5, 'S06': 3.5}
 OPTIONAL = {'S02', 'S03', 'S05'}
 REDISTRIBUTE = ['S04', 'S06', 'S05', 'S03', 'S02', 'S01']
-PRE_AWARDS = {'S01': (8, 12), 'S02': (12, 15), 'S03': (15, 20), 'S04': (20, 25), 'S05': (8, 10), 'S06': (8, 10)}
+PRE_AWARDS = {'S01': (8, 12), 'S02': (12, 15), 'S03': (15, 18), 'S04': (20, 25), 'S05': (8, 10), 'S06': (8, 10)}
 TITLE_FRAMES, CLOSING_FRAMES, CARD_FRAMES = 210, 150, 75
 
 
@@ -302,7 +302,7 @@ def compile_edl(manifest, cands, policy, mode='post_awards_recap', teams=None, l
         if s == 'S04' and teams:
             present = [t for t in teams if team_time.get(t['id'], 0) >= 4]
             per_team = int(max(0, remaining - len([t for t in present if t in team_cards]) * CARD_FRAMES) / max(1, len(present)))
-            per_team = min(per_team, to_frames(min(team_time[t['id']] for t in present)))  # equal share
+            per_team = min(per_team, to_frames(min([team_time[t['id']] for t in present] or [0])))  # equal share
             for t in present:
                 block = []
                 if t in team_cards:

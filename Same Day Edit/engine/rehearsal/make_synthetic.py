@@ -26,7 +26,7 @@ def ff(*args):
     subprocess.run(['ffmpeg', '-v', 'error', '-y', *args], check=True)
 
 
-def clip(path, cat, label, dur=8, size='1920x1080', fps=30, vcodec=None, extra_in=(), extra_out=(), seed=0, audio='tone'):
+def clip(path, cat, label, dur=8, size='1920x1080', fps=30, vcodec=None, extra_in=(), extra_out=(), seed=0, audio='tone', post_vf=''):
     col, name = SCENES[cat]
     w, h = map(int, size.split('x'))
     fs = max(28, h // 18)
@@ -37,7 +37,7 @@ def clip(path, cat, label, dur=8, size='1920x1080', fps=30, vcodec=None, extra_i
           f"y='(h-{h // 3})/2':w={h // 3}:h={h // 3}:color=white@0.85:t=fill,"
           f"drawtext=text='{txt}':fontcolor=white:fontsize={fs}:x=(w-tw)/2:y=h*0.12:box=1:boxcolor=black@0.5,"
           f"drawtext=text='%{{pts\\:hms}}':fontcolor=yellow:fontsize={fs}:x=(w-tw)/2:y=h*0.8")
-    vf = vf.replace("geq=r='r(X,Y)':g='g(X,Y)':b='b(X,Y)',", '')
+    vf = vf.replace("geq=r='r(X,Y)':g='g(X,Y)':b='b(X,Y)',", '') + post_vf
     a_src = {'tone': f'sine=frequency={220 + 40 * (seed % 7)}:sample_rate=48000',
              'applause': 'anoisesrc=color=pink:amplitude=0.25:sample_rate=48000',
              'silent': None}[audio]
@@ -131,7 +131,8 @@ def main():
             clip(p, cat, f'V4 #{i} HDR HLG', dur=7, seed=n,
                  vcodec=['-c:v', 'libx265', '-preset', 'ultrafast', '-pix_fmt', 'yuv420p10le', '-tag:v', 'hvc1',
                          '-x265-params', 'colorprim=bt2020:transfer=arib-std-b67:colormatrix=bt2020nc'],
-                 extra_out=['-color_primaries', 'bt2020', '-color_trc', 'arib-std-b67', '-colorspace', 'bt2020nc'])
+                 extra_out=['-color_primaries', 'bt2020', '-color_trc', 'arib-std-b67', '-colorspace', 'bt2020nc'],
+                 post_vf=',zscale=tin=bt709:min=bt709:pin=bt709:t=arib-std-b67:m=bt2020nc:p=bt2020:npl=100,format=yuv420p10le')
         else:
             clip(p, cat, f'V4 #{i}', dur=7, seed=n)
         add(p, cat)

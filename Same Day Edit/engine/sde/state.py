@@ -104,7 +104,9 @@ def refetch_media(work, camera_backup=None, sections_dir=None):
             try:
                 if s.get('drive_id'):
                     drive_download_public(s['drive_id'], dst)
-                elif camera_backup:
+                elif s.get('ref', '').startswith('local:') and s.get('root') and (Path(s['root']) / s['rel']).exists():
+                    shutil.copyfile(Path(s['root']) / s['rel'], dst)  # same Drive-for-Desktop / card path on this machine
+                if not (dst.exists() and sha256(dst) == e['sha256']) and camera_backup:
                     cand = Path(camera_backup) / f'{mid}_{s["name"]}'
                     if cand.exists():
                         shutil.copyfile(cand, dst)
