@@ -5,7 +5,7 @@ rendered headless with subframe motion blur -> RGBA PNG frames -> one .mov (PNG 
 2D fallback (always available, ~1 s): gold gradient face with stacked extrusion + soft shadow -> RGBA PNG.
 
 titles.json (job folder; team names are private and never committed):
-{"opening": [["PASKONG", "gold", "anton"], ["PINOY", "gold", "anton"], ["REMIX", "red", "pop"], ["W252F  6 DECEMBER 2026", "ivory", "pop"]],
+{"opening": [["PASKONG", "gold", "anton"], ["PINOY", "gold", "anton"], ["REMIX", "red", "pop"], ["6 DECEMBER 2026", "ivory", "pop"]],
  "closing": [["The best gift of Christmas", "ivory", "pop"], ["is being together.", "ivory", "pop"], ["MERRY CHRISTMAS 2026!", "gold", "anton"]],
  "team_T1": [["<team name>", "gold", "anton"]]}
 """
@@ -20,7 +20,7 @@ from .util import FPS, W, H, ENGINE_DIR, log, run
 PIPE = ENGINE_DIR.parent.parent / 'video-standard' / 'pipeline'
 DEFAULT_TITLES = {
     'opening': [['PASKONG', 'gold', 'anton'], ['PINOY', 'gold', 'anton'], ['REMIX', 'red', 'pop'],
-                ['W252F  ·  6 DECEMBER 2026', 'ivory', 'pop']],
+                ['6 DECEMBER 2026', 'ivory', 'pop']],
     'closing': [['The best gift of Christmas', 'ivory', 'pop'], ['is being together.', 'ivory', 'pop'],
                 ['MERRY CHRISTMAS 2026!', 'gold', 'anton']],
 }
