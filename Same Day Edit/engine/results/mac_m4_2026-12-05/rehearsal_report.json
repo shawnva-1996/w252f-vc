@@ -1,0 +1,349 @@
+{
+ "started": "2026-12-05T21:41:44",
+ "steps": {
+  "make_synthetic_s": 46.9,
+  "init": [
+   {
+    "init": "~/SDE/rehearsal/mac1/machine1",
+    "encoder": "h264_videotoolbox",
+    "sources": 3,
+    "free_gb": 14.9,
+    "warnings": [
+     "no GEMINI_API_KEYS: analysis falls back to manual selection",
+     "ffmpeg lacks zscale: fine, HDR clips use the built-in LUT tone map (sde/hdrlut.py, tools/hdr_selftest.py)"
+    ]
+   },
+   0.6
+  ],
+  "stage_assets": [
+   {
+    "assets": {
+     "M01_gold_opening.mp4": "ok",
+     "M02_parol_transition.mp4": "ok",
+     "M03a_starburst.mp4": "ok",
+     "M03b_ring_pulse.mp4": "ok",
+     "M03c_confetti.mp4": "ok",
+     "M04_spotlight_frame.mp4": "ok",
+     "M05_gallery_transition.mp4": "ok",
+     "M06_photo_wall.mp4": "ok"
+    },
+    "seconds": 13.39
+   },
+   13.46
+  ],
+  "titles_2d_team_cards": [
+   {
+    "titles": {
+     "team_T1": "team_T1.png",
+     "team_T2": "team_T2.png",
+     "team_T3": "team_T3.png"
+    },
+    "seconds": 0.7
+   },
+   0.77
+  ],
+  "titles_2d_all": [
+   {
+    "titles": {
+     "opening": "opening.png",
+     "closing": "closing.png"
+    },
+    "seconds": 0.3
+   },
+   0.39
+  ],
+  "ingest_round1": [
+   {
+    "ingest": {
+     "new": 55,
+     "dup": 1,
+     "corrupt": 1,
+     "skipped_incomplete": 0,
+     "errors": 0,
+     "offline_sources": 2,
+     "excluded_rehearsal": 0
+    },
+    "media_total": 56,
+    "ok": 55,
+    "videos": 38,
+    "photos": 18,
+    "seconds": 6.43
+   },
+   6.49
+  ],
+  "analyze_gemini_down": [
+   {
+    "analyzed": 0,
+    "cached": 0,
+    "not_analyzed_manual_review": 55,
+    "no_external_permission": 0,
+    "gemini_calls": 0,
+    "gemini_available": false,
+    "seconds": 0.0
+   },
+   0.08
+  ],
+  "compile_gemini_down": [
+   {
+    "total_s": 12.0,
+    "status": "needs_director_approval_short",
+    "valid": true,
+    "errors": [],
+    "sections": {
+     "S01": 7.0,
+     "S06": 5.0
+    },
+    "alerts": [
+     "DIRECTOR: confirmed team T1 has no usable verified performance footage; decide: delay, shorten S04, or approve a truthful photo of T1 (never substitute another team).",
+     "DIRECTOR: confirmed team T2 has no usable verified performance footage; decide: delay, shorten S04, or approve a truthful photo of T2 (never substitute another team).",
+     "DIRECTOR: confirmed team T3 has no usable verified performance footage; decide: delay, shorten S04, or approve a truthful photo of T3 (never substitute another team).",
+     "DIRECTOR: performance coverage is below its soft minimum.",
+     "DIRECTOR: runtime 12.0s is below the 3:30 fallback; approve shorter cut or wait for footage."
+    ],
+    "log": [
+     "S01 below soft minimum (7.0s < 12s): kept short, not padded",
+     "S02 Arrivals: only 0.0s of usable material -> merged/omitted (no padding)",
+     "S03 Games: only 0.0s of usable material -> merged/omitted (no padding)",
+     "S04 below soft minimum (7.5s < 40s): kept short, not padded",
+     "S05 Heartwarming moments: only 0.0s of usable material -> merged/omitted (no padding)",
+     "S06 below soft minimum (5.0s < 25s): kept short, not padded"
+    ],
+    "seconds": 0.02
+   },
+   0.06
+  ],
+  "select_manual_sheet": [
+   {
+    "sections": {
+     "S01": {
+      "shortlist": 0,
+      "approved": 0,
+      "review": 16,
+      "reject": 0,
+      "usable_s": 0.0
+     },
+     "S04": {
+      "shortlist": 0,
+      "approved": 0,
+      "review": 21,
+      "reject": 0,
+      "usable_s": 0.0
+     },
+     "S03": {
+      "shortlist": 0,
+      "approved": 0,
+      "review": 12,
+      "reject": 0,
+      "usable_s": 0.0
+     },
+     "S02": {
+      "shortlist": 0,
+      "approved": 0,
+      "review": 12,
+      "reject": 0,
+      "usable_s": 0.0
+     },
+     "S05": {
+      "shortlist": 0,
+      "approved": 0,
+      "review": 17,
+      "reject": 0,
+      "usable_s": 0.0
+     }
+    },
+    "review_rows": 78,
+    "sheet": "review/review_sheet.csv"
+   },
+   3.65
+  ],
+  "observations_restored_s": 0.05,
+  "compile_1": [
+   {
+    "total_s": 225.77,
+    "status": "ok",
+    "valid": true,
+    "errors": [],
+    "sections": {
+     "S01": 20.0,
+     "S02": 39.0,
+     "S03": 42.0,
+     "S04": 49.5,
+     "S05": 58.97,
+     "S06": 16.3
+    },
+    "alerts": [],
+    "log": [
+     "S04 fairness: 3 teams x 11.0s each",
+     "redistribute +15.0s to S05",
+     "redistribute +3.0s to S03",
+     "redistribute +5.0s to S02"
+    ],
+    "seconds": 0.03
+   },
+   0.07
+  ],
+  "render_all_1": [
+   {
+    "rendered_now": {
+     "S01": 7.12,
+     "S02": 5.41,
+     "S03": 5.96,
+     "S04": 11.25,
+     "S05": 20.47,
+     "S06": 20.4
+    },
+    "rendered_pct": 100.0
+   },
+   70.68
+  ],
+  "lock_S01_S03": [
+   {
+    "locked": [
+     "S01",
+     "S02",
+     "S03"
+    ]
+   },
+   0.07
+  ],
+  "restart_render_noop": [
+   {
+    "rendered_now": {},
+    "rendered_pct": 100.0
+   },
+   0.07
+  ],
+  "checkpoint": [
+   {
+    "checkpoint": "checkpoints/state_20261205_214407_pre-cutoff.zip",
+    "bytes": 45359,
+    "exported_to": "~/SDE/rehearsal/mac1/drive_state"
+   },
+   0.24
+  ],
+  "resume_machine2": [
+   {
+    "resumed": true,
+    "refetched": 56,
+    "missing": [],
+    "hash_mismatch": [],
+    "seconds": 0.3,
+    "encoder": "h264_videotoolbox"
+   },
+   0.9
+  ],
+  "compile_machine2": [
+   {
+    "total_s": 225.77,
+    "status": "ok",
+    "valid": true,
+    "errors": [],
+    "sections": {
+     "S01": 20.0,
+     "S02": 39.0,
+     "S03": 42.0,
+     "S04": 49.5,
+     "S05": 58.97,
+     "S06": 16.3
+    },
+    "alerts": [],
+    "log": [
+     "S04 fairness: 3 teams x 11.0s each",
+     "redistribute +15.0s to S05"
+    ],
+    "seconds": 0.03
+   },
+   0.07
+  ],
+  "render_machine2_noop": [
+   {
+    "rendered_now": {},
+    "rendered_pct": 100.0
+   },
+   0.06
+  ],
+  "T_ingest_late": [
+   {
+    "ingest": {
+     "new": 10,
+     "dup": 0,
+     "corrupt": 0,
+     "skipped_incomplete": 0,
+     "errors": 0,
+     "offline_sources": 2,
+     "excluded_rehearsal": 0
+    },
+    "media_total": 66,
+    "ok": 65,
+    "videos": 48,
+    "photos": 18,
+    "seconds": 2.94
+   },
+   3.0
+  ],
+  "T_observe_late_s": 0.04,
+  "T_compile": [
+   {
+    "total_s": 236.77,
+    "status": "ok",
+    "valid": true,
+    "errors": [],
+    "sections": {
+     "S01": 20.0,
+     "S02": 39.0,
+     "S03": 42.0,
+     "S04": 68.5,
+     "S05": 44.47,
+     "S06": 22.8
+    },
+    "alerts": [],
+    "log": [
+     "S04 fairness: 3 teams x 15.0s each",
+     "redistribute +14.2s to S04"
+    ],
+    "seconds": 0.03
+   },
+   0.08
+  ],
+  "T_render_changed": [
+   {
+    "rendered_now": {
+     "S04": 13.99,
+     "S05": 14.86,
+     "S06": 25.09
+    },
+    "rendered_pct": 100.0
+   },
+   54.02
+  ],
+  "T_assemble_qa": [
+   {
+    "master": "out/rehearsal_post_awards_recap_214510.mp4",
+    "join": "stream_copy",
+    "music": true,
+    "qa_pass": true,
+    "fails": [],
+    "lufs": -16.3,
+    "assemble_s": 10.76,
+    "qa_s": 50.64,
+    "next": "HUMAN: watch the full master on the screening machine, then director approves"
+   },
+   61.69
+  ],
+  "T_total_to_checked_master_s": 118.8,
+  "checkpoint_final": [
+   {
+    "checkpoint": "checkpoints/state_20261205_214611_final.zip",
+    "bytes": 53264,
+    "exported_to": "~/SDE/rehearsal/mac1/drive_state"
+   },
+   0.15
+  ]
+ },
+ "host": {
+  "platform": "macOS-26.5-arm64-arm-64bit-Mach-O",
+  "machine": "arm64",
+  "encoder": "h264_videotoolbox"
+ },
+ "note": "Synthetic media; observations from rehearsal oracle except where stated. Excludes human review/approval and full playback (T+10-17 budget)."
+}

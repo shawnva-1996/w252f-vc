@@ -16,7 +16,7 @@ from pathlib import Path
 
 from .util import log, read_json, write_json, run
 
-PROMPT_VERSION = 'obs-v2-2026-12-05'
+PROMPT_VERSION = 'obs-v3-2026-12-05'  # v3: + worship_candlelight category
 API = 'https://generativelanguage.googleapis.com/v1beta'
 ENUMS = {
     'framing': ['wide', 'medium', 'close', 'detail', 'mixed'],
@@ -27,7 +27,7 @@ ENUMS = {
     'expression': ['joyful', 'emotional', 'focused', 'neutral', 'none_visible'],
     'audio': ['clear_speech', 'singing', 'music', 'applause_cheering', 'laughter', 'ambient', 'muffled', 'silent', 'wind_noise'],
     'category': ['decor_venue', 'arrivals_greetings', 'games', 'performance', 'audience_reaction', 'food_fellowship',
-                 'gifts_birthday', 'group_photo', 'hosts_announcement', 'other'],
+                 'gifts_birthday', 'group_photo', 'hosts_announcement', 'worship_candlelight', 'other'],
 }
 NEVER = ('argon', 'carbon', 'image', 'tts', 'lyria', 'embedding', 'aqa', 'veo', 'imagen', 'customtools', 'live', 'audio',
          'transcribe', 'computer-use', 'robotics', 'nano-banana', 'omni', 'learnlm', 'gemma')
@@ -43,6 +43,7 @@ Return JSON exactly in this shape:
  "evidence_timecodes_s":[0.0]}],
  "file_notes":["anything an editor must know, e.g. long dead section from 12-40 s"]}
 Rules: 1-8 windows, each 2-8 s long, non-overlapping, covering the most usable moments (and any obvious defect stretches).
+worship_candlelight = praise & worship singing, prayer, a sermon/talk, candle lighting.
 peak_s = the single best action/emotion moment inside the window, or null. For a still photo use one window with in_s=0 and out_s=0."""
 
 
@@ -115,8 +116,10 @@ class GeminiPool:
         """List models on key 1, then probe each candidate with a tiny request. Cached for an hour."""
         if not self.keys:
             return []
-        if self.state.get('models') and time.time() - self.state.get('probed_at', 0) < max_age_s:
-            return self.state['models']
+        # Fast lane (post-cutoff): never stall on re-discovery; reuse a list up to 6 h old, fastest models first.
+        age_ok = 6 * 3600 if self.fast else max_age_s
+        if self.state.get('models') and time.time() - self.state.get('probed_at', 0) < age_ok:
+            return rank_models(self.state['models'], True) if self.fast else self.state['models']
         try:
             js = _get(f'{API}/models?pageSize=200', self.keys[0])
         except Exception as e:
@@ -127,13 +130,15 @@ class GeminiPool:
         cands = [n for n in names if n.startswith('gemini') and not any(x in n for x in NEVER)]
         cands = rank_models(cands, self.fast)
         ok = []
-        for n in cands:
-            if not probe:
-                ok.append(n)
-                continue
-            st, js = _post(f'{API}/models/{n}:generateContent', self.keys[0],
-                           {'contents': [{'parts': [{'text': 'Reply with the single word OK.'}]}],
-                            'generationConfig': {'maxOutputTokens': 8}}, timeout=30)
+        if not probe:
+            ok = list(cands)
+        # probes run in parallel (was serial: 13 models x up to 30 s = 2+ min on 5 Dec Mac test)
+        from concurrent.futures import ThreadPoolExecutor
+        body = {'contents': [{'parts': [{'text': 'Reply with the single word OK.'}]}], 'generationConfig': {'maxOutputTokens': 8}}
+        with ThreadPoolExecutor(max_workers=8) as ex:
+            results = list(ex.map(lambda n: (n, *_post(f'{API}/models/{n}:generateContent', self.keys[0], body, timeout=20)),
+                                  cands if probe else []))
+        for n, st, js in results:
             msg = json.dumps(js.get('error', {}))[:300]
             self.state['probe'][n] = st
             if st == 200 or (st == 429 and 'limit: 0' not in msg and 'PerDay' not in msg):
@@ -247,7 +252,9 @@ def make_proxy(src, dst, entry):
     """Small analysis proxy: 480p, 6 fps, mono 16 kHz audio, HDR tonemapped cheaply. Max 180 s."""
     from .render import video_filter
     vf = video_filter(entry, 854, 480, fps=6, fit='fit')
-    cmd = ['ffmpeg', '-v', 'error', '-y', '-t', '180', '-i', src, '-vf', vf, '-c:v', 'libx264', '-preset', 'veryfast',
+    import platform
+    hw = ['-hwaccel', 'videotoolbox'] if platform.system() == 'Darwin' else []  # falls back to software by itself
+    cmd = ['ffmpeg', '-v', 'error', '-y', *hw, '-t', '180', '-i', src, '-vf', vf, '-c:v', 'libx264', '-preset', 'veryfast',
            '-crf', '32', '-g', '60']
     cmd += (['-c:a', 'aac', '-ac', '1', '-ar', '16000', '-b:a', '32k'] if entry.get('audio') else ['-an'])
     run(cmd + ['-movflags', '+faststart', dst], timeout=600)

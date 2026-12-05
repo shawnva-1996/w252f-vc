@@ -74,8 +74,11 @@ def clip(path, cat, label, dur=8, size='1920x1080', fps=30, vcodec=None, extra_i
     rnd = random.Random(seed)
     lbl = label_png(Path(path).with_suffix('.label.png'), w, h, f'SYNTHETIC REHEARSAL: {name}  {label}', f'{name} / {dur}s')
     # moving "subject" box so the shot has action
-    vf = (f"[0:v]drawbox=x='(w-{h // 3})/2+{w // 4}*sin(t*{0.7 + rnd.random():.3f})':"
-          f"y='(h-{h // 3})/2':w={h // 3}:h={h // 3}:color=white@0.85:t=fill[b];[b][1:v]overlay=0:0:shortest=1{post_vf}[v]")
+    # overlay re-evaluates x per frame (drawbox does not), so the subject really moves and freeze QA stays meaningful
+    bs = h // 3
+    vf = (f"color=c=white@0.85:s={bs}x{bs}:r={fps}:d={dur},format=rgba[box];"
+          f"[0:v][box]overlay=x='(W-{bs})/2+{w // 4}*sin(t*{0.7 + rnd.random():.3f})':y='(H-{bs})/2':shortest=1[b];"
+          f"[b][1:v]overlay=0:0:shortest=1{post_vf}[v]")
     a_src = {'tone': f'sine=frequency={220 + 40 * (seed % 7)}:sample_rate=48000',
              'applause': 'anoisesrc=color=pink:amplitude=0.25:sample_rate=48000',
              'silent': None}[audio]

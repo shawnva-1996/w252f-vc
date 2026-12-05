@@ -29,12 +29,12 @@ from sde.gemini import PROMPT_VERSION  # noqa: E402
 PLAN = [
     (None, 'decor_venue', 'V1', None, 'Venue & decor detail', 3, 9),
     (None, 'decor_venue', 'V1', None, 'Hall / stage wide reveal', 2, 9),
-    (None, 'arrivals_greetings', 'V3', None, 'Guests arriving & greetings', 3, 8),
-    (None, 'food_fellowship', 'V4', None, 'Lunch fellowship', 2, 8),
-    ('S03', 'audience_reaction', 'V3', None, 'Raffle draw reactions', 3, 8),
-    ('S03', 'hosts_announcement', 'V2', None, 'Hosts / raffle draw', 1, 8),
-    ('S03', 'other', 'V1', None, 'Praise & worship (dignified, wide)', 2, 8),
-    (None, 'hosts_announcement', 'V2', None, 'Talent show introduction', 1, 7),
+    (None, 'arrivals_greetings', 'V3', None, 'Guests arriving & greetings', 5, 8),
+    (None, 'food_fellowship', 'V4', None, 'Lunch fellowship', 3, 8),
+    ('S03', 'audience_reaction', 'V3', None, 'Raffle draw reactions', 10, 8),
+    ('S03', 'hosts_announcement', 'V2', None, 'Hosts / raffle draw', 4, 8),
+    ('S05', 'worship_candlelight', 'V1', None, 'Praise & worship (dignified, wide)', 2, 8),
+    ('S04', 'hosts_announcement', 'V2', None, 'Talent show introduction', 1, 7),
     (None, 'performance', 'V2', 'T01', 'Entry 1 performance - stage wide', 2, 10),
     (None, 'performance', 'V2', 'T02', 'Entry 2 performance - stage wide', 2, 10),
     (None, 'performance', 'V2', 'T03', 'Entry 3 performance - stage wide', 2, 10),
@@ -42,15 +42,15 @@ PLAN = [
     (None, 'performance', 'V2', 'T05', 'Entry 5 performance - stage wide', 2, 10),
     (None, 'audience_reaction', 'V3', None, 'Audience & judges', 2, 8),
     ('S04', 'hosts_announcement', 'V2', None, 'Awarding (results only after human verification)', 1, 8),
-    (None, 'gifts_birthday', 'V4', None, 'Birthday celebration', 2, 8),
-    (None, 'gifts_birthday', 'V4', None, 'Gift presentation (judges + special guest)', 1, 8),
-    ('S05', 'other', 'V1', None, 'Candlelight (dignified)', 2, 8),
-    (None, 'group_photo', 'V1', None, 'Group photo taking', 2, 9),
+    (None, 'gifts_birthday', 'V4', None, 'Birthday celebration', 3, 8),
+    (None, 'gifts_birthday', 'V4', None, 'Gift presentation (judges + special guest)', 2, 8),
+    ('S05', 'worship_candlelight', 'V1', None, 'Candlelight (dignified)', 2, 8),
+    ('S06', 'group_photo', 'V1', None, 'Group photo taking', 6, 9),
 ]
-PHOTOS = [('group_photo', 'P1', 'Group photo', 5), ('arrivals_greetings', 'P2', 'Fellowship moment', 4),
+PHOTOS = [('group_photo', 'P1', 'Group photo', 7), ('arrivals_greetings', 'P2', 'Fellowship moment', 6),
           ('gifts_birthday', 'P3', 'Birthday / gift moment', 3), ('performance', 'P1', 'Stage moment', 3)]
-SEC_NAME = {'S01': 'OPENING', 'S02': 'ARRIVALS & FELLOWSHIP', 'S03': 'RAFFLE & WORSHIP', 'S04': 'TALENT SHOW',
-            'S05': 'BIRTHDAY, GIFTS & CANDLELIGHT', 'S06': 'FINALE'}
+SEC_NAME = {'S01': 'OPENING', 'S02': 'ARRIVALS & FELLOWSHIP', 'S03': 'RAFFLE FUN', 'S04': 'TALENT SHOW',
+            'S05': 'WORSHIP, CANDLELIGHT, BIRTHDAY & GIFTS', 'S06': 'FINALE'}
 GUESS_SEC = {'decor_venue': 'S01', 'arrivals_greetings': 'S02', 'food_fellowship': 'S02', 'performance': 'S04',
              'audience_reaction': 'S04', 'hosts_announcement': 'S04', 'gifts_birthday': 'S05', 'group_photo': 'S06'}
 
@@ -88,7 +88,7 @@ def slate(path, lines, w=1920, h=1080, photo=False):
 
 def make_media(src):
     src.mkdir(parents=True, exist_ok=True)
-    truth, tags = {}, [['match', 'role', 'category', 'team_id', 'team_verified', 'notes']]
+    truth, tags = {}, [['match', 'role', 'category', 'team_id', 'team_verified', 'essential', 'notes']]
     k = 0
     for sec, cat, role, team, label, n, dur in PLAN:
         for i in range(n):
@@ -98,16 +98,18 @@ def make_media(src):
             png = src / f'.{name}.png'
             slate(png, ['PLACEHOLDER', f'{s} {SEC_NAME[s]}', f'{label}  #{i + 1}', 'replaced by event footage on 6 Dec'])
             # slow push-in + a moving bar so freeze QA sees motion (a placeholder never looks like a frozen frame)
-            vf = (f"scale=2112:1188,zoompan=z='1+0.0006*on':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={dur * 30}:s=1920x1080:fps=30,"
-                  f"drawbox=x='mod(n*12\\,1920)':y=1040:w=160:h=10:color=0xb0b0b0:t=fill,format=yuv420p")
-            subprocess.run(['ffmpeg', '-v', 'error', '-y', '-loop', '1', '-i', str(png), '-f', 'lavfi', '-i',
-                            f'anoisesrc=color=pink:amplitude=0.02:sample_rate=48000:duration={dur}', '-vf', vf, '-t', str(dur),
-                            '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20', '-c:a', 'aac', '-b:a', '96k', '-shortest',
-                            str(src / name)], check=True)
+            fc = (f"[0:v]scale=2112:1188,zoompan=z='1+0.0006*on':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={dur * 30}:s=1920x1080:fps=30[z];"
+                  f"color=c=0xb0b0b0:s=160x10:r=30:d={dur}[bar];[z][bar]overlay=x='mod(n*12\\,1920)':y=1040:shortest=1,format=yuv420p[v]")
+            subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(png), '-f', 'lavfi', '-i',
+                            f'anoisesrc=color=pink:amplitude=0.02:sample_rate=48000:duration={dur}', '-filter_complex', fc,
+                            '-map', '[v]', '-map', '1:a', '-t', str(dur), '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20',
+                            '-c:a', 'aac', '-b:a', '96k', str(src / name)], check=True)
             png.unlink()
             truth[name] = {'category': cat, 'section': sec}
             if team:
-                tags.append([name, role, cat, team, 'yes', 'PREVIEW placeholder for programme entry'])
+                tags.append([name, role, cat, team, 'yes', '', 'PREVIEW placeholder for programme entry'])
+            elif label.startswith('Awarding'):
+                tags.append([name, role, cat, '', '', 'yes', 'PREVIEW: awarding slot is essential in the post-awards recap'])
     for cat, role, label, n in PHOTOS:
         for i in range(n):
             k += 1
@@ -153,7 +155,7 @@ def observations(work, truth):
                 wins.append({'in_s': round(a, 2), 'out_s': round(b, 2), 'peak_s': round((a + b) / 2, 2)})
                 a = b + 0.3
         for w in wins:
-            w.update({'category': cat if cat != 'other' else 'other',
+            w.update({'category': cat,
                       'framing': {'decor_venue': 'detail', 'performance': 'wide', 'group_photo': 'wide'}.get(cat, 'medium'),
                       'focus': 'sharp', 'exposure': 'good', 'stability': 'smooth', 'obstruction': 'none',
                       'expression': 'joyful', 'audio': 'applause_cheering' if cat in ('performance', 'audience_reaction') else 'ambient',

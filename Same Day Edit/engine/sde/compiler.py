@@ -26,14 +26,18 @@ NAMES = {'S01': 'Magical opening', 'S02': 'Arrivals', 'S03': 'Games', 'S04': 'Pe
 CAT_SECTION = {'decor_venue': {'S01': 5, 'S06': 2.5}, 'arrivals_greetings': {'S02': 5, 'S05': 3.5, 'S06': 3},
                'games': {'S03': 5}, 'performance': {'S04': 5}, 'audience_reaction': {'S03': 4.2, 'S04': 4.2, 'S02': 3.5},
                'food_fellowship': {'S05': 5, 'S02': 3.5}, 'gifts_birthday': {'S05': 5},
-               'group_photo': {'S06': 5, 'S05': 3.5}, 'hosts_announcement': {'S04': 3.5, 'S03': 3.5}, 'other': {}}
+               'group_photo': {'S06': 5, 'S05': 3.5}, 'hosts_announcement': {'S04': 3.5, 'S03': 3.5},
+               'worship_candlelight': {'S05': 5}, 'other': {}}
 SECTION_FRAMING = {'S01': {'detail', 'wide'}, 'S02': {'wide', 'medium', 'close'}, 'S03': {'wide', 'medium', 'close'},
-                   'S04': {'wide', 'medium'}, 'S05': {'medium', 'close', 'detail'}, 'S06': {'wide', 'medium'}}
+                   'S04': {'wide', 'medium'}, 'S05': {'medium', 'close', 'detail', 'wide'}, 'S06': {'wide', 'medium'}}
 SHOT_S = {'S01': 3.5, 'S02': 3.0, 'S03': 3.0, 'S04': 4.0, 'S05': 3.5, 'S06': 3.5}
 OPTIONAL = {'S02', 'S03', 'S05'}
 REDISTRIBUTE = ['S04', 'S06', 'S05', 'S03', 'S02', 'S01']
 PRE_AWARDS = {'S01': (8, 12), 'S02': (12, 15), 'S03': (15, 18), 'S04': (20, 25), 'S05': (8, 10), 'S06': (8, 10)}
 TITLE_FRAMES, CLOSING_FRAMES, CARD_FRAMES = 210, 150, 75
+# M03 confetti/starburst only on festive moments (games, raffle reactions, hosts). Worship, Word, candlelight and
+# anything uncategorised never get a burst (6 Dec programme: P&W and candlelight precede the talent show).
+BURST_OK = {'games', 'audience_reaction', 'hosts_announcement'}
 
 
 def load_policy():
@@ -317,9 +321,14 @@ def compile_edl(manifest, cands, policy, mode='post_awards_recap', teams=None, l
         remaining = budget - sum(it['frames'] for it in items_tail)
         picks = []
         # S04: team blocks with equal time; each block opens with the team card when its title exists
+        s04_key = []
         if s == 'S04' and teams:
+            # Post-awards recap: the human-flagged essential / verified-winner moments (awarding, results) must not be
+            # squeezed out by the equal team blocks. Reserve up to 12 s for them, taken equally from every team.
+            s04_key = [c for c in vids['S04'] + photos['S04'] if not c['team_id'] and c.get('essential')]
+            reserve = min(to_frames(12), sum(to_frames(SHOT_S[s]) for c in s04_key)) if s04_key else 0
             present = [t for t in teams if team_time.get(t['id'], 0) >= 4]
-            per_team = int(max(0, remaining - len([t for t in present if t in team_cards]) * CARD_FRAMES) / max(1, len(present)))
+            per_team = int(max(0, remaining - reserve - len([t for t in present if t in team_cards]) * CARD_FRAMES) / max(1, len(present)))
             per_team = min(per_team, to_frames(min([team_time[t['id']] for t in present] or [0])))  # equal share
             for t in present:
                 block = []
@@ -339,7 +348,10 @@ def compile_edl(manifest, cands, policy, mode='post_awards_recap', teams=None, l
                     left -= f
                 items.extend(block)
             remaining = budget - sum(it['frames'] for it in items_tail) - sum(it['frames'] for it in items)
-        for c in vids[s] + photos[s]:
+        pool_s = vids[s] + photos[s]
+        if s04_key:
+            pool_s = s04_key + [c for c in pool_s if c not in s04_key]  # essentials first
+        for c in pool_s:
             if remaining < to_frames(1.5):
                 break
             if c['kind'] == 'photo' and c['media_id'] in gal_media:
@@ -374,7 +386,8 @@ def compile_edl(manifest, cands, policy, mode='post_awards_recap', teams=None, l
         if s == 'S03':
             fpos, bursts = 0, 0
             for it in items:
-                if it['type'] == 'clip' and it.get('peak') and bursts < 2 and it['frames'] >= 45:
+                if (it['type'] == 'clip' and it.get('peak') and bursts < 2 and it['frames'] >= 45
+                        and it.get('category') in BURST_OK):  # never on worship/candlelight/'other'
                     overlays.append({'asset': ['M03a', 'M03c', 'M03b'][bursts], 'at': fpos + 5})
                     bursts += 1
                 fpos += it['frames']
@@ -424,7 +437,7 @@ def _clip(c, a, f, manifest):
     gain = 0.85 if c.get('audio') in ('clear_speech', 'applause_cheering', 'laughter', 'singing') else 0.3
     return {'type': 'clip', 'media_id': c['media_id'], 'src_in': a, 'frames': int(f), 'gain': gain,
             'score': c['score'], 'window': c['id'], 'role': c['role'], 'team_id': c['team_id'],
-            'peak': c['peak_s'] is not None, 'order': c['order'], 'audio_kind': c.get('audio'),
+            'peak': c['peak_s'] is not None, 'order': c['order'], 'audio_kind': c.get('audio'), 'category': c.get('category'),
             'src_duration': e.get('duration')}
 
 

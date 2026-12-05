@@ -53,6 +53,7 @@ def mix_and_mux(video, nat_wav, bed_wav, out, total_s):
         graph = f'[1:a]aresample=48000,loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000,atrim=0:{total_s:.4f},apad=whole_dur={total_s:.4f}[a]'
     run(['ffmpeg', '-v', 'error', '-y'] + inputs + ['-filter_complex', graph, '-map', '0:v', '-map', '[a]',
                                                    '-c:v', 'copy', '-c:a', 'aac', '-b:a', '256k', '-ar', '48000', '-ac', '2',
+                                                   '-shortest',  # AAC frame padding (ffmpeg 9) otherwise overhangs video by ~60 ms
                                                    '-movflags', '+faststart', str(out)], timeout=1800)
 
 

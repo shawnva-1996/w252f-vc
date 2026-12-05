@@ -6,6 +6,13 @@ Every command prints one short JSON line. Logs: `<work>/log.txt`. State is plain
 Needs: Python 3.10+, `pip install numpy pillow opencv-python-headless`, ffmpeg/ffprobe 6+.
 Optional: `GEMINI_API_KEYS` env (comma-separated, never commit), Node + Chrome for 3D titles.
 
+**Event day on the MacBook (6 Dec, screening ~16:20, cutoff 16:02, internal deadline 16:15):** follow
+[../preflight/EVENT_DAY_MAC_RUNBOOK.md](../preflight/EVENT_DAY_MAC_RUNBOOK.md). Measured Mac numbers:
+[../preflight/MAC_PREFLIGHT_REPORT_2026-12-05.md](../preflight/MAC_PREFLIGHT_REPORT_2026-12-05.md).
+New on 5 Dec: `init --local-edit-authorized-by / --external-analysis-authorized-by` (unknown permission never uploads to
+Gemini), `init --exclude-from <sample job>`, `consent` command, job write lock, HDR LUT tone map (no zscale needed),
+`preview/build_preview.py` (graphics-first placeholder master), `tests/test_safety.py`.
+
 Private files stay OUT of this repo: `roster.json` (crew names -> V1-V4/P1-P3), `tags.csv`
 (team ids, essential shots, winner flags), `teams.json`, music file, all event media.
 

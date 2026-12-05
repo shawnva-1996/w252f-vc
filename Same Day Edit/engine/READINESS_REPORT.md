@@ -89,5 +89,10 @@ See [README.md](README.md). In short:
 
 ## 8. Readiness
 - **Engine: ready in the cloud.** It is tested end to end, including every failure case in the brief, and runs with no Claude and no Gemini.
-- **Event: not yet ready.** Still needed: the Mac run, an approved soundtrack, confirmed teams, and the cutoff decision.
+- **Mac run: done 5 Dec 22:30.** See [../preflight/MAC_PREFLIGHT_REPORT_2026-12-05.md](../preflight/MAC_PREFLIGHT_REPORT_2026-12-05.md):
+  fast lane 10 late clips → QA-passed master in **1 min 59 s** on the M4 (cloud 3 min 32 s); full 6-section render 70.7 s;
+  graphics-first preview 4:11 QA-pass; live Gemini 10 clips in 48 s (fast lane). Cutoff decided: 16:02 (end of awards),
+  internal deadline 16:15, screening ~16:20. Day plan: [../preflight/EVENT_DAY_MAC_RUNBOOK.md](../preflight/EVENT_DAY_MAC_RUNBOOK.md).
+- **Event: not yet ready.** Still needed: an approved soundtrack with a lawful export, organiser authorisations by name,
+  T04 name, real phone/camera samples, external SSD, director approval of the preview.
 - The 20-minute fast lane fits with large margin on cloud hardware: about 3.5 min machine time, leaving about 16 min for director review and the playback check.
