@@ -1,5 +1,7 @@
 # Event-day runbook: MacBook Air M4, Sun 6 Dec 2026
 
+**Director selection (5 Dec 2026, 22:31 SGT):** C2 — Birit Cinematic Take 2, Suno ID `6ef1d0e1-b028-4fea-83d2-b6f2c68a8d36`, reported duration 269.56 s, selected for post-awards SDE. Owner reports audio present in `~/Downloads/vizaudio/` on MacBook M4. Exact file, format, hash, local decode, provenance/authorized export and intended screening permission not independently verified; creative approval is not rights clearance. No additional spend. Claude must identify exact matching file, verify by listening/metadata and ffprobe, preserve original, map actual sections and vocal phrase boundaries, align pre-rendered graphics, preserve sustained birit and resolved ending. Do not approve music in engine until rights/export documented; use cleared alternative or natural sound if unresolved.
+
 The owner's latest screening plan:
 - Final required footage: the end of the awards, about 16:02.
 - Internal production deadline: 16:15.
