@@ -95,7 +95,7 @@ def doctor(work_dir, reserve_gb=10.0, prefer_gb=15.0, force_encoder=None):
     if not rep['opencv']:
         warnings.append('no opencv: M05/M06 photo tracks must come from the cached track file (pip install opencv-python-headless)')
     if not rep.get('zscale'):
-        warnings.append('ffmpeg lacks zscale: HDR clips use the simpler colorspace fallback (check by eye)')
+        warnings.append('ffmpeg lacks zscale: fine, HDR clips use the built-in LUT tone map (sde/hdrlut.py, tools/hdr_selftest.py)')
     rep['blockers'], rep['warnings'] = blockers, warnings
     rep['ready'] = not blockers
     log('doctor', ready=rep['ready'], encoder=rep.get('encoder'), free_gb=rep['free_gb'])

@@ -20,6 +20,7 @@ ASSETS = {'M01': 'M01_gold_opening.mp4', 'M02': 'M02_parol_transition.mp4', 'M03
           'M05': 'M05_gallery_transition.mp4', 'M06': 'M06_photo_wall.mp4'}
 ASSET_FRAMES = {'M01': 210, 'M02': 24, 'M03a': 45, 'M03b': 45, 'M03c': 45, 'M04': 150, 'M05': 150, 'M06': 270}
 _ZSCALE = None
+LUT_DIR = ENGINE_DIR / 'cache' / 'luts'  # generated on first use (deterministic), not committed
 
 
 def _has_zscale():
@@ -35,11 +36,9 @@ def video_filter(e, w=W, h=H, fps=FPS, fit='auto'):
     Off-aspect sources (vertical phone video) sit on a blurred, darkened fill of themselves."""
     pre = []
     if e.get('hdr'):
-        if _has_zscale():
-            pre.append('zscale=t=linear:npl=100,format=gbrpf32le,zscale=p=bt709,tonemap=tonemap=hable:desat=0,'
-                       'zscale=t=bt709:m=bt709:r=tv,format=yuv420p')
-        else:
-            pre.append('colorspace=all=bt709:iall=bt2020:fast=1')
+        # Same LUT tone map on every machine (zscale is often missing; the old colorspace fallback looked washed out).
+        from .hdrlut import hdr_filter
+        pre.append(hdr_filter(e.get('color_transfer') or 'arib-std-b67', LUT_DIR, fps=fps, max_side=max(w, h)))
     dw, dh = e.get('display_w') or e.get('w') or w, e.get('display_h') or e.get('h') or h
     aspect_ok = abs((dw / max(1, dh)) - (w / h)) < 0.04
     sc = f':out_color_matrix=bt709:out_range=tv:flags=bicubic'

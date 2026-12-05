@@ -24,6 +24,9 @@ from .util import (VIDEO_EXT, PHOTO_EXT, log, ffprobe, sha256, read_json, write_
 
 ROLE_RE = re.compile(r'(?<![A-Za-z0-9])(V[1-4]|P[1-3])(?![0-9])', re.I)
 FLAG_RE = re.compile(r'(?<![A-Za-z])(ESSENTIAL|LAST|KEEP|PRIORITY)(?![A-Za-z])', re.I)
+# Preview placeholders / rehearsal media are marked in their names: never authentic event footage, whatever folder
+# they end up in (the event job hard-rejects synthetic media).
+SYNTH_RE = re.compile(r'PLACEHOLDER|SYNTHETIC', re.I)
 SKIP_DIRS = {'SDE_Output', '.sde', 'proxies', '__MACOSX', '.Trashes', '.Spotlight-V100', '.fseventsd'}
 HDR_TRC = {'smpte2084', 'arib-std-b67'}
 ROLE_KIND = {'V1': 'video', 'V2': 'video', 'V3': 'video', 'V4': 'video', 'P1': 'photo', 'P2': 'photo', 'P3': 'photo'}
@@ -176,7 +179,7 @@ def drive_download_public(file_id, dst, timeout=1800):
 
 # ---------------- ingest core ----------------
 class Ingestor:
-    def __init__(self, work, sources, roster_path=None, tags_path=None, settle_s=3.0, backup_dir=None):
+    def __init__(self, work, sources, roster_path=None, tags_path=None, settle_s=3.0, backup_dir=None, excluded=None):
         self.work = Path(work)
         self.orig = self.work / 'originals'
         self.orig.mkdir(parents=True, exist_ok=True)
@@ -187,7 +190,11 @@ class Ingestor:
         self.settle_s = settle_s
         self.backup_dir = Path(backup_dir) if backup_dir else None
         self._sizes = {}
-        self.stats = {'new': 0, 'dup': 0, 'corrupt': 0, 'skipped_incomplete': 0, 'errors': 0, 'offline_sources': 0}
+        # Rehearsal/sample media that must never enter this job (sha256 and source refs from `init --exclude-from`).
+        self.excluded = excluded or {'sha256': [], 'refs': []}
+        self._ex_sha, self._ex_refs = set(self.excluded.get('sha256', [])), set(self.excluded.get('refs', []))
+        self.stats = {'new': 0, 'dup': 0, 'corrupt': 0, 'skipped_incomplete': 0, 'errors': 0, 'offline_sources': 0,
+                      'excluded_rehearsal': 0}
 
     # -- completed-file detection for local folders: size+mtime unchanged across a settle window
     def _stable(self, p):
@@ -241,6 +248,10 @@ class Ingestor:
             self._admit(src, ref, Path(rel).name, rel, lambda dst, fid=fid: drive_download_public(fid, dst), drive_id=fid)
 
     def _admit(self, src, ref, name, rel, fetch, **meta):
+        if ref in self._ex_refs:
+            self.m.data['seen_sources'][ref] = {'excluded': True, **{k: v for k, v in meta.items() if k in ('size', 'mtime')}}
+            self.stats['excluded_rehearsal'] += 1
+            return
         tmp = self.orig / f'.incoming_{abs(hash(ref))}{Path(name).suffix.lower()}'
         try:
             fetch(tmp)
@@ -251,6 +262,13 @@ class Ingestor:
             log('fetch failed', ref=ref[:60], err=str(e)[:160])
             return
         mid = digest[:16]
+        if digest in self._ex_sha:
+            tmp.unlink(missing_ok=True)
+            self.m.data['seen_sources'][ref] = {'excluded': True, **{k: v for k, v in meta.items() if k in ('size', 'mtime')}}
+            self.stats['excluded_rehearsal'] += 1
+            log('excluded rehearsal/sample media', name=name)
+            self.m.save()
+            return
         self.m.data['seen_sources'][ref] = {'media_id': mid, **{k: v for k, v in meta.items() if k in ('size', 'mtime')}}
         source_rec = {'ref': ref, 'channel': src.get('channel', 'B' if src['type'] == 'local' else 'A'),
                       'name': name, 'rel': rel, **({'root': str(src['path'])} if src.get('path') else {}),
@@ -272,7 +290,7 @@ class Ingestor:
                  'size': final.stat().st_size, 'sources': [source_rec], 'role': role,
                  'added_at': time.strftime('%Y-%m-%dT%H:%M:%S'), **info,
                  'flags': sorted({f.upper() for f in FLAG_RE.findall(rel)}),
-                 'synthetic': bool(src.get('synthetic'))}
+                 'synthetic': bool(src.get('synthetic')) or bool(SYNTH_RE.search(rel))}
         if entry['kind'] == 'photo' and role is None and src.get('default_kind') == 'photo':
             entry['role'] = None
         self._apply_tags(entry)
@@ -303,10 +321,20 @@ class Ingestor:
                 for k in ('role', 'category', 'team_id', 'notes'):
                     if (t.get(k) or '').strip():
                         e[k] = t[k].strip()
-                for k in ('team_verified', 'essential', 'winner_reveal', 'permission', 'private_material'):
+                for k in ('team_verified', 'essential', 'winner_reveal', 'permission', 'private_material',
+                          'external_analysis_permission'):
                     b = _bool(t.get(k))
                     if b is not None:
                         e[k] = b
+                # Winners: only a human tag with a named verifier counts. File names, Gemini and Claude never set this.
+                wv = _bool(t.get('winner_verified'))
+                by = (t.get('verified_by') or '').strip()
+                if wv is True and by:
+                    e['winner_verified'], e['winner_verified_by'] = True, by
+                elif wv is not None:
+                    e['winner_verified'] = False
+                    if wv is True:
+                        log('winner_verified ignored: verified_by is empty', media_id=e['media_id'])
 
     def retag_all(self):
         for e in self.m.media.values():

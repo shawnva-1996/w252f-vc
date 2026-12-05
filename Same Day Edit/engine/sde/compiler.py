@@ -74,7 +74,25 @@ def manual_windows(e):
     return out
 
 
-def candidates(manifest, observations, selections, mode='post_awards_recap', synthetic_ok=False):
+def local_permission(e, consent=None):
+    """True/False from the file's human tag; else True only when an organiser authorisation is recorded in the job
+    config; else None (unknown -> REVIEW, never auto-selected). Never defaults to True."""
+    if e.get('permission') is not None:
+        return bool(e['permission'])
+    return True if (consent or {}).get('local_edit') else None
+
+
+def external_permission(e, consent=None):
+    """May this file's bytes be sent to Gemini? Needs an explicit per-file tag or a recorded organiser scope.
+    A file the editor may not use locally (or private material) is never sent out. Unknown -> no upload."""
+    if e.get('permission') is False or e.get('private_material'):
+        return False
+    if e.get('external_analysis_permission') is not None:
+        return bool(e['external_analysis_permission'])
+    return bool((consent or {}).get('external_analysis'))
+
+
+def candidates(manifest, observations, selections, mode='post_awards_recap', synthetic_ok=False, consent=None):
     """Return list of candidate windows with section, ratings, status, score, reason."""
     sel = selections.get('windows', {}) if selections else {}
     media_over = selections.get('media', {}) if selections else {}
@@ -99,11 +117,11 @@ def candidates(manifest, observations, selections, mode='post_awards_recap', syn
                 from .ingest import ROLE_SECTIONS
                 secs = ROLE_SECTIONS.get(e.get('role') or '', [])[:1]
             for sec in secs:
-                cand = {'media_id': mid, 'segment': sec, 'permission': e.get('permission', True),
+                cand = {'media_id': mid, 'segment': sec, 'permission': local_permission(e, consent),
                         'decode_ok': True, 'authentic': (not e.get('synthetic')) or synthetic_ok,
                         'private_material': e.get('private_material', False),
                         'winner_reveal': bool(e.get('winner_reveal', False)),
-                        'winner_verified': e.get('winner_verified', False),
+                        'winner_verified': e.get('winner_verified') is True,
                         'source_duration': e.get('duration', 3.0) if e['kind'] == 'video' else 3.0,
                         'in_s': w['in_s'], 'out_s': w['out_s'], 'severe_defect': bool(o.get('severe_defect', False)),
                         'framing': w.get('framing'), 'team_id': e.get('team_id'),

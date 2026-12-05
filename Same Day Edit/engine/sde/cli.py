@@ -58,6 +58,9 @@ def cmd_init(a):
     if not rep['ready']:
         out({'ready': False, 'blockers': rep['blockers']})
         return 2
+    if a.synthetic_ok and a.drive_folder and not a.allow_drive_in_rehearsal:
+        sys.exit('rehearsal jobs (--synthetic-ok) must not read a live Drive folder; '
+                 'pass --allow-drive-in-rehearsal only for a separate sample-ingest test job')
     sources = []
     if a.drive_folder:
         sources.append({'type': 'drive_public', 'folder_id': a.drive_folder, 'channel': 'A', 'name': 'drive'})
@@ -71,8 +74,17 @@ def cmd_init(a):
          'encoder_tests': rep['encoder_tests'], 'repo_commit': commit, 'created': time.strftime('%Y-%m-%dT%H:%M:%S'),
          'host_os': rep['os'], 'assets_dir': 'assets', 'titles_dir': 'titles', 'music_dir': 'music',
          'state_dir': a.state_dir, 'camera_backup': a.camera_backup, 'roster': a.roster, 'tags': a.tags,
-         'synthetic_ok': a.synthetic_ok}
+         'synthetic_ok': a.synthetic_ok,
+         'consent': {'local_edit': a.local_edit_authorized_by or None,
+                     'external_analysis': a.external_analysis_authorized_by or None}}
     write_json(work / 'config.json', c)
+    if a.exclude_from:
+        ex = {'sha256': [], 'refs': []}
+        for jd in a.exclude_from:
+            mm = read_json(Path(jd).expanduser() / 'manifest.json', {'media': {}, 'seen_sources': {}})
+            ex['sha256'] += [e['sha256'] for e in mm['media'].values()]
+            ex['refs'] += list(mm['seen_sources'])
+        write_json(work / 'excluded.json', ex)
     for f, d in (('selections.json', {'windows': {}, 'media': {}}), ('locks.json', {}), ('teams.json', {'teams': []})):
         if not (work / f).exists():
             write_json(work / f, d)
@@ -127,7 +139,8 @@ def cmd_ingest(a):
     c = cfg(work)
     set_log(work / 'log.txt')
     t0 = time.monotonic()
-    ing = Ingestor(work, c['sources'], c.get('roster'), c.get('tags'), settle_s=a.settle, backup_dir=c.get('camera_backup'))
+    ing = Ingestor(work, c['sources'], c.get('roster'), c.get('tags'), settle_s=a.settle, backup_dir=c.get('camera_backup'),
+                   excluded=read_json(work / 'excluded.json', None))
     st = scan_until_settled(ing)
     t = timings(work)
     t.setdefault('ingest_runs_s', []).append(round(time.monotonic() - t0, 2))
@@ -148,7 +161,13 @@ def cmd_analyze(a):
     t0 = time.monotonic()
     done = cached = failed = 0
     deadline = t0 + a.budget_s if a.budget_s else None
-    todo = [e for e in m.media.values() if e['status'] == 'ok']
+    from .compiler import external_permission
+    consent = cfg(work).get('consent') or {}
+    ok_media = [e for e in m.media.values() if e['status'] == 'ok']
+    todo = [e for e in ok_media if external_permission(e, consent)]
+    no_perm = len(ok_media) - len(todo)
+    if no_perm:
+        log('not sent to Gemini (no external-analysis permission): manual review', n=no_perm)
     todo.sort(key=lambda e: (0 if set(e.get('flags', [])) & {'ESSENTIAL', 'LAST', 'PRIORITY'} else 1, e['added_at']))
     import threading
     from concurrent.futures import ThreadPoolExecutor
@@ -188,7 +207,8 @@ def cmd_analyze(a):
     t = timings(work)
     t.setdefault('analyze_runs_s', []).append(round(time.monotonic() - t0, 2))
     save_timings(work, t)
-    out({'analyzed': done, 'cached': cached, 'not_analyzed_manual_review': failed, 'gemini_calls': pool.calls,
+    out({'analyzed': done, 'cached': cached, 'not_analyzed_manual_review': failed + no_perm,
+         'no_external_permission': no_perm, 'gemini_calls': pool.calls,
          'gemini_available': pool.available, 'seconds': round(time.monotonic() - t0, 1)})
 
 
@@ -205,7 +225,7 @@ def _cands(work):
     m = Manifest(work).media
     obs = _load_obs(work, m)
     sel = read_json(Path(work) / 'selections.json', {'windows': {}, 'media': {}})
-    return m, candidates(m, obs, sel, c['mode'], c.get('synthetic_ok', False))
+    return m, candidates(m, obs, sel, c['mode'], c.get('synthetic_ok', False), c.get('consent'))
 
 
 def cmd_select(a):
@@ -480,6 +500,19 @@ def cmd_resume(a):
     out({'resumed': True, **res, 'encoder': c['encoder']})
 
 
+def cmd_consent(a):
+    """Record (or clear with "") who authorised local editing / external analysis. Nothing is inferred."""
+    work = Path(a.work)
+    c = cfg(work)
+    cs = c.setdefault('consent', {'local_edit': None, 'external_analysis': None})
+    if a.local_edit is not None:
+        cs['local_edit'] = a.local_edit or None
+    if a.external_analysis is not None:
+        cs['external_analysis'] = a.external_analysis or None
+    write_json(work / 'config.json', c)
+    out({'consent': cs})
+
+
 def cmd_status(a):
     work = Path(a.work)
     c = cfg(work)
@@ -509,7 +542,8 @@ def cmd_watch(a):
     lock = acquire(a.work, cfg(a.work).get('state_dir'), a.takeover)
     while True:
         try:
-            cmd_cycle(a)
+            with job_write_lock(a.work, 'watch-cycle'):
+                cmd_cycle(a)
         except SystemExit as e:
             log('cycle stopped', msg=str(e)[:200])
         except Exception as e:
@@ -534,6 +568,9 @@ def main(argv=None):
     s.add_argument('--approve', action='store_true')
     s.add_argument('--by', default='director')
     s.add_argument('--rights-note')
+    s = sub('consent', cmd_consent, help='record who authorised local editing / external (Gemini) analysis; "" clears')
+    s.add_argument('--local-edit', help='organiser who authorised editing the event footage')
+    s.add_argument('--external-analysis', help='organiser who authorised sending footage to Gemini')
     s = sub('doctor', cmd_doctor)
     s.add_argument('--encoder')
     s = sub('init', cmd_init)
@@ -548,6 +585,11 @@ def main(argv=None):
     s.add_argument('--job-id')
     s.add_argument('--encoder')
     s.add_argument('--synthetic-ok', action='store_true', help='rehearsal only: accept synthetic media')
+    s.add_argument('--allow-drive-in-rehearsal', action='store_true', help='separate sample-ingest test job only')
+    s.add_argument('--local-edit-authorized-by', help='organiser who authorised editing event footage (recorded)')
+    s.add_argument('--external-analysis-authorized-by', help='organiser who authorised Gemini analysis (recorded); '
+                   'without it or a per-file external_analysis_permission tag nothing is uploaded')
+    s.add_argument('--exclude-from', action='append', help='rehearsal/sample job dir whose media must never enter this job')
     s.add_argument('--force', action='store_true')
     s = sub('stage-assets', cmd_stage_assets)
     s.add_argument('--from-dir', help='copy from a local folder instead of Drive')
@@ -614,4 +656,48 @@ def main(argv=None):
     a = p.parse_args(argv)
     if getattr(a, 'work', None):
         set_log(Path(a.work) / 'log.txt')
-    return a.fn(a) or 0
+    if a.cmd in NO_OUTER_LOCK or not getattr(a, 'work', None):
+        return a.fn(a) or 0
+    with job_write_lock(a.work, a.cmd):
+        return a.fn(a) or 0
+
+
+NO_OUTER_LOCK = {'doctor', 'status', 'select', 'watch'}  # read-only, or locks per cycle
+
+
+class job_write_lock:
+    """Serialise every mutating command on one job (same machine): `watch` takes the lock per cycle, so a manual
+    approve/lock/assemble waits for the running cycle instead of racing it. Released automatically on exit/crash."""
+    _held = False
+
+    def __init__(self, work, cmd, wait_s=900):
+        self.path, self.cmd, self.wait_s, self.f = Path(work) / '.write.lock', cmd, wait_s, None
+
+    def __enter__(self):
+        import fcntl
+        if job_write_lock._held:
+            return self
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        self.f = open(self.path, 'a+')
+        t0, said = time.monotonic(), False
+        while True:
+            try:
+                fcntl.flock(self.f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                break
+            except BlockingIOError:
+                if time.monotonic() - t0 > self.wait_s:
+                    sys.exit(f'{self.cmd}: another command still holds the job write lock after {self.wait_s} s')
+                if not said:
+                    print(json.dumps({'waiting_for_write_lock': self.cmd}), file=sys.stderr)
+                    said = True
+                time.sleep(0.5)
+        job_write_lock._held = True
+        return self
+
+    def __exit__(self, *exc):
+        if self.f:
+            import fcntl
+            fcntl.flock(self.f, fcntl.LOCK_UN)
+            self.f.close()
+            job_write_lock._held = False
+        return False

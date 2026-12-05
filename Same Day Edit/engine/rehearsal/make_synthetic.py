@@ -26,27 +26,67 @@ def ff(*args):
     subprocess.run(['ffmpeg', '-v', 'error', '-y', *args], check=True)
 
 
+def _font(px):
+    from PIL import ImageFont
+    for f in ('/Library/Fonts/Anton-Regular.ttf', '/System/Library/Fonts/Supplemental/Arial Bold.ttf',
+              'DejaVuSans-Bold.ttf', '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'):
+        try:
+            return ImageFont.truetype(f, px)
+        except Exception:
+            continue
+    return ImageFont.load_default()
+
+
+def label_png(path, w, h, text, sub=''):
+    """Text overlay as RGBA PNG (PIL), so no ffmpeg drawtext/libfreetype is needed (Homebrew ffmpeg lacks it)."""
+    from PIL import Image, ImageDraw
+    im = Image.new('RGBA', (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    for txt, y, px, col in ((text, 0.10, max(28, h // 18), (255, 255, 255, 255)), (sub, 0.80, max(24, h // 22), (255, 220, 60, 255))):
+        if not txt:
+            continue
+        f = _font(px)
+        bb = d.textbbox((0, 0), txt, font=f)
+        tw, th = bb[2] - bb[0], bb[3] - bb[1]
+        x0, y0 = (w - tw) // 2, int(h * y)
+        d.rectangle([x0 - px // 3, y0 - px // 4, x0 + tw + px // 3, y0 + th + px // 2], fill=(0, 0, 0, 128))
+        d.text((x0, y0), txt, font=f, fill=col)
+    im.save(path)
+    return path
+
+
+def hlg_post_vf(work_dir):
+    """SDR BT.709 -> HLG BT.2020 10-bit for an iPhone-like HDR fixture, via the engine's own LUT maths (no zscale)."""
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+    from sde.hdrlut import write_cube, sdr_to_hlg
+    cube = Path(work_dir) / 'make_hlg.cube'
+    if not cube.exists():
+        write_cube(cube, sdr_to_hlg)
+    return (f',scale=in_color_matrix=bt709:out_range=pc,format=gbrp16le,lut3d=file={cube}:interp=tetrahedral,'
+            'scale=out_color_matrix=bt2020:out_range=tv,format=yuv420p10le,'
+            'setparams=color_primaries=bt2020:color_trc=arib-std-b67:colorspace=bt2020nc:range=tv')
+
+
 def clip(path, cat, label, dur=8, size='1920x1080', fps=30, vcodec=None, extra_in=(), extra_out=(), seed=0, audio='tone', post_vf=''):
     col, name = SCENES[cat]
     w, h = map(int, size.split('x'))
-    fs = max(28, h // 18)
-    txt = f'SYNTHETIC REHEARSAL\\: {name}  {label}'
     rnd = random.Random(seed)
-    # moving "subject" circle so the shot has action; slight luma flicker on some
-    vf = (f"geq=r='r(X,Y)':g='g(X,Y)':b='b(X,Y)',drawbox=x='(w-{h // 3})/2+{w // 4}*sin(t*{0.7 + rnd.random()})':"
-          f"y='(h-{h // 3})/2':w={h // 3}:h={h // 3}:color=white@0.85:t=fill,"
-          f"drawtext=text='{txt}':fontcolor=white:fontsize={fs}:x=(w-tw)/2:y=h*0.12:box=1:boxcolor=black@0.5,"
-          f"drawtext=text='%{{pts\\:hms}}':fontcolor=yellow:fontsize={fs}:x=(w-tw)/2:y=h*0.8")
-    vf = vf.replace("geq=r='r(X,Y)':g='g(X,Y)':b='b(X,Y)',", '') + post_vf
+    lbl = label_png(Path(path).with_suffix('.label.png'), w, h, f'SYNTHETIC REHEARSAL: {name}  {label}', f'{name} / {dur}s')
+    # moving "subject" box so the shot has action
+    vf = (f"[0:v]drawbox=x='(w-{h // 3})/2+{w // 4}*sin(t*{0.7 + rnd.random():.3f})':"
+          f"y='(h-{h // 3})/2':w={h // 3}:h={h // 3}:color=white@0.85:t=fill[b];[b][1:v]overlay=0:0:shortest=1{post_vf}[v]")
     a_src = {'tone': f'sine=frequency={220 + 40 * (seed % 7)}:sample_rate=48000',
              'applause': 'anoisesrc=color=pink:amplitude=0.25:sample_rate=48000',
              'silent': None}[audio]
-    cmd = ['-f', 'lavfi', '-i', f'color=c={col}:s={size}:r={fps}:d={dur}']
+    cmd = ['-f', 'lavfi', '-i', f'color=c={col}:s={size}:r={fps}:d={dur}', '-loop', '1', '-framerate', str(fps), '-i', str(lbl)]
     if a_src:
         cmd += ['-f', 'lavfi', '-i', f'{a_src}:duration={dur}']
-    cmd += ['-vf', vf, *(vcodec or ['-c:v', 'libx264', '-preset', 'ultrafast', '-crf', '23', '-pix_fmt', 'yuv420p'])]
-    cmd += (['-c:a', 'aac', '-b:a', '128k', '-shortest'] if a_src else ['-an'])
+    cmd += ['-filter_complex', vf, '-map', '[v]'] + (['-map', '2:a'] if a_src else [])
+    cmd += [*(vcodec or ['-c:v', 'libx264', '-preset', 'ultrafast', '-crf', '23', '-pix_fmt', 'yuv420p'])]
+    cmd += (['-c:a', 'aac', '-b:a', '128k'] if a_src else ['-an']) + ['-t', str(dur)]
     ff(*extra_in, *cmd, *extra_out, str(path))
+    Path(lbl).unlink(missing_ok=True)
 
 
 def photo(path, cat, label, size=(4000, 3000), exif_rotate=False, seed=0):
@@ -132,7 +172,7 @@ def main():
                  vcodec=['-c:v', 'libx265', '-preset', 'ultrafast', '-pix_fmt', 'yuv420p10le', '-tag:v', 'hvc1',
                          '-x265-params', 'colorprim=bt2020:transfer=arib-std-b67:colormatrix=bt2020nc'],
                  extra_out=['-color_primaries', 'bt2020', '-color_trc', 'arib-std-b67', '-colorspace', 'bt2020nc'],
-                 post_vf=',zscale=tin=bt709:min=bt709:pin=bt709:t=arib-std-b67:m=bt2020nc:p=bt2020:npl=100,format=yuv420p10le')
+                 post_vf=hlg_post_vf(o))
         else:
             clip(p, cat, f'V4 #{i}', dur=7, seed=n)
         add(p, cat)

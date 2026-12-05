@@ -59,8 +59,10 @@ def main():
     shutil.rmtree(cam2, ignore_errors=True)
     shutil.copytree(src / 'camera_V2', cam2)
     S['init'] = sde('init', '--work', W1, '--camera', src / 'camera_V1', '--camera', cam2, '--drive-sync', src / 'drive_phone',
-                    '--drive-folder', '1IsiMbLofDYOiSCPv5ChVlF25DsPzY3kR', '--tags', src / 'tags.csv', '--state-dir', state,
-                    '--camera-backup', backup, '--job-id', 'rehearsal', '--synthetic-ok')[:2]
+                    '--tags', src / 'tags.csv', '--state-dir', state,
+                    '--camera-backup', backup, '--job-id', 'rehearsal', '--synthetic-ok',
+                    '--local-edit-authorized-by', 'REHEARSAL: synthetic media only',
+                    '--external-analysis-authorized-by', 'REHEARSAL: synthetic media only')[:2]
     cfg = json.loads((W1 / 'config.json').read_text())
     cfg['sources'].append({'type': 'drive_public', 'folder_id': 'DEAD-FOLDER-network-failure-sim', 'channel': 'A', 'name': 'dead'})
     (W1 / 'config.json').write_text(json.dumps(cfg))
@@ -125,8 +127,11 @@ def main():
     S['T_assemble_qa'] = sde('assemble', '--work', W2, '--rehearsal-music', '--backup-dir', backup, ok=(0, 5))[:2]
     S['T_total_to_checked_master_s'] = round(time.monotonic() - T0, 1)
     S['checkpoint_final'] = sde('checkpoint', '--work', W2, '--state-dir', state, '--label', 'final')[:2]
-    rep['note'] = ('Cloud container (4 vCPU, libx264). Synthetic media; observations from rehearsal oracle except where '
-                   'stated. Excludes human review/approval and full playback (T+10-17 budget).')
+    import platform
+    rep['host'] = {'platform': platform.platform(), 'machine': platform.machine(),
+                   'encoder': json.loads((W2 / 'config.json').read_text()).get('encoder')}
+    rep['note'] = ('Synthetic media; observations from rehearsal oracle except where stated. '
+                   'Excludes human review/approval and full playback (T+10-17 budget).')
     (root / 'rehearsal_report.json').write_text(json.dumps(rep, indent=1, default=str))
     print(json.dumps({'T_total_to_checked_master_s': S['T_total_to_checked_master_s']}))
 
