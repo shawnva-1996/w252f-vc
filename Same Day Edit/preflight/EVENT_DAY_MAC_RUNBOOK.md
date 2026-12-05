@@ -30,7 +30,11 @@ The launcher `~/SDE/sde <command>` loads the keys and runs the engine with its o
 1. Plug in mains power. Plug in the external SSD (exFAT or APFS). Quit Safari, Firefox, ChatGPT/Codex, VS Code, WeChat and
    Zoom. Keep Chrome only if it is the playback or AV machine.
 2. Keep the Mac awake: `caffeinate -dimsu &` (Ctrl-C at the end).
-3. Pick the job folder: `J=/Volumes/<SSD>/SDE/job` on the SSD (preferred), or `J=~/SDE/job` if the SSD fails its test.
+3. Test the SSD and create its folders: `~/SDE/venv/bin/python "$E/tools/ssd_prepare.py" /Volumes/<SSD>`, where
+   `E=~/Desktop/Tools/w252f-vc/repo/"Same Day Edit"/engine`. Expect "OK for the event job", meaning at least 200 MB/s
+   write and read and at least 60 GB free. The internal disk measured 1021 MB/s write and 2465 MB/s read on 5 Dec.
+   Then `J=/Volumes/<SSD>/SDE/job`. If the SSD fails the test or is missing, use `J=~/SDE/job`, but internal free space
+   is only about 13 GiB: watch `free_gb` in `status`, and keep originals on the SSD or camera card.
 4. Create the event job. It is separate from every test job, and it excludes the samples uploaded on 5 Dec:
 
 ```bash
@@ -44,9 +48,28 @@ The launcher `~/SDE/sde <command>` loads the keys and runs the engine with its o
 cp ~/SDE/private/teams.json ~/SDE/private/titles.json $J/
 ~/SDE/sde stage-assets --work $J --from-dir ~/SDE/cache/assets      # M01-M06, hash-checked, no download needed
 mkdir -p $J/titles && cp ~/SDE/cache/titles/*.mov $J/titles/        # pre-rendered 3D titles and team cards
-# music: ONLY after the director picks a take AND a lawful local export exists:
-# ~/SDE/sde music --work $J --file ~/SDE/private/<approved>.wav --approve --by "<director>" --rights-note "<licence>"
+# MUSIC (C2, song-led). The picture follows the song map whether or not audio is cleared:
+~/SDE/sde music --work $J --map "$E/music_maps/c2_iisang_pasko.json" --version full     # timing only, no audio
+# ONLY when an AUTHORISED C2 export exists and screening permission is documented (cue sheet section 1):
+# ~/SDE/sde music --work $J --map "$E/music_maps/c2_iisang_pasko.json" --version full \
+#   --file ~/SDE/private/<C2 authorised export>.wav --approve --by "<director>" --rights-note "<who exported, licence, screening OK by>"
+#   -> prints offset_s / align_corr (expect corr > 0.8); the local screen recording is refused by design
 ```
+
+**Music-led timeline (C2):** see [../SDE_C2_CUE_SHEET.md](../SDE_C2_CUE_SHEET.md).
+- Section lengths come from the song. The full version is 4:29.4. The `standard` version is 4:16.3: the same song with
+  8 bars removed from the finale dance break.
+- If footage is short, a section loses whole bars and keeps the end of its music, so every cue still lands. Read the
+  compile log for `music-led ... shortened by N bar(s)`.
+- **Choose the version at about 15:45** (fallback), using whichever has enough S06 footage, by re-running the `music`
+  command with `--version standard`.
+- Without cleared audio, the master plays natural sound only. It is still cut to the song's timing, so the cleared
+  audio can be added later with `assemble` alone (about 1 minute).
+
+**Day-of editorial checks** (Claude, in the review sheets):
+- On the 235.6 s biggest hit, place a strong celebration shot so the cut lands on the hit.
+- Use a real group photo for the hero frame at 249.17 s: the best landscape `group_photo` that is not in the M06 wall.
+- Under the bridge (121–149 s), use only worship and candlelight footage. Bursts never go there.
 
 **Gemini permission:** without `--external-analysis-authorized-by`, or a per-file `external_analysis_permission=yes` tag,
 nothing is uploaded. Every clip then goes to manual review windows. The edit still works; Claude ranks from proxies and

@@ -93,6 +93,10 @@ See [README.md](README.md). In short:
   fast lane 10 late clips → QA-passed master in **1 min 59 s** on the M4 (cloud 3 min 32 s); full 6-section render 70.7 s;
   graphics-first preview 4:11 QA-pass; live Gemini 10 clips in 48 s (fast lane). Cutoff decided: 16:02 (end of awards),
   internal deadline 16:15, screening ~16:20. Day plan: [../preflight/EVENT_DAY_MAC_RUNBOOK.md](../preflight/EVENT_DAY_MAC_RUNBOOK.md).
+- **C2 song-led timeline: done 5 Dec 23:10.** [Cue sheet](../SDE_C2_CUE_SHEET.md):
+  - The preview is music-timed: 4:29.4 (full) and 4:16.3 (standard), frame-exact, QA pass.
+  - Song mode passes 8/8 tests and safety still passes 20/20.
+  - Rendered with no audio, because the only local C2 file is a screen/system-audio recording, which is not an authorised export.
 - **Event: not yet ready.** Still needed: an approved soundtrack with a lawful export, organiser authorisations by name,
   T04 name, real phone/camera samples, external SSD, director approval of the preview.
 - The 20-minute fast lane fits with large margin on cloud hardware: about 3.5 min machine time, leaving about 16 min for director review and the playback check.

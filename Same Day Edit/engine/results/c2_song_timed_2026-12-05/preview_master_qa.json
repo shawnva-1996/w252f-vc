@@ -1,0 +1,29 @@
+{
+ "file": "graphics-first-preview_post_awards_recap_230902.mp4",
+ "checks": {
+  "video_spec": true,
+  "color_bt709": true,
+  "audio_spec": true,
+  "frames": 8082,
+  "frames_match_edl": true,
+  "av_duration_diff_s": 0.002,
+  "av_duration_ok": true,
+  "faststart": true,
+  "black_segments": [],
+  "freeze_starts": [],
+  "loudness_lufs": -16.0,
+  "true_peak_dbfs": -1.4,
+  "decode_errors": 0,
+  "placeholder_hits": []
+ },
+ "pass": true,
+ "warnings": [],
+ "fails": [],
+ "human_qc_required": [
+  "full playback on the screening machine",
+  "names/teams/results correct",
+  "no misleading reaction pairing",
+  "audio transitions",
+  "fair team coverage by eye"
+ ]
+}

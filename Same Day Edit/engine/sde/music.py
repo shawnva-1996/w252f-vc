@@ -86,6 +86,8 @@ def piece_plan(meta, role, length, is_last):
 
 def build_bed(meta, edl, music_root, out_wav, tail_s=3.0):
     """Render the music bed for the EDL's actual section lengths."""
+    if meta.get('mode') == 'song':
+        return build_song_bed(meta, edl, music_root, out_wav)
     src = Path(music_root) / meta['file']
     secs = [s for s in edl['sections']]
     parts, filt = [], []
@@ -122,4 +124,130 @@ def build_bed(meta, edl, music_root, out_wav, tail_s=3.0):
     if abs(got - total) > 0.05:
         raise RuntimeError(f'music bed {got:.2f}s != video {total:.2f}s')
     log('music bed built', seconds=round(got, 2), sections=len(secs))
+    return out_wav
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# SONG mode (full vocal song, e.g. C2): the music plays straight through and the PICTURE follows the music map
+# (engine/music_maps/*.json). No looping, no lyric repeats. A section that is shorter than its music span (missing
+# footage) keeps the END of its span, trimmed by whole bars, so each section's musical arrival still lands on its seam.
+# ---------------------------------------------------------------------------------------------------------------------
+SONG_XF = 0.8      # equal-power crossfade only where the music jumps (a shortened section)
+EDIT_XF = 0.02     # crossfade at the map's own bar-aligned version edits
+
+
+def load_map(path):
+    return json.loads(Path(path).read_text())
+
+
+def onset_env(path, start, dur, hz=50):
+    import numpy as np
+    sr, hop, n = 22050, 512, 2048
+    # decode from 0 (no -ss): AAC/MP3 seeking is not sample-accurate and shifted the alignment by ~40 ms
+    raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', str(path), '-t', f'{start + dur + 1:.3f}',
+                          '-ac', '1', '-ar', str(sr), '-f', 'f32le', '-'], capture_output=True).stdout
+    x = np.frombuffer(raw, np.float32)
+    frames = 1 + (len(x) - n) // hop
+    win = np.hanning(n).astype(np.float32)
+    spec = np.abs(np.fft.rfft(np.stack([x[i * hop:i * hop + n] * win for i in range(frames)]), axis=1))
+    freqs = np.fft.rfftfreq(n, 1 / sr)
+    edges = np.geomspace(30, 11000, 33)
+    B = np.stack([((freqs >= edges[i]) & (freqs < edges[i + 1])).astype(np.float32) for i in range(32)])
+    B /= np.maximum(B.sum(1, keepdims=True), 1)
+    bands = np.log1p(10 * spec @ B.T)
+    flux = np.maximum(np.diff(bands, axis=0, prepend=bands[:1]), 0).sum(1)
+    t = np.arange(len(flux)) * hop / sr + n / 2 / sr
+    return t, flux
+
+
+def align_offset(smap, path, search_s=3.0):
+    """Offset (s) to ADD to map times to get times in `path`, plus correlation. Same take -> corr > 0.8."""
+    import numpy as np
+    al = smap['align']
+    ref = np.array(al['env'], float)
+    hz, t0 = al['env_hz'], al['from_s']
+    t, flux = onset_env(path, t0 - search_s, len(ref) / hz + 2 * search_s, hz)
+    grid = np.arange(t0 - search_s, t0 + len(ref) / hz + search_s, 1 / hz)
+    e = np.interp(grid, t, flux)
+    best = (-1, 0)
+    for k in range(0, int(2 * search_s * hz) + 1):
+        seg = e[k:k + len(ref)]
+        if len(seg) < len(ref):
+            break
+        seg = (seg - seg.mean()) / (seg.std() + 1e-9)
+        c = float((seg * ref).mean())
+        if c > best[0]:
+            best = (c, k)
+    return round(best[1] / hz - search_s, 3), round(best[0], 3)
+
+
+def song_plan(meta, edl):
+    """[(source_start, dur)] chunks in SOURCE time, plus a log. Shortened sections keep their END, trimmed by whole
+    bars (compile already snapped them); the jump into them gets a SONG_XF crossfade."""
+    smap, ver = meta['map'], meta['map']['versions'][meta['version']]
+    off = float(meta.get('offset_s', 0.0))
+    segs = ver['segments_s']
+
+    pieces, notes = [], []
+    secs = edl['sections']
+    for k, s in enumerate(secs):
+        L = sum(it['frames'] for it in s['items']) / FPS
+        m = ver['sections'].get(s['id'])
+        if not m:
+            continue
+        v0 = m['start_frame'] / FPS
+        v1 = v0 + m['frames'] / FPS
+        if L > (v1 - v0) + 1e-3:
+            raise RuntimeError(f'{s["id"]} is {L:.2f}s but its music span is {v1 - v0:.2f}s (compile must cap it)')
+        if abs(L - (v1 - v0)) > 1e-3:
+            notes.append(f'{s["id"]}: {L:.2f}s of {v1 - v0:.2f}s music span; kept the end ({v1 - L:.2f}-{v1:.2f})')
+        pieces.append((v1 - L, v1, s['id']))
+    # version time -> source chunks. Join kinds: contiguous in source -> merged; contiguous in version time but not in
+    # source -> the map's own bar-aligned 'edit'; anything else -> 'jump' (a shortened section)
+    out = []  # [src_start, dur, join_kind_into_this_chunk, version_end]
+    for (a, b, sid) in pieces:
+        acc = 0.0
+        for sa, sb in segs:
+            lo, hi = max(a, acc), min(b, acc + (sb - sa))
+            if hi - lo > 1e-4:
+                st = sa + (lo - acc) + off
+                if out and abs(out[-1][0] + out[-1][1] - st) < 1e-3:
+                    out[-1][1] += hi - lo
+                    out[-1][3] = hi
+                else:
+                    kind = None if not out else ('edit' if abs(out[-1][3] - lo) < 1e-3 else 'jump')
+                    out.append([st, hi - lo, kind, hi])
+            acc += sb - sa
+    return [[c[0], c[1], c[2]] for c in out], notes
+
+
+def build_song_bed(meta, edl, music_root, out_wav):
+    src = Path(music_root) / meta['file']
+    chunks, notes = song_plan(meta, edl)
+    filt, labels = [], []
+    for i, (st, du, kind) in enumerate(chunks):
+        nxt = chunks[i + 1][2] if i + 1 < len(chunks) else None
+        ext = SONG_XF if nxt == 'jump' else EDIT_XF if nxt == 'edit' else 0.0
+        filt.append(f'[0:a]atrim={st:.4f}:{st + du + ext:.4f},asetpts=PTS-STARTPTS,aresample=48000,'
+                    f'aformat=channel_layouts=stereo[c{i}]')
+        labels.append((f'c{i}', nxt, ext))
+    cur = labels[0][0]
+    for i in range(1, len(labels)):
+        ext = labels[i - 1][2]
+        if ext > 0:
+            filt.append(f'[{cur}][{labels[i][0]}]acrossfade=d={ext}:c1=qsin:c2=qsin[x{i}]')
+        else:
+            filt.append(f'[{cur}][{labels[i][0]}]concat=n=2:v=0:a=1[x{i}]')
+        cur = f'x{i}'
+    total = edl['total_frames'] / FPS
+    filt.append(f'[{cur}]apad=pad_dur=1,atrim=0:{total:.4f},afade=t=out:st={max(0, total - 0.3):.3f}:d=0.3[bed]')
+    run(['ffmpeg', '-v', 'error', '-y', '-i', str(src), '-filter_complex', ';'.join(filt), '-map', '[bed]',
+         '-c:a', 'pcm_s16le', '-ar', '48000', str(out_wav)], timeout=600)
+    got = float(json.loads(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'json',
+                                           str(out_wav)], capture_output=True, text=True).stdout)['format']['duration'])
+    if abs(got - total) > 0.05:
+        raise RuntimeError(f'song bed {got:.2f}s != video {total:.2f}s')
+    for n in notes:
+        log('song bed: section shortened', note=n)
+    log('song bed built', seconds=round(got, 2), chunks=len(chunks), version=meta['version'])
     return out_wav

@@ -323,7 +323,9 @@ def _compile(work, c):
     tdir = work / c['titles_dir']
     title_keys = {p.stem for p in tdir.glob('*.mov')} | {p.stem for p in tdir.glob('*.png')} if tdir.exists() else set()
     assets_ok = all((work / c['assets_dir'] / n).exists() for n in ASSET_SHA)
-    edl = compile_edl(m, cands, load_policy(), c['mode'], teams, locked, assets_ok, title_keys)
+    music = read_json(work / 'music.json', {})
+    edl = compile_edl(m, cands, load_policy(), c['mode'], teams, locked, assets_ok, title_keys,
+                      music=music if music.get('mode') == 'song' else None)
     val = validate_edl(edl, m, {s: v['section'] for s, v in locks.items()}, teams, title_keys)
     edl['validation'] = val
     return edl, val
@@ -420,7 +422,9 @@ def cmd_assemble(a):
     concat_audio(wavs, od / 'nat.wav')
     bed = None
     meta = read_json(work / 'music.json')
-    if meta and (meta.get('approved') or a.rehearsal_music):
+    if meta and meta.get('mode') == 'song' and not meta.get('file'):
+        log('song map registered without an audio file: picture is music-timed, master uses natural sound only')
+    elif meta and (meta.get('approved') or a.rehearsal_music):
         bed = build_bed(meta, edl, work / c['music_dir'], od / 'bed.wav')
     elif meta:
         log('music.json present but not approved: master uses natural sound only')
@@ -447,16 +451,49 @@ def cmd_assemble(a):
 
 
 def cmd_music(a):
-    """Register the soundtrack: analyse tempo/bars once, write music.json. Only --approve lets it into a master."""
+    """Register the soundtrack. Loop mode (short instrumental): analyse tempo/bars, write music.json.
+    SONG mode (--map, full vocal song): the picture follows the song map; the file (if given) is aligned to the map and
+    hash-checked. Only --approve (with a named approver and a rights note) lets music into a master."""
+    import hashlib
     import shutil as _sh
-    from .music import analyze, propose_modules
+    from .music import analyze, propose_modules, load_map, align_offset
     work = Path(a.work)
     c = read_json(work / 'config.json')
     md = work / c.get('music_dir', 'music')
     md.mkdir(exist_ok=True)
-    src = Path(a.file).expanduser()
-    if src.resolve() != (md / src.name).resolve():
+    if a.approve and not (a.rights_note or '').strip():
+        raise SystemExit('--approve needs --rights-note: who exported the file, under which licence, and the screening '
+                         'permission (creative approval is not rights clearance)')
+    src = Path(a.file).expanduser() if a.file else None
+    if src and src.resolve() != (md / src.name).resolve():
         _sh.copyfile(src, md / src.name)
+    if a.map:
+        smap = load_map(Path(a.map).expanduser())
+        ver = a.version or smap.get('default_version', 'full')
+        if ver not in smap['versions']:
+            raise SystemExit(f'unknown version {ver}; map has {list(smap["versions"])}')
+        m = {'mode': 'song', 'map': smap, 'version': ver, 'file': src.name if src else None, 'offset_s': 0.0,
+             'approved': False, 'approved_by': None, 'rights_note': a.rights_note or ''}
+        if src:
+            sha = hashlib.sha256((md / src.name).read_bytes()).hexdigest()
+            m['sha256'] = sha
+            off, corr = align_offset(smap, md / src.name)
+            m.update({'offset_s': off, 'align_corr': corr})
+            if corr < 0.6:
+                raise SystemExit(f'{src.name} does not match the map (onset correlation {corr} < 0.6): wrong take?')
+            if a.approve and sha == smap.get('reference', {}).get('sha256'):
+                raise SystemExit('this is the map\'s TIMING REFERENCE recording, not an authorised export: '
+                                 'it can never be approved for screening')
+        elif a.approve:
+            raise SystemExit('--approve needs --file (the authorised export)')
+        m.update({'approved': bool(a.approve), 'approved_by': a.by if a.approve else None})
+        write_json(work / 'music.json', m)
+        v = smap['versions'][ver]
+        out({'music': m['file'], 'mode': 'song', 'version': ver, 'version_s': round(v['total_frames'] / FPS, 2),
+             'offset_s': m['offset_s'], 'align_corr': m.get('align_corr'), 'approved': m['approved']})
+        return
+    if not src:
+        raise SystemExit('--file is required without --map')
     m = analyze(md / src.name)
     m.update({'file': src.name, 'approved': bool(a.approve), 'approved_by': a.by if a.approve else None,
               'rights_note': a.rights_note or ''})
@@ -564,7 +601,9 @@ def main(argv=None):
         s.set_defaults(fn=fn)
         return s
     s = sub('music', cmd_music, help='register soundtrack (analyse once); --approve to use it in masters')
-    s.add_argument('--file', required=True)
+    s.add_argument('--file', help='audio file (an AUTHORISED export for --approve)')
+    s.add_argument('--map', help='song map JSON (engine/music_maps/...): the picture follows the full song')
+    s.add_argument('--version', help='song map version (e.g. full / standard)')
     s.add_argument('--approve', action='store_true')
     s.add_argument('--by', default='director')
     s.add_argument('--rights-note')

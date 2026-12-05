@@ -42,12 +42,13 @@ PLAN = [
     (None, 'performance', 'V2', 'T05', 'Entry 5 performance - stage wide', 2, 10),
     (None, 'audience_reaction', 'V3', None, 'Audience & judges', 2, 8),
     ('S04', 'hosts_announcement', 'V2', None, 'Awarding (results only after human verification)', 1, 8),
-    (None, 'gifts_birthday', 'V4', None, 'Birthday celebration', 3, 8),
-    (None, 'gifts_birthday', 'V4', None, 'Gift presentation (judges + special guest)', 2, 8),
+    (None, 'gifts_birthday', 'V4', None, 'Birthday celebration', 4, 8),
+    (None, 'gifts_birthday', 'V4', None, 'Gift presentation (judges + special guest)', 3, 8),
     ('S05', 'worship_candlelight', 'V1', None, 'Candlelight (dignified)', 2, 8),
     ('S06', 'group_photo', 'V1', None, 'Group photo taking', 6, 9),
+    ('S06', 'audience_reaction', 'V3', None, 'Finale dancing & celebration', 4, 9),
 ]
-PHOTOS = [('group_photo', 'P1', 'Group photo', 7), ('arrivals_greetings', 'P2', 'Fellowship moment', 6),
+PHOTOS = [('group_photo', 'P1', 'Group photo', 8), ('arrivals_greetings', 'P2', 'Fellowship moment', 6),
           ('gifts_birthday', 'P3', 'Birthday / gift moment', 3), ('performance', 'P1', 'Stage moment', 3)]
 SEC_NAME = {'S01': 'OPENING', 'S02': 'ARRIVALS & FELLOWSHIP', 'S03': 'RAFFLE FUN', 'S04': 'TALENT SHOW',
             'S05': 'WORSHIP, CANDLELIGHT, BIRTHDAY & GIFTS', 'S06': 'FINALE'}
@@ -177,6 +178,11 @@ def main():
     ap.add_argument('--private', required=True, help='dir with teams.json and titles.json (private)')
     ap.add_argument('--titles-from', help='dir with pre-rendered 3D title .mov files to reuse')
     ap.add_argument('--music', help='REHEARSAL/PREVIEW stand-in bed until the soundtrack is approved')
+    ap.add_argument('--music-map', help='song map (engine/music_maps/*.json): picture follows the song')
+    ap.add_argument('--music-version', default=None, help='song map version: full / standard')
+    ap.add_argument('--music-file', help='AUTHORISED export of the mapped song (needs --approved-by and --rights-note)')
+    ap.add_argument('--approved-by')
+    ap.add_argument('--rights-note')
     ap.add_argument('--mode', default='post_awards_recap', choices=['post_awards_recap', 'pre_awards'])
     ap.add_argument('--reuse-media', action='store_true')
     a = ap.parse_args()
@@ -209,7 +215,15 @@ def main():
     if missing:
         S['titles_2d_fallback'] = sde('titles', '--work', work, '--only', ','.join(missing), '--no-3d')[:2]
     S['titles_reused_3d'] = reused
-    if a.music:
+    if a.music_map:
+        args = ['music', '--work', work, '--map', Path(a.music_map).expanduser()]
+        if a.music_version:
+            args += ['--version', a.music_version]
+        if a.music_file:
+            args += ['--file', Path(a.music_file).expanduser(), '--approve', '--by', a.approved_by or '',
+                     '--rights-note', a.rights_note or '']
+        S['music_song_map'] = sde(*args)[:2]
+    elif a.music:
         (work / 'music').mkdir(exist_ok=True)
         shutil.copy(a.music, work / 'music' / 'preview_standin.wav')
         from sde.music import analyze, propose_modules
@@ -223,8 +237,10 @@ def main():
                                          '--by', 'preview-builder')[0] for sec in ('S01', 'S02', 'S03', 'S04', 'S05', 'S06')]
     S['compile'] = sde('compile', '--work', work, ok=(0, 4))[:2]
     S['render'] = sde('render', '--work', work)[:2]
-    S['assemble'] = sde('assemble', '--work', work, '--rehearsal-music', ok=(0, 5))[:2]
-    rep['note'] = 'PREVIEW: placeholders are neutral slates; music is a stand-in until the soundtrack is approved.'
+    S['assemble'] = sde('assemble', '--work', work, *([] if a.music_map else ['--rehearsal-music']), ok=(0, 5))[:2]
+    rep['note'] = ('PREVIEW: placeholders are neutral slates; picture is timed to the song map; audio is the approved '
+                   'export only (none -> silent/natural)' if a.music_map else
+                   'PREVIEW: placeholders are neutral slates; music is a stand-in until the soundtrack is approved.')
     (work / 'preview_report.json').write_text(json.dumps(rep, indent=1, default=str))
 
 

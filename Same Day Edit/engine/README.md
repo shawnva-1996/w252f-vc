@@ -12,6 +12,12 @@ Optional: `GEMINI_API_KEYS` env (comma-separated, never commit), Node + Chrome f
 New on 5 Dec: `init --local-edit-authorized-by / --external-analysis-authorized-by` (unknown permission never uploads to
 Gemini), `init --exclude-from <sample job>`, `consent` command, job write lock, HDR LUT tone map (no zscale needed),
 `preview/build_preview.py` (graphics-first placeholder master), `tests/test_safety.py`.
+**Song-led music (C2, 5 Dec 23:00):** `sde music --map music_maps/c2_iisang_pasko.json --version full|standard
+[--file <authorised export> --approve --by <name> --rights-note <licence>]`. The picture follows the song map: section
+lengths, team cards, bursts, the hero group photo and the closing title all land on measured cues. A short section loses
+whole bars and keeps the end of its music. The closing title holds on a seamless ping-pong. See
+[../SDE_C2_CUE_SHEET.md](../SDE_C2_CUE_SHEET.md). Tools: `tools/music_analyze.py`, `tools/music_listen_gemini.py`,
+`tools/build_music_map_c2.py`, `tools/ssd_prepare.py`. Tests: `tests/test_song_mode.py`.
 
 Private files stay OUT of this repo: `roster.json` (crew names -> V1-V4/P1-P3), `tags.csv`
 (team ids, essential shots, winner flags), `teams.json`, music file, all event media.

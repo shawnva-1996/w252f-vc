@@ -19,6 +19,45 @@ ASSETS = {'M01': 'M01_gold_opening.mp4', 'M02': 'M02_parol_transition.mp4', 'M03
           'M03b': 'M03b_ring_pulse.mp4', 'M03c': 'M03c_confetti.mp4', 'M04': 'M04_spotlight_frame.mp4',
           'M05': 'M05_gallery_transition.mp4', 'M06': 'M06_photo_wall.mp4'}
 ASSET_FRAMES = {'M01': 210, 'M02': 24, 'M03a': 45, 'M03b': 45, 'M03c': 45, 'M04': 150, 'M05': 150, 'M06': 270}
+
+
+def title_timing(tpath):
+    """(frame count, first frame of the title's exit burst) for a 3D title clip; cached next to the clip."""
+    meta = Path(str(tpath) + '.timing.json')
+    st = Path(tpath).stat()
+    m = read_json(meta, {})
+    if m.get('size') == st.st_size and m.get('mtime') == st.st_mtime:
+        return m['frames'], m['exit_frame']
+    import numpy as np
+    raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', str(tpath), '-vf', 'scale=160:90,format=rgba', '-f', 'rawvideo', '-'],
+                         capture_output=True).stdout
+    f = np.frombuffer(raw, np.uint8).reshape(-1, 90, 160, 4).astype(np.float32)
+    rgb = f[..., :3] * (f[..., 3:] / 255)
+    d = np.abs(np.diff(rgb, axis=0)).mean((1, 2, 3))
+    n = len(f)
+    calm = float(np.median(d[len(d) // 3: 2 * len(d) // 3])) + 1e-3
+    exit_f = n
+    for k in range(len(d) - 1, len(d) // 2, -1):  # walk back over the final high-motion run
+        if d[k] > 4 * calm and d[k] > 1.0:
+            exit_f = k
+        elif exit_f < n:
+            break
+    exit_f = min(exit_f, n)
+    with open(meta, 'w') as fh:
+        json.dump({'frames': n, 'exit_frame': int(exit_f), 'size': st.st_size, 'mtime': st.st_mtime}, fh)
+    return n, int(exit_f)
+
+
+def pingpong_asset(assets_dir, asset, a0):
+    out = assets_dir / f'_pingpong_{asset}_{a0}.mp4'
+    if not out.exists():
+        tmp = out.with_suffix('.tmp.mp4')
+        run(['ffmpeg', '-v', 'error', '-y', '-i', str(assets_dir / ASSETS[asset]), '-an', '-vf',
+             f'fps={FPS},trim=start_frame={a0},setpts=PTS-STARTPTS,format=yuv420p,split[f][r];[r]reverse[rr];'
+             f'[f][rr]concat=n=2:v=1:a=0', '-c:v', 'libx264', '-preset', 'medium', '-crf', '12', '-pix_fmt', 'yuv420p',
+             str(tmp)], timeout=900)
+        tmp.rename(out)
+    return out
 _ZSCALE = None
 LUT_DIR = ENGINE_DIR / 'cache' / 'luts'  # generated on first use (deterministic), not committed
 
@@ -187,10 +226,17 @@ def build_section_cmd(sec, media, work, assets_dir, titles_dir, enc_args, out_v,
             af.append(f'anullsrc=r=48000:cl=stereo,atrim=0:{d:.4f}[a{k}]')
         elif t in ('asset', 'gallery'):
             path = Path(it['prerendered']) if it.get('prerendered') else Path(assets_dir) / ASSETS[it['asset']]
-            i = add_input(['-i', str(path)])
             a0 = int(it.get('asset_in', 0))
+            if it.get('pingpong') and not it.get('prerendered'):
+                # seamless hold longer than the asset (Muse finding F2: never loop-jump; ping-pong is seamless by
+                # construction): forward from a0 to the end, then the same frames reversed. Built once, cached.
+                path = pingpong_asset(Path(assets_dir), it['asset'], a0)
+                a0 = 0
+                if fr > 2 * (ASSET_FRAMES[it['asset']] - int(it.get('asset_in', 0))):
+                    raise ValueError(f'{it["asset"]} ping-pong hold of {fr} frames is longer than 2x the asset tail')
+            i = add_input(['-i', str(path)])
             loop = ''
-            if fr > ASSET_FRAMES.get(it['asset'], 10 ** 6) - a0 and not it.get('prerendered'):
+            if fr > ASSET_FRAMES.get(it['asset'], 10 ** 6) - a0 and not it.get('prerendered') and not it.get('pingpong'):
                 raise ValueError(f'{it["asset"]} asked for {fr} frames from {a0}: longer than the asset (no freeze frames)')
             dim = ',eq=brightness=-0.05:saturation=0.9' if it.get('title') else ''
             vf.append(f'[{i}:v]fps={FPS},setsar=1,format=yuv420p,trim=start_frame={a0}:end_frame={a0 + fr},setpts=PTS-STARTPTS{dim}{loop}[v{k}]')
@@ -216,7 +262,18 @@ def build_section_cmd(sec, media, work, assets_dir, titles_dir, enc_args, out_v,
                              f'setpts=PTS-STARTPTS+{at}/{FPS}/TB[o{j}]')
             else:
                 i = add_input(['-i', str(tpath)])
-                graph.append(f'[{i}:v]fps={FPS},format=rgba,setpts=PTS-STARTPTS+{at}/{FPS}/TB[o{j}]')
+                n, exit_f = title_timing(tpath)
+                want = int(ov.get('frames', n))
+                if want > n and 0 < exit_f < n:
+                    # longer hold than the 3D clip (song-led closing): intro -> settled title held -> its own exit at
+                    # the end. Never stops mid-way, never freezes on the exit burst.
+                    graph.append(f'[{i}:v]fps={FPS},format=rgba,split[ta{j}][tb{j}];'
+                                 f'[ta{j}]trim=end_frame={exit_f},setpts=PTS-STARTPTS,'
+                                 f'tpad=stop_mode=clone:stop_duration={(want - n) / FPS:.4f}[tA{j}];'
+                                 f'[tb{j}]trim=start_frame={exit_f},setpts=PTS-STARTPTS[tB{j}];'
+                                 f'[tA{j}][tB{j}]concat=n=2:v=1:a=0,setpts=PTS-STARTPTS+{at}/{FPS}/TB[o{j}]')
+                else:
+                    graph.append(f'[{i}:v]fps={FPS},format=rgba,setpts=PTS-STARTPTS+{at}/{FPS}/TB[o{j}]')
             # soft dark halo from the title's own alpha so gold type never melts into gold backgrounds
             graph.append(f'[o{j}]split[o{j}a][o{j}b];[o{j}b]colorchannelmixer=rr=0:gg=0:bb=0:aa=0.7,boxblur=22:2[sh{j}];'
                          f'[{cur}][sh{j}]overlay=eof_action=pass:format=auto[h{j}]')

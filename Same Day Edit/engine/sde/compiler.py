@@ -171,8 +171,49 @@ def _shot(c, sec, max_s):
     return round(a, 3), want
 
 
+def _fill_exact(items, budget, sec, log_lines):
+    """Song mode: a section must be frame-exact to its music span. Lengthen existing shots (never assets/titles,
+    never past the source, at most +1.5 s each; non-team shots first so S04 team blocks stay equal)."""
+    deficit = budget - sum(it['frames'] for it in items)
+    if deficit <= 0:
+        return
+    def room(it):
+        if it['type'] == 'photo' and not it.get('hero'):
+            return 45
+        if it['type'] == 'clip' and it.get('src_duration'):
+            return max(0, min(45, int((it['src_duration'] - it['src_in']) * FPS) - it['frames'] - 3))
+        return 0
+    for group in ([it for it in items if not it.get('team_id')], [it for it in items if it.get('team_id')]):
+        while deficit > 0:
+            grow = [it for it in group if room(it) > 0]
+            if not grow:
+                break
+            for it in grow:
+                if deficit <= 0:
+                    break
+                it['frames'] += 1
+                deficit -= 1
+    if deficit > 0:
+        log_lines.append(f'{sec}: {deficit} frame(s) short of its music span (no more source); music keeps the end')
+
+
+def song_version(music):
+    """The active song-map version when music.json is in SONG mode (picture follows the music), else None."""
+    if music and music.get('mode') == 'song' and music.get('map'):
+        return music['map']['versions'][music['version']]
+    return None
+
+
+def _bar_s(music, t_end):
+    """Local bar length (4 beats) near t_end from the map's measured beat list."""
+    import numpy as np
+    b = np.array(music['map'].get('beats_s') or [])
+    near = b[(b > t_end - 12) & (b < t_end + 1)]
+    return float(np.median(np.diff(near)) * 4) if len(near) > 4 else 4 * 60 / 146.0
+
+
 def compile_edl(manifest, cands, policy, mode='post_awards_recap', teams=None, locked=None, assets_ok=True,
-                title_keys=None):
+                title_keys=None, music=None):
     """teams: [{"id": "T1", "title_key": "team_T1"}] confirmed by the director (names stay private).
     locked: {section_id: section_dict} already approved; kept frame-identical."""
     locked = locked or {}
@@ -192,6 +233,12 @@ def compile_edl(manifest, cands, policy, mode='post_awards_recap', teams=None, l
         lo = {s: PRE_AWARDS[s][0] for s in SECTIONS}
         hi = dict(pref)
     total_pref = sum(pref.values()) if mode != 'pre_awards' else 90
+    song = song_version(music) if mode != 'pre_awards' else None
+    lay = (music or {}).get('map', {}).get('layout', {}) if song else {}
+    if song:  # the music decides each section's length; footage can only shorten it (by whole bars, keeping the end)
+        pref = {s: song['sections'][s]['frames'] / FPS for s in SECTIONS}
+        hi = dict(pref)
+        total_pref = sum(pref.values())
     pool = {s: sorted([c for c in cands if c['section'] == s and usable(c)], key=lambda c: (-(c['score'] or 0), c['id']))
             for s in SECTIONS}
     photos = {s: [c for c in pool[s] if c['kind'] == 'photo'] for s in SECTIONS}
@@ -225,7 +272,24 @@ def compile_edl(manifest, cands, policy, mode='post_awards_recap', teams=None, l
         gfx['S05'] += g5f / FPS
     if gal6 and mode != 'pre_awards':
         gfx['S06'] += g6f / FPS
-    gfx['S06'] += CLOSING_FRAMES / FPS if 'closing' in title_keys or mode != 'pre_awards' else 0
+    closing_frames = CLOSING_FRAMES
+    hero = None
+    if song:
+        L6, s6 = lay.get('S06', {}), song['sections']['S06']
+        # layout times are FULL-version reference times; the S06 tail is end-anchored, so use distances from the end
+        full6 = music['map']['versions']['full']['sections']['S06']
+        fend = (full6['start_frame'] + full6['frames']) / FPS
+        closing_frames = to_frames(fend - L6.get('closing_title_from_s', fend - CLOSING_FRAMES / FPS))
+        hero_frames = to_frames(L6.get('closing_title_from_s', fend) - L6.get('hero_group_photo_from_s', fend)) \
+            if L6.get('hero_group_photo_from_s') else 0
+        if hero_frames:
+            gp = [c for c in photos['S06'] if c.get('category') == 'group_photo' and c['media_id'] not in ph6[:6]] or \
+                 [c for c in photos['S06'] if c['media_id'] not in ph6[:6]]
+            if gp:
+                hero = {'type': 'photo', 'media_id': gp[0]['media_id'], 'frames': hero_frames, 'score': gp[0]['score'],
+                        'window': gp[0]['id'], 'order': gp[0]['order'], 'hero': True}
+                gfx['S06'] += hero_frames / FPS
+    gfx['S06'] += closing_frames / FPS if 'closing' in title_keys or mode != 'pre_awards' else 0
     teams = teams or []
     team_cards = [t for t in teams if t.get('title_key') in title_keys]
     if assets_ok:
@@ -278,6 +342,17 @@ def compile_edl(manifest, cands, policy, mode='post_awards_recap', teams=None, l
             target[s] += add
             deficit -= add
             log_lines.append(f'redistribute +{add:.1f}s to {s}')
+    if song:
+        import numpy as np
+        for s in SECTIONS:
+            if s in locked or target[s] <= 0 or target[s] >= pref[s] - 0.5 / FPS:
+                continue
+            sec = song['sections'][s]
+            bar = _bar_s(music, (sec['start_frame'] + sec['frames']) / FPS)
+            n = int(np.ceil((pref[s] - target[s]) / bar - 1e-6))
+            log_lines.append(f'{s}: music-led {pref[s]:.1f}s, footage for {target[s]:.1f}s -> shortened by {n} bar(s), '
+                             f'section keeps the END of its music span')
+            target[s] = max(0.0, pref[s] - n * bar)
     for s in SECTIONS:
         if s in locked:
             continue
@@ -310,12 +385,15 @@ def compile_edl(manifest, cands, policy, mode='post_awards_recap', teams=None, l
             items_tail = []
             if gal6:
                 items_tail.append({'type': 'gallery', 'asset': 'M06', 'asset_in': 0, 'frames': g6f, 'photos': ph6})
-            items_tail.append({'type': 'asset', 'asset': 'M01', 'asset_in': 30, 'frames': CLOSING_FRAMES, 'title': 'closing'})
+            if hero:
+                items_tail.append(hero)
+            items_tail.append({'type': 'asset', 'asset': 'M01', 'asset_in': 30, 'frames': closing_frames, 'title': 'closing',
+                               **({'pingpong': True} if closing_frames > 210 - 30 else {})})
         elif s == 'S05' and gal5:
             items_tail = [{'type': 'gallery', 'asset': 'M05', 'asset_in': 0, 'frames': g5f, 'photos': ph5}]
         else:
             items_tail = []
-        gal_media = {m for it in items_tail for m in it.get('photos', [])}
+        gal_media = {m for it in items_tail for m in it.get('photos', []) + ([it['media_id']] if it.get('hero') else [])}
         for m in gal_media:
             used_media[m] = used_media.get(m, 0) + 1
         remaining = budget - sum(it['frames'] for it in items_tail)
@@ -329,6 +407,12 @@ def compile_edl(manifest, cands, policy, mode='post_awards_recap', teams=None, l
             reserve = min(to_frames(12), sum(to_frames(SHOT_S[s]) for c in s04_key)) if s04_key else 0
             present = [t for t in teams if team_time.get(t['id'], 0) >= 4]
             per_team = int(max(0, remaining - reserve - len([t for t in present if t in team_cards]) * CARD_FRAMES) / max(1, len(present)))
+            if song and lay.get('S04', {}).get('team_block_frames'):
+                # music-led: every team block (card + footage) is the same musical length, so the cards land on the
+                # mapped accents (team 2 on the main Budots drop); whatever is left is the awarding/results tail
+                per_team = min(per_team if not s04_key else 10 ** 6,
+                               lay['S04']['team_block_frames'] - (CARD_FRAMES if team_cards else 0),
+                               int(max(0, remaining - len([t for t in present if t in team_cards]) * CARD_FRAMES) / max(1, len(present))))
             per_team = min(per_team, to_frames(min([team_time[t['id']] for t in present] or [0])))  # equal share
             for t in present:
                 block = []
@@ -378,12 +462,28 @@ def compile_edl(manifest, cands, policy, mode='post_awards_recap', teams=None, l
             items = items + items_tail  # detail/reveal shots, then the title
         else:
             items = items + items_tail
+        if song and items:
+            _fill_exact(items, budget, s, log_lines)
         if not items:
             continue
         # transitions & effects (no time added): M02 parol wipe at each section start, M03 bursts on game peaks
         if cursor > 0:
             overlays.append({'asset': 'M02', 'at': 0})
-        if s == 'S03':
+        if s == 'S03' and song and lay.get('S03', {}).get('burst_at_s'):
+            # music-led: bursts on the measured refrain accents; a shortened S03 keeps the END of its music span
+            sec_m = song['sections']['S03']
+            shift = sec_m['frames'] - sum(it['frames'] for it in items)
+            fulls = music['map']['versions']['full']['sections']['S03']['start_frame']
+            for k, t in enumerate(lay['S03']['burst_at_s'][:2]):
+                at = to_frames(t) - fulls - shift
+                fpos, under = 0, None
+                for it in items:
+                    if fpos <= at < fpos + it['frames']:
+                        under = it
+                    fpos += it['frames']
+                if at >= 0 and under and under['type'] == 'clip' and under.get('category') in BURST_OK:
+                    overlays.append({'asset': ['M03a', 'M03c'][k], 'at': at})
+        elif s == 'S03':
             fpos, bursts = 0, 0
             for it in items:
                 if (it['type'] == 'clip' and it.get('peak') and bursts < 2 and it['frames'] >= 45
@@ -412,6 +512,9 @@ def compile_edl(manifest, cands, policy, mode='post_awards_recap', teams=None, l
     edl = {'version': 2, 'mode': mode, 'fps': FPS, 'width': 1920, 'height': 1080, 'total_frames': total,
            'total_s': round(total / FPS, 2), 'status': status, 'sections': sections, 'log': log_lines, 'alerts': alerts,
            'nominal_reference': 'preflight/timeline.json (36 blocks, 7650 frames) - reference only'}
+    if song:
+        edl['music_total_frames'] = song['total_frames']
+        edl['music'] = {'mode': 'song', 'version': music['version'], 'song': music['map'].get('song')}
     for sec in sections:
         sec['hash'] = section_hash(sec)
     return edl
@@ -504,6 +607,7 @@ def validate_edl(edl, manifest, locked=None, teams=None, title_keys=None, policy
             errs.append(f'unfair team coverage: {dict(zip([t["id"] for t in teams], vals))}')
         if len(present) < len(teams):
             warns.append('a confirmed team has no footage in the cut (director decision recorded?)')
-    if edl['total_frames'] > 7650 and edl['mode'] != 'pre_awards':
-        errs.append('longer than preferred 4:15')
+    cap = edl.get('music_total_frames') or 7650
+    if edl['total_frames'] > cap and edl['mode'] != 'pre_awards':
+        errs.append('longer than preferred 4:15' if cap == 7650 else f'longer than the music version ({cap} frames)')
     return {'valid': not errs, 'errors': errs, 'warnings': warns, 'total_s': round(cursor / FPS, 2)}
