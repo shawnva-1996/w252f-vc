@@ -111,3 +111,8 @@ Identified from the dance name on the stage screen. The programme order matched 
 - **Look: Warm Pasko Gold.** Normalise and shot-match first (15:49 Itik-Itik pairs), then the gold look in highlights and midtones, a skin vectorscope check, grain plus vignette, and a projector check.
 - **Winner: Dayang Dayang (Group Love)**, verified by the owner. The M04 spotlight and result footage are now allowed. Tag award or winner clips with `winner_reveal=yes,winner_verified=yes,verified_by=owner` once the announcement clip is identified (16:20–16:28 Sony hosts and gifts clips are the likely candidates).
 - Still open: Sisiwit footage (or keep the neutral montage), lyric style, AI extras, and whether v2 goes online.
+
+## Owner decisions (17:25, via artifact comments)
+
+- **v2 is for personal viewing only and will NOT be posted publicly.** Consent and music-rights steps are no longer blockers (apply only if it ever goes public). Audio target is −16 LUFS (projector and personal playback).
+- **Deliverable: one 16:9 v2 master only.** No 9:16 vertical, teaser or thumbnail.
