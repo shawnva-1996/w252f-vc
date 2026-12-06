@@ -105,3 +105,9 @@ Identified from the dance name on the stage screen. The programme order matched 
   - Use these under the S05 bridge in v2. No AI candle B-roll is needed.
   - These clips are not Gemini-analysed (manual windows), so approve them with `section_override=S05`.
 - **Drive:** 131 media, all ingested (17:28). All 70 Sony clips from today are in the job.
+
+## Owner decisions (17:23, via artifact comments)
+
+- **Look: Warm Pasko Gold.** Normalise and shot-match first (15:49 Itik-Itik pairs), then the gold look in highlights and midtones, a skin vectorscope check, grain plus vignette, and a projector check.
+- **Winner: Dayang Dayang (Group Love)**, verified by the owner. The M04 spotlight and result footage are now allowed. Tag award or winner clips with `winner_reveal=yes,winner_verified=yes,verified_by=owner` once the announcement clip is identified (16:20–16:28 Sony hosts and gifts clips are the likely candidates).
+- Still open: Sisiwit footage (or keep the neutral montage), lyric style, AI extras, and whether v2 goes online.
