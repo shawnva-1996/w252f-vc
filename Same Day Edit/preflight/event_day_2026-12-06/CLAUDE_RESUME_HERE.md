@@ -148,3 +148,9 @@ Whenever the pastor is on screen, the music must be solemn and soft.
 - 16:40: the Sony stays connected until the SDE is done. The camera loop takes the newest clips first, 4 per pass, with no eject.
 
 - 16:50: **Be flexible, more footage may still arrive** (Drive and the Sony, which stays connected). `auto_master.sh` re-assembles the master, with the approved song and QA, whenever `rendered.json` changes. It refreshes `~/Desktop/SDE_MASTER_LATEST.mp4` atomically and keeps the newest 3 masters in `job/out`. History is in `~/SDE/auto_master_history.log`. Restart command: `~/SDE/auto_master.sh`. S04 still appears only when ALL confirmed teams have verified, team-tagged footage (owner fairness rule).
+
+- 16:55 owner: **no team names available; edit performances without them.** S04 is now a neutral montage (`_neutral_perf_pool`): performance-category VIDEO shot after 15:00 only (the worship band is mislabelled "performance" by Gemini), performances clustered by a capture gap over 4 min, round-robin so each gets equal time, no cards, chronological. If none is analysed yet, S04 stays out and the song bar-shortens.
+- Bounds bug fixed at the source: candidate `out_s` is clamped to `duration - 0.1` (a shot ending on the last frame failed validation and blocked ALL renders).
+- The camera loop no longer exits on low disk; it pauses copying and keeps deleting ingested copies.
+- Long Sony clips often hit the Gemini 150 s deadline and fall back to manual windows (never auto-selected). If S04 or S06 stay thin, review contact sheets.
+- At 16:58 the timeline was valid at 3:04 (S06 41 s).

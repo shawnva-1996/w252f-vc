@@ -148,7 +148,8 @@ def candidates(manifest, observations, selections, mode='post_awards_recap', syn
                 if hard:
                     status = 'reject'  # consent/fact/team/winner gates can never be overridden
                 out.append({'id': key, 'media_id': mid, 'kind': e['kind'], 'section': sec, 'in_s': w['in_s'],
-                            'out_s': w['out_s'], 'peak_s': w.get('peak_s'), 'score': sc, 'status': status,
+                            'out_s': (min(w['out_s'], float(e['duration']) - 0.1) if e['kind'] == 'video' and e.get('duration')
+                                      else w['out_s']), 'peak_s': w.get('peak_s'), 'score': sc, 'status': status,  # out_s clamped: never end on the last frame
                             'reason': res['reason'], 'role': e.get('role'), 'team_id': e.get('team_id'),
                             'audio': w.get('audio'), 'category': w.get('category') or e.get('category'),
                             'order': _order_key(e), 'manual': bool(w.get('manual')),
@@ -198,6 +199,35 @@ def _declump(items):
                 break
         if not moved:
             break
+    return out
+
+
+NEUTRAL_PERF_FROM = '2026-12-06T15:00'  # talent show started after the worship block (band footage is NOT a performance)
+
+
+def _neutral_perf_pool(cands):
+    """Owner 16:55: no team names available -> neutral performance montage. Real performance VIDEO after the worship
+    block only; performances = capture-time clusters (gap > 4 min); round-robin one shot per performance so every
+    performance gets the same screen time."""
+    from datetime import datetime
+    v = [c for c in cands if c.get('category') == 'performance' and c['kind'] == 'video' and usable(c)
+         and (c.get('order') or '') >= NEUTRAL_PERF_FROM]
+    v.sort(key=lambda c: (c.get('order') or '', c['in_s']))
+    clusters, last = [], None
+    for c in v:
+        try:
+            t = datetime.fromisoformat(c['order']).timestamp()
+        except ValueError:
+            t = None
+        if not clusters or last is None or t is None or t - last > 240:
+            clusters.append([])
+        clusters[-1].append(c)
+        last = t
+    for cl in clusters:
+        cl.sort(key=lambda c: -(c['score'] or 0))
+    out = []
+    for k in range(max([len(cl) for cl in clusters] or [0])):
+        out += [cl[k] for cl in clusters if k < len(cl)]
     return out
 
 
@@ -365,6 +395,8 @@ def compile_edl(manifest, cands, policy, mode='post_awards_recap', teams=None, l
             alerts.append(f'DIRECTOR: confirmed team {t} has no usable verified performance footage; decide: delay, '
                           f'shorten S04, or approve a truthful photo of {t} (never substitute another team).')
         present = [v for t, v in team_time.items() if v >= 4]
+        if not present:
+            av['S04'] = sum(min(c['out_s'] - c['in_s'], SHOT_S['S04'] + 1) for c in _neutral_perf_pool(vids['S04']))
         if present:
             fair = min(present)
             capped = fair * len(present) + gfx['S04'] + sum(min(c['out_s'] - c['in_s'], SHOT_S['S04'] + 1)
@@ -481,7 +513,7 @@ def compile_edl(manifest, cands, policy, mode='post_awards_recap', teams=None, l
             remaining = budget - sum(it['frames'] for it in items_tail) - sum(it['frames'] for it in items)
         pool_s = vids[s] + photos[s]
         if s == 'S04' and teams and not any(v >= 4 for v in team_time.values()):
-            pool_s = []  # owner 15:50: no performance footage -> no S04 filler (never hosts/audience under the Budots drop)
+            pool_s = _neutral_perf_pool(vids['S04'])  # owner 16:55: neutral montage, equal per performance, no cards/names
         if s04_key:
             pool_s = s04_key + [c for c in pool_s if c not in s04_key]  # essentials first
         for c in pool_s:
