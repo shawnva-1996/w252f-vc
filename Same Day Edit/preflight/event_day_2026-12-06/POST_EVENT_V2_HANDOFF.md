@@ -210,3 +210,10 @@ Official NDE soundtrack is D2, replacing NDE C2. See [D2 execution handoff](../.
   - Audio starts at about **3.6 s** in this file (screen-recording lead-in; song length 297.52 s), so all D2 cues need this offset.
   - Quieter stretch around 114–132 s (file time), likely the bridge. Dip around 240 s, likely the breakdown. Decay 282–300 s.
 - A Gemini structural and lyric listen (2 models) is running: `~/SDE/private/nde/d2_gemini.json`.
+
+- 22:50 owner: **lyrics take each team's colour too.** Rules:
+  - **Dance block:** that team's colour.
+  - **Winner reveal:** Group Love orange with gold.
+  - **Chorus and final chorus** ("Iba-ibang Landas, Iisang Pamilya"): words cycle through all five team colours (one family).
+  - **Intro, verses, worship:** Warm Pasko Gold (gold and white).
+  - **Prayer bridge:** soft white and warm gold, calm fade, no team colours.

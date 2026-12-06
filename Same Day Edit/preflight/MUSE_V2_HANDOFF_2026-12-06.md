@@ -16,7 +16,7 @@
 > - Visual direction **B. Fiesta Pop**.
 > - **Per-team colours:** W252F red `#C8312B`, Group Hope blue `#2F5FB3`, Group Faith yellow `#F2C230`, Group Love orange `#E8762C`, N420F green `#2E8B57` with gold `#E7B75A`.
 > - M11 cards are sticker-style in each team's colour. M10 winner is in Group Love orange plus gold.
-> - Lyrics are a Stacked Type Wall in the team colour during each dance block.
+> - Lyrics are a Stacked Type Wall in the team colour during each dance block. The chorus and final chorus cycle words through all five team colours. The bridge uses soft white and gold only.
 > - All cue times come from the D2 map (in progress); no C2 times.
 
 ## Global rules (all assets)
