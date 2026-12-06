@@ -42,6 +42,7 @@
 
 - **Slow-motion:** RIFE frame interpolation at 2–4× on the strongest real celebration shot at the **3:55.59 biggest
   hit**. No generated content.
+- **Sisiwit upscale:** the only Sisiwit footage is 1024×576 (owner: no better source). Upscale it to 1080p (cloud AI upscale such as Real-ESRGAN, or lanczos plus light sharpen). Never invent faces. Grade-match it to the other performances.
 - **Denoise:** selective denoise, then upscale only if needed, on the few noisiest low-light Sony ZV-E10 clips.
   Never alter faces or invent detail. Run before the grade.
 

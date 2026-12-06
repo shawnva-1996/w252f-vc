@@ -133,3 +133,5 @@ Identified from the dance name on the stage screen. The programme order matched 
 - **S04 is now fair team blocks:** exactly 4 approved shots per team (`review/fair_s04.csv`), and the compile is valid at the **full 4:16** (all sections full).
 - **Card text problem:** the pre-rendered `team_T0x.mov` still read W2, Group Hope, Group Faith, **ENTRY 4**, N4. The M11 refresh is needed (owner to confirm text) before any v2 master is final.
 - v2 draft 1 is being rendered to `~/Desktop/SDE_V2_DRAFT1.mp4` for review.
+
+- 21:45 owner: **the 1024×576 Sisiwit clip is final, no better source exists.** For v2, upscale it to 1080p (lanczos plus light sharpen, or a cloud AI upscale such as Real-ESRGAN; never invent faces), then grade-match it to the other performances inside the Warm Pasko Gold pass, with grain to unify. It keeps its equal 4 shots in S04.
