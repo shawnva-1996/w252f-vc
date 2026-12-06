@@ -191,10 +191,4 @@ Target: the same technical level as the Birthday "Biyaya Ka" teaser. The owner a
 - Lyrics on screen.
 - Design suggestions.
 - Using the unused pre-rendered 3D assets: team cards `team_T01..T05.mov`, the closing title, M04 spotlight.
-- Team names are visible on the stage screen during each performance (the dance name). Owner's list, from
-  14:00 chat:
-  - W252F – Sisiwit
-  - Group Hope – Kuratsa Pantomina
-  - Group Love – Dayang Dayang
-  - Group Faith – Itik Itik
-  - N420F – Singkil
+- Team names are visible on the stage screen during each performance (the dance name). The name mapping is PRIVATE: it lives in ~/SDE/private/teams.json, never in this public repo.
