@@ -174,6 +174,10 @@ The watcher is stopped. Sample frames and boards are fine, but no section render
 - **Everything timing-related waits for the new song:** the C2 song map, Muse cue times (M07 flare, card landings, closing title), lyrics (new words) and the S04 block length.
 - When the song arrives: analyse it with `tools/music_analyze.py` and `build_music_map_c2.py` (adapt to a new map), re-map sections, then render. The HOLD for Muse assets still applies.
 
-## Latest owner selection: NDE Option C Take 2
+## Previous owner selection: NDE Option C Take 2 (superseded)
 
 See [NDE C2 Claude handoff](../../NDE_C2_CLAUDE_HANDOFF_2026-12-06.md). This is a NEW song (Suno ID aa44996f-2e2d-4733-8757-98f7d3d093eb), not SDE C2. Creative selection locked. Group Love / Dayang Dayang winner reveal by name supersedes the older 'winner not named' note. Exact dance blocks, pronunciation and drumless bridge require repair; no further spending. Preserve 22:15 HOLD for Muse M07–M12, do not render or assemble until released; no public posting. Authorized local audio file remains outstanding.
+
+## Latest owner selection: NDE Option D Take 2 — Rock Festival
+
+Official NDE soundtrack is D2, replacing NDE C2. See [D2 execution handoff](../../NDE_D2_CLAUDE_HANDOFF_2026-12-06.md). Suno ID a0810116-02de-4e24-8367-14f2f58cbd5b; 297.52s metadata, reported 116 BPM/G major. All prior cue timestamps superseded. Correct team calls and explicit Group Love winner, equalize all five eight-bar blocks, sacred bridge and final belt QC. No additional spending; authorized file pending. Preserve Muse M07–M12 render HOLD, one 16:9 personal-viewing master, no public posting. Screened SDE and draft unchanged.
