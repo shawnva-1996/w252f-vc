@@ -147,3 +147,5 @@ Identified from the dance name on the stage screen. The programme order matched 
   - 2–3 s live-sound lifts on applause and the winner reveal;
   - no room sound under the bridge.
 - **Lyric style samples:** made with `lyrics/make_samples.py` (PIL text over real footage plus the song; Poppins ExtraBold). They are on the brief page. The owner is choosing 1 karaoke, 2 calm, or 3 word-pop.
+
+- 21:55: **card text confirmed:** W252F · Sisiwit, Group Hope · Kuratsa Pantomina, Group Faith · Itik-Itik, Group Love · Dayang Dayang, N420F · Singkil. It is stored as `card_text` in private `teams.json`. M11 can be re-rendered.
