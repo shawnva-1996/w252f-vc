@@ -27,7 +27,7 @@ FLAG_RE = re.compile(r'(?<![A-Za-z])(ESSENTIAL|LAST|KEEP|PRIORITY)(?![A-Za-z])',
 # Preview placeholders / rehearsal media are marked in their names: never authentic event footage, whatever folder
 # they end up in (the event job hard-rejects synthetic media).
 SYNTH_RE = re.compile(r'PLACEHOLDER|SYNTHETIC', re.I)
-SKIP_DIRS = {'SDE_Output', '.sde', 'proxies', '__MACOSX', '.Trashes', '.Spotlight-V100', '.fseventsd'}
+SKIP_DIRS = {'SDE_Output', 'SDE_CAMERA_BACKUP', '.sde', 'proxies', '__MACOSX', '.Trashes', '.Spotlight-V100', '.fseventsd'}
 HDR_TRC = {'smpte2084', 'arib-std-b67'}
 ROLE_KIND = {'V1': 'video', 'V2': 'video', 'V3': 'video', 'V4': 'video', 'P1': 'photo', 'P2': 'photo', 'P3': 'photo'}
 # Default editorial home for each role (Claude/director may re-assign per window).

@@ -90,3 +90,34 @@ Whenever the pastor is on screen, the music must be solemn and soft.
 - Worship and candlelight come next; food, gifts and greetings come last.
 - Code is in `compiler.py` (pool filter and S05 sort) and `cli._cands`.
 - Add any new pastor clip to `solemn.json`.
+
+## STATUS at 16:02 (cutoff). Read this before acting.
+
+- **Masters** (all natural sound, standard C2 timing, QA passed). In `~/SDE/job/out/`, with copies in `~/SDE/onedrive_out/`:
+  - `..._154610.mp4`: OBSOLETE (pastor in the wrong place). The Desktop copy `SDE_FALLBACK_CANDIDATE_1546.mp4` is
+    also obsolete.
+  - `..._160037.mp4`: pastor fix included, no entrance photo.
+  - The next master (build started 16:02) adds the Suntec entrance photo. **Use the newest file in `out/`.**
+  - **Nothing has been approved by the owner yet.** Copy a master to `~/Desktop/SDE_FALLBACK_APPROVED.mp4` only
+    after the owner watches it in full with sound.
+- **S01 (owner instruction, must stay):**
+  - Suntec City entrance photo `9b6793fe` (1.9 s) first.
+  - Then the fast-forward `c1b6980b`: window `@0.50-4.50` (LED wall at the entrance) and window `@9.50-13.17`
+    (escalators to the 606 door). The middle window `@5.00-9.00` is rejected to make room.
+  - Then photo `90b67a99`, M01 and the title.
+- **S04 performances: no performance footage in the job.**
+  - ZV-E10 clips C0348–C0364 (14:29–15:02, about 6.6 GB) are still on Almond's camera card.
+  - When the camera is plugged in, `camera_pull_loop.sh` makes 6 Mbps HEVC working copies (about 4–5 min), ejects
+    the card only when every clip is present, and the watcher ingests them.
+  - Owner rule: **never show some teams while others are missing.** Wait for the owner's S04 decision (version A or B
+    above) and the team order. The winner must be verified by the owner.
+- **Network:** venue Wi-Fi was 0.2 MB/s (a watcher download stalled for 30 minutes); 5.7 MB/s at 16:02. If the
+  watcher log stops moving for over 5 minutes, check `lsof` for a `.incoming_*.part` file. If it isn't growing, kill
+  and restart the watcher, then delete the `.part` file.
+- **Drive backup of camera clips:** starts automatically at 16:25 (`camera_drive_upload.sh` to
+  `VIDEOS/SDE_CAMERA_BACKUP`, which the engine skips via SKIP_DIRS). Files named `_6Mbps` are working copies;
+  originals stay on the card.
+- **Camera loop gotchas fixed:** BSD xargs `-I` fails on long commands, so the loop uses zsh background jobs. Never
+  eject before verifying every file. Don't run `sde ingest` inside the loop (it blocks for 900 s on the job lock).
+- **Screening:** 16:20, straight after the closing prayer. If the final master isn't approved by 16:15, play the
+  approved fallback.

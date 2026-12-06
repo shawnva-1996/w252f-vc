@@ -1,5 +1,5 @@
 #!/bin/zsh
-# Every 10 min: write LIVE_STATE.md (no names/keys) and push to planning/sde-2026-12-06 so a new Claude session can resume.
+# Every 5 min: write LIVE_STATE.md (no names/keys) and push to planning/sde-2026-12-06 so a new Claude session can resume.
 R=~/Desktop/Tools/w252f-vc/repo; F="Same Day Edit/preflight/event_day_2026-12-06/LIVE_STATE.md"
 while true; do
   {
@@ -16,5 +16,5 @@ for s in e.get('sections',[]): print(s['id'],s.get('actual_s'),'s',len(s.get('it
     echo; echo '## Last watcher lines'; echo '```'; tail -8 ~/SDE/job/watch.log | cut -c1-200; echo '```'
   } > "$R/$F"
   (cd $R && git add "$F" && git commit -q -m "SDE live state $(date +%H:%M)" && git push -q origin planning/sde-2026-12-06) >/dev/null 2>&1
-  sleep 600
+  sleep 300
 done
