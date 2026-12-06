@@ -135,3 +135,15 @@ Identified from the dance name on the stage screen. The programme order matched 
 - v2 draft 1 is being rendered to `~/Desktop/SDE_V2_DRAFT1.mp4` for review.
 
 - 21:45 owner: **the 1024×576 Sisiwit clip is final, no better source exists.** For v2, upscale it to 1080p (lanczos plus light sharpen, or a cloud AI upscale such as Real-ESRGAN; never invent faces), then grade-match it to the other performances inside the Warm Pasko Gold pass, with grain to unify. It keeps its equal 4 shots in S04.
+
+## 21:50 owner decisions and samples
+
+- **AI extras: all three, with limits** (owner: "you decide").
+  - M07 parol opener goes to Muse.
+  - Claude does slow-mo on the 3:55.6 hit: free ffmpeg interpolation first, quote RIFE before paying.
+  - Claude does selective denoise on 2–3 dark Sony clips, skipped if the grade's shadow denoise is enough.
+- **Audio mix (Claude, free ffmpeg):**
+  - −16 LUFS;
+  - 2–3 s live-sound lifts on applause and the winner reveal;
+  - no room sound under the bridge.
+- **Lyric style samples:** made with `lyrics/make_samples.py` (PIL text over real footage plus the song; Poppins ExtraBold). They are on the brief page. The owner is choosing 1 karaoke, 2 calm, or 3 word-pop.
