@@ -1,5 +1,7 @@
 # NDE Option C Take 2 — director selection and Claude integration (6 Dec 2026)
 
+> SUPERSEDED: the owner selected NDE Option D Take 2. Do not execute this C2 timing plan. Use [NDE_D2_CLAUDE_HANDOFF_2026-12-06.md](NDE_D2_CLAUDE_HANDOFF_2026-12-06.md) instead; retain this document for history only.
+
 Director explicitly selects NDE C2, Iba-ibang Landas, Iisang Pamilya — NDE Gospel Birit Cinematic, https://suno.com/song/aa44996f-2e2d-4733-8757-98f7d3d093eb. This is NOT the earlier SDE C2. Suno reports 298.00s; Suno listening agent estimates 110.8 BPM, G major, 4/4. These are not independently measured. Creative choice is locked, final audio QC pending. No further spending, paid generation, extensions, stems, downloads, paid cloud or API overage. Personal viewing only; no public posting. Lawful local export not supplied; do not record/stream-rip or bypass download restrictions. Ask owner to provide authorized file (WAV preferred, authorized MP3 accepted); do not claim file delivery. Timing/design planning may proceed without audio; audio processing needs authorized file. Preserve original screened SDE and v2 draft unchanged.
 
 ## Read first
