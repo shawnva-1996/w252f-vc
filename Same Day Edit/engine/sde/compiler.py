@@ -346,7 +346,7 @@ def compile_edl(manifest, cands, policy, mode='post_awards_recap', teams=None, l
     def avail(s):
         tot, per = 0.0, {}
         for c in vids[s]:
-            if per.get(c['media_id'], 0) >= 2:
+            if per.get(c['media_id'], 0) >= (6 if c.get('status') == 'approved' else 2):  # same cap as _ok_to_use
                 continue
             per[c['media_id']] = per.get(c['media_id'], 0) + 1
             tot += min(c['out_s'] - c['in_s'], SHOT_S[s] + 1.0)

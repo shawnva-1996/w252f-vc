@@ -139,3 +139,5 @@ Whenever the pastor is on screen, the music must be solemn and soft.
    drop.
 6. Duplicate `92f8b222@208-215` was rejected. Masters are built after each rules change. The watcher was restarted
    on the new code.
+
+- 16:30: S01 is fixed as the Suntec entrance photo, the fast-forward windows @0.50-4.50 and @9.50-13.17, then M01. Photo `90b67a99` (empty chairs) is rejected under BOTH window ids (@0.00-0.00 and @0.00-3.00): **window ids can change after re-analysis, so check `sde compile` output after every reject.** `avail()` now uses the same per-media cap as `_ok_to_use`.
