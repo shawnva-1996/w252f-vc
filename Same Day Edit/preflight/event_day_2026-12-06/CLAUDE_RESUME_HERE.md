@@ -1,0 +1,63 @@
+# Resume the live SDE: read this first (6 Dec 2026)
+
+Any Claude Code session taking over the live W252F SDE starts here. `LIVE_STATE.md` in this folder is regenerated
+every 10 minutes by `~/SDE/github_state_loop.sh` with the job status, the running loops and the latest log lines.
+
+**Do not rebuild anything. Do not start a second watcher. Keep replies short: the owner is conserving Claude usage.**
+
+## The job
+
+| Item | Value |
+|---|---|
+| Machine | Owner's MacBook Air M4 |
+| Job | `~/SDE/job`, job id `w252f-sde-2026-12-06` (internal disk) |
+| Launcher | `~/SDE/sde <cmd> --work ~/SDE/job` |
+| Single writer | `sde watch --interval 300` |
+| Consent | Local edit and Gemini analysis are recorded in `config.json` (names stay private) |
+| Music | C2 song map, **full** version, timing only. No authorised export, so natural sound. Choose full or standard at 15:45. |
+| Disk floor | 5 GB (owner decision) |
+
+## Background processes (check with `pgrep -fl <name>`)
+
+| Process | Purpose | Restart command |
+|---|---|---|
+| `sde_run.py watch` | Ingest, analyse, compile and render, every 5 min | `~/SDE/sde watch --work ~/SDE/job --interval 300 >> ~/SDE/job/watch.log 2>&1` |
+| `camera_pull_loop.sh` | When the ZV-E10 card is mounted (`/Volumes/Untitled/PRIVATE/M4ROOT/CLIP`): copy today's clips into `~/SDE/incoming_camera`, rclone-upload them to Drive `VIDEOS/V1_ZVE10_2026-12-06`, and delete local copies once ingested | `~/SDE/camera_pull_loop.sh` |
+| `compress_originals.py --loop 300` | Shrinks **local Mac copies only**: 4K becomes 1080p 16 Mbps, other heavy clips 20 Mbps; HDR kept; camera media and Drive never touched | `python3 -u ~/SDE/compress_originals.py --loop 300 >> ~/SDE/compress.log 2>&1` |
+| `claude_wake.sh` | Exits (to wake Claude) on a dead watcher, disk under 6 GB, an invalid timeline, or 15:44 | `~/SDE/claude_wake.sh` |
+| `github_state_loop.sh` | Writes `LIVE_STATE.md` and pushes it every 10 min | `~/SDE/github_state_loop.sh` |
+| `caffeinate -dimsu` | Keeps the Mac awake | `caffeinate -dimsu` |
+
+## Hard rules learned today
+
+- **Never drive the Playwright/Chrome browser.** It runs the live VizPresenter lyrics screen.
+- **The My Passport HDD is NTFS, read-only, and paused.** Don't retry.
+- Engine changes (commit bc5f817) need a watcher restart. Stop it only between cycles: the last `watch.log` line must
+  be a `checkpoint`.
+- **Review sheet:** a `window_id` can appear under two sections, and the last row wins. Keep duplicate rows identical.
+  Director picks need `score_override=100`, because Gemini scores clips 98–100.
+- An invalid EDL blocks **all** renders. Run `sde compile`, read `errors`, and reject the offending window with
+  `sde approve --window <id> --decision reject`.
+- Use absolute paths with `sde approve --csv`, because the launcher changes folder.
+- iPhone HDR renders correctly through `hdrlut`; it was checked at 14:48. Never bypass it.
+
+## Editorial decisions so far
+
+- **S01 (18.9 s):** the owner asked for a fast-forward travel shot. The 139 s Suntec LED wall → escalators → room 606
+  walk (`20261206_113030.mp4`) was rendered at 10.3× (`c1b6980bd87769eb`), then M01 gold, then the 3D title.
+- **S02:** arrivals and registration in time order. The six separate journey windows of `507d0aee` were rejected
+  (the fast-forward replaces them).
+- **S06:** wait for real finale footage. Arrival shots there were rejected.
+- Rejected: `a6e8ff3a5909c05a@0.00-4.50` (S06 duplicate) and `66a5a2f8d8fde079@0.00-2.88` (too short).
+- S01 and S02 were sent to the owner for review at 14:47. **Not locked yet.**
+
+## Open items (check LIVE_STATE and the conversation)
+
+1. **Team order and card names for S04.** The owner's list is not yet confirmed. Labels go in
+   `~/SDE/private/teams.json` and team tags in `~/SDE/private/tags.csv`. Never put team names in this public repo.
+2. Worship and candlelight footage for S05 had not arrived by 14:50.
+3. The winner must be verified by the owner before any result footage goes in.
+4. Timeline: at 15:44 build the fallback master (runbook, Fallback master); 16:02 is the cutoff and fast lane;
+   16:15 the approved master; 16:20 the screening. Full human playback is mandatory.
+5. Backups: no writable drive. Keep masters in `~/SDE/onedrive_out/`; the owner drags them to OneDrive after the AV
+   hand-off.
