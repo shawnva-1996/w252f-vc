@@ -1,5 +1,7 @@
 # Muse: SDE v2 creative asset handoff (6 Dec 2026, post-event)
 
+> **Latest selection: NDE D2 Rock Festival** — [Claude execution handoff](../NDE_D2_CLAUDE_HANDOFF_2026-12-06.md). Replaces NDE C2. Every cue below from the old song is historical/provisional; wait for measured D2 cue sheet for timing-specific versions. No extra spending. Retain M07–M12 and director HOLD.
+
 **Read first:**
 - `event_day_2026-12-06/POST_EVENT_V2_HANDOFF.md` (the v2 plan and owner decisions);
 - `../SDE_C2_CUE_SHEET.md` (song timing);
