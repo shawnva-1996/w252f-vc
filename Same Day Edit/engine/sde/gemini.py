@@ -113,18 +113,23 @@ class GeminiPool:
         return bool(self.keys)
 
     def discover(self, probe=True, max_age_s=3600):
-        """List models on key 1, then probe each candidate with a tiny request. Cached for an hour."""
+        """List models (first working key), probe each candidate (next key on per-day 429). Cached for an hour."""
         if not self.keys:
             return []
         # Fast lane (post-cutoff): never stall on re-discovery; reuse a list up to 6 h old, fastest models first.
         age_ok = 6 * 3600 if self.fast else max_age_s
         if self.state.get('models') and time.time() - self.state.get('probed_at', 0) < age_ok:
             return rank_models(self.state['models'], True) if self.fast else self.state['models']
-        try:
-            js = _get(f'{API}/models?pageSize=200', self.keys[0])
-        except Exception as e:
-            log('gemini model list failed', err=str(e)[:100])
-            return []
+        js = None
+        for k in self.keys:  # any working key can list models (key 1 may be revoked or limited)
+            try:
+                js = _get(f'{API}/models?pageSize=200', k)
+                if js.get('models'):
+                    break
+            except Exception as e:
+                log('gemini model list failed', err=str(e)[:100])
+        if not js or not js.get('models'):
+            return self.state.get('models') or []  # keep the last good list
         names = [m['name'].split('/')[-1] for m in js.get('models', [])
                  if 'generateContent' in m.get('supportedGenerationMethods', [])]
         cands = [n for n in names if n.startswith('gemini') and not any(x in n for x in NEVER)]
@@ -136,17 +141,25 @@ class GeminiPool:
         from concurrent.futures import ThreadPoolExecutor
         body = {'contents': [{'parts': [{'text': 'Reply with the single word OK.'}]}], 'generationConfig': {'maxOutputTokens': 8}}
         with ThreadPoolExecutor(max_workers=8) as ex:
-            results = list(ex.map(lambda n: (n, *_post(f'{API}/models/{n}:generateContent', self.keys[0], body, timeout=20)),
-                                  cands if probe else []))
+            def probe_one(n):  # per-day 429 on one key: try the next key before giving up on the model
+                for ki, k in enumerate(self.keys[:4]):
+                    st, js = _post(f'{API}/models/{n}:generateContent', k, body, timeout=20)
+                    msg = json.dumps(js.get('error', {}))[:300]
+                    if st == 429 and ('limit: 0' in msg or 'PerDay' in msg):
+                        self.state['exhausted'][f'{ki}|{n}'] = 'probe:' + ('limit0' if 'limit: 0' in msg else 'day')
+                        continue
+                    return n, st, js
+                return n, st, js
+            results = list(ex.map(probe_one, cands if probe else []))
         for n, st, js in results:
             msg = json.dumps(js.get('error', {}))[:300]
             self.state['probe'][n] = st
-            if st == 200 or (st == 429 and 'limit: 0' not in msg and 'PerDay' not in msg):
-                ok.append(n)
-            elif st == 429:
-                self.state['exhausted'][f'0|{n}'] = 'probe:' + ('limit0' if 'limit: 0' in msg else 'day')
+            if st == 200 or (st == 429 and 'limit: 0' not in msg and 'PerDay' not in msg) or st in (500, 502, 503, 504, 0):
+                ok.append(n)  # busy/5xx/timeout models stay at the end: demand spikes pass, strikes handle repeats
         # models that answered the probe first (strongest first), rate-limited ones last
         ok = [n for n in ok if self.state['probe'].get(n) == 200] + [n for n in ok if self.state['probe'].get(n) != 200]
+        if not ok and self.state.get('models'):
+            ok = list(self.state['models'])  # never replace a working list with an empty one
         self.state['models'] = ok
         self.state['probed_at'] = time.time()
         self._save()

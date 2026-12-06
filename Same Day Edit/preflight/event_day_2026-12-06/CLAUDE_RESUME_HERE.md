@@ -61,3 +61,14 @@ every 10 minutes by `~/SDE/github_state_loop.sh` with the job status, the runnin
    16:15 the approved master; 16:20 the screening. Full human playback is mandatory.
 5. Backups: no writable drive. Keep masters in `~/SDE/onedrive_out/`; the owner drags them to OneDrive after the AV
    hand-off.
+
+## Gemini hardening (14:55)
+
+`sde/gemini.py` changes:
+
+- The model list is fetched with the first **working** key, not just key 1.
+- Test calls move to the next key when one key has hit its daily limit (429).
+- Busy models (5xx or timeout, such as gemini-4-hydrogen returning 503 today) stay at the end of the list instead of being dropped for an hour.
+- An empty discovery run never replaces the last good model list.
+
+Tested: 7 keys and 16 models, including gemini-4-hydrogen, gemini-4-neon and 3.8 flash. The pool files in web_assets hold the same 7 keys. If every model and key is exhausted, clips go to manual review windows (`analyze --offline`) and the edit continues.
