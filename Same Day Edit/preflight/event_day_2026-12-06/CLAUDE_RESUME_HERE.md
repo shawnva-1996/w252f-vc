@@ -121,3 +121,21 @@ Whenever the pastor is on screen, the music must be solemn and soft.
   eject before verifying every file. Don't run `sde ingest` inside the loop (it blocks for 900 s on the job lock).
 - **Screening:** 16:20, straight after the closing prayer. If the final master isn't approved by 16:15, play the
   approved fallback.
+
+## Owner review of the 16:05 master (16:10). All of this is applied (engine plus job).
+
+1. **Empty-chairs photo `90b67a99` is a negative example.** Never use shots of mostly empty chairs or empty rooms.
+2. **Transitions:** the Muse parol star wipe (vector) looked cheap. It is replaced by a **three.js** golden bokeh and
+   anamorphic light sweep (`transition3d/light_sweep.html` and `render.cjs`, rendered with the k3d node_modules and
+   Chrome headless). The job assets are `M02_parol_transition.mp4` (left to right) and `M02b_light_R.mp4` (right to
+   left); the original is kept as `M02_parol_transition.ORIGINAL.mp4`. The light sweeps sit at section starts and on
+   every 3rd cut, never on solemn shots or calm worship.
+3. **No repeats:** at most 1 shot per clip per section (director-approved windows are exempt). `_declump` keeps
+   alike shots apart (same clip, or the same category shot less than 60 s apart).
+4. **Pastor:** a tall Chinese man in a blazer. Solemn: the S05 bridge comes first, followed by **calm** worship
+   (audio not singing, music or cheering). Louder praise comes later. Never put a "party or trance" looking shot right
+   after the pastor.
+5. **No team performance footage means no S04 at all.** Never fill S04 with hosts or audience shots under the Budots
+   drop.
+6. Duplicate `92f8b222@208-215` was rejected. Masters are built after each rules change. The watcher was restarted
+   on the new code.

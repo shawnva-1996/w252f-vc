@@ -1,0 +1,27 @@
+<!doctype html><html><body style="margin:0;background:#000">
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+const W=1920,H=1080, r=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true,alpha:false});
+r.setSize(W,H); r.setClearColor(0x000000,1); document.body.appendChild(r.domElement);
+const scene=new THREE.Scene(), cam=new THREE.PerspectiveCamera(40,W/H,0.1,200);
+function glowTex(sharp){const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');
+ const gr=g.createRadialGradient(128,128,0,128,128,128);gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(sharp?0.55:0.25,'rgba(255,255,255,'+(sharp?0.9:0.5)+')');gr.addColorStop(sharp?0.7:1,'rgba(255,255,255,0)');gr.addColorStop(1,'rgba(255,255,255,0)');
+ g.fillStyle=gr;g.fillRect(0,0,256,256);return new THREE.CanvasTexture(c);}
+let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647;};
+const cols=[0xffd27a,0xffb347,0xfff0c8,0xffc06b,0xffe6a8];
+const bokeh=[];for(let i=0;i<160;i++){const m=new THREE.SpriteMaterial({map:glowTex(rnd()>0.5),color:cols[i%5],transparent:true,blending:THREE.AdditiveBlending,depthWrite:false});
+ const s=new THREE.Sprite(m);const z=-4-rnd()*40;s.position.set((rnd()-0.5)*(-z)*1.6,(rnd()-0.5)*(-z)*0.9,z);const sc=0.25+rnd()*1.1;s.scale.set(sc,sc,1);
+ s.userData={base:s.position.clone(),ph:rnd()*6.28,w:0.35+rnd()*0.65};scene.add(s);bokeh.push(s);}
+const streak=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex(false),color:0xffcf7a,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false}));
+streak.scale.set(26,1.6,1);scene.add(streak);
+const core=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex(false),color:0xfff6e0,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false}));
+core.scale.set(9,9,1);scene.add(core);
+window.renderAt=(t,T,dir)=>{const u=t/T; const env=Math.pow(1-u,1.6)*0.78;           // brightest on the cut, soft fade out
+ cam.position.set(0,0,2-u*3.5); cam.lookAt(0,0,-30);
+ for(const s of bokeh){const b=s.userData.base; s.position.set(b.x+dir*u*2.2*s.userData.w, b.y+Math.sin(s.userData.ph+u*3)*0.15, b.z);
+   s.material.opacity=env*(0.55+0.45*Math.sin(s.userData.ph+u*4))*s.userData.w;}
+ const x=dir*(-9+u*18); streak.position.set(x,0.6-u*1.2,-8); streak.material.opacity=env*0.9; core.position.set(x,0.6-u*1.2,-8); core.material.opacity=env*0.75;
+ r.render(scene,cam); return r.domElement.toDataURL('image/png');};
+window.READY=true;
+</script></body></html>

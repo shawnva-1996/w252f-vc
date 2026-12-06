@@ -170,6 +170,37 @@ def _order_key(e):
     return e.get('exif_time') or e.get('added_at') or ''
 
 
+def _declump(items):
+    """Owner 16:10: adjacent shots must not look alike. Same clip, or same category shot <60 s apart, are pulled apart
+    by moving the later one past the next dissimilar shot (keeps rough chronology)."""
+    from datetime import datetime
+    def t(it):
+        try:
+            return datetime.fromisoformat(it.get('order') or '').timestamp()
+        except ValueError:
+            return None
+    def alike(a, b):
+        if a['type'] != 'clip' or b['type'] != 'clip' or a.get('solemn') or b.get('solemn'):
+            return False
+        if a.get('media_id') == b.get('media_id'):
+            return True
+        ta, tb = t(a), t(b)
+        return a.get('category') == b.get('category') and ta is not None and tb is not None and abs(ta - tb) < 60
+    out = list(items)
+    for _ in range(len(out)):
+        moved = False
+        for i in range(len(out) - 1):
+            if alike(out[i], out[i + 1]):
+                for j in range(i + 2, len(out)):
+                    if not alike(out[i], out[j]) and (j + 1 >= len(out) or not alike(out[j], out[i + 1])):
+                        out.insert(i + 1, out.pop(j)); moved = True; break
+            if moved:
+                break
+        if not moved:
+            break
+    return out
+
+
 def usable(c):
     return c['status'] in ('shortlist', 'approved')
 
@@ -449,6 +480,8 @@ def compile_edl(manifest, cands, policy, mode='post_awards_recap', teams=None, l
                 items.extend(block)
             remaining = budget - sum(it['frames'] for it in items_tail) - sum(it['frames'] for it in items)
         pool_s = vids[s] + photos[s]
+        if s == 'S04' and teams and not any(v >= 4 for v in team_time.values()):
+            pool_s = []  # owner 15:50: no performance footage -> no S04 filler (never hosts/audience under the Budots drop)
         if s04_key:
             pool_s = s04_key + [c for c in pool_s if c not in s04_key]  # essentials first
         for c in pool_s:
@@ -473,11 +506,15 @@ def compile_edl(manifest, cands, policy, mode='post_awards_recap', teams=None, l
             remaining -= items[-1]['frames']
         if s != 'S04' or not teams:
             if s == 'S05':  # bridge (soft, solemn) opens S05: pastor/prayer first, worship next, lighter moments last
-                items.sort(key=lambda it: (0 if it.get('solemn') else 1 if it.get('category') == 'worship_candlelight' else 2,
+                LOUD = ('singing', 'music', 'applause_cheering', 'laughter')
+                items.sort(key=lambda it: (0 if it.get('solemn') else
+                                           (1 if it.get('audio_kind') not in LOUD else 2) if it.get('category') == 'worship_candlelight' else 3,
                                            it.get('order') or '', it.get('src_in', 0)))
             else:
                 items.sort(key=lambda it: (it.get('order') or '', it.get('src_in', 0)))
         items = [it for it in items if it['frames'] >= to_frames(1.5) or it['type'] != 'clip']
+        if s != 'S01':
+            items = _declump(items)
         if s == 'S01':
             items = items + items_tail  # detail/reveal shots, then the title
         else:
@@ -489,6 +526,18 @@ def compile_edl(manifest, cands, policy, mode='post_awards_recap', teams=None, l
         # transitions & effects (no time added): M02 parol wipe at each section start, M03 bursts on game peaks
         if cursor > 0:
             overlays.append({'asset': 'M02', 'at': 0})
+        # owner 16:10: variety, not hard cuts only - three.js light sweep (M02/M02b) on every 3rd cut, never on solemn shots
+        fpos, ncut = 0, 0
+        for k, it in enumerate(items[:-1]):
+            fpos += it['frames']
+            nxt = items[k + 1]
+            if it['type'] != 'clip' or nxt['type'] != 'clip' or it.get('solemn') or nxt.get('solemn'):
+                continue
+            if s == 'S05' and nxt.get('category') == 'worship_candlelight' and nxt.get('audio_kind') not in ('singing', 'music', 'applause_cheering', 'laughter'):
+                continue  # keep the calm worship stretch clean
+            ncut += 1
+            if ncut % 3 == 0 and fpos > 12:
+                overlays.append({'asset': ['M02b', 'M02'][(ncut // 3) % 2], 'at': max(0, fpos - 6)})
         if s == 'S03' and song and lay.get('S03', {}).get('burst_at_s'):
             # music-led: bursts on the measured refrain accents; a shortened S03 keeps the END of its music span
             sec_m = song['sections']['S03']
@@ -548,6 +597,9 @@ def _ok_to_use(c, picks, used_media):
                 return False
     # Variety cap: 2 shots per source clip, except director-approved windows (e.g. one continuous travel clip), max 6.
     if used_media.get(c['media_id'], 0) >= (6 if c.get('status') == 'approved' else 2):
+        return False
+    # owner 16:10: never two shots of the same clip in one section (repeats look like a mistake); director picks exempt
+    if c.get('status') != 'approved' and any(p['media_id'] == c['media_id'] for p, _, _ in picks):
         return False
     used_media[c['media_id']] = used_media.get(c['media_id'], 0) + 1
     return True

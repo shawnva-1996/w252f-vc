@@ -15,10 +15,10 @@ from pathlib import Path
 
 from .util import FPS, W, H, log, run, read_json, ENGINE_DIR
 
-ASSETS = {'M01': 'M01_gold_opening.mp4', 'M02': 'M02_parol_transition.mp4', 'M03a': 'M03a_starburst.mp4',
+ASSETS = {'M01': 'M01_gold_opening.mp4', 'M02': 'M02_parol_transition.mp4', 'M02b': 'M02b_light_R.mp4', 'M03a': 'M03a_starburst.mp4',
           'M03b': 'M03b_ring_pulse.mp4', 'M03c': 'M03c_confetti.mp4', 'M04': 'M04_spotlight_frame.mp4',
           'M05': 'M05_gallery_transition.mp4', 'M06': 'M06_photo_wall.mp4'}
-ASSET_FRAMES = {'M01': 210, 'M02': 24, 'M03a': 45, 'M03b': 45, 'M03c': 45, 'M04': 150, 'M05': 150, 'M06': 270}
+ASSET_FRAMES = {'M01': 210, 'M02': 24, 'M02b': 24, 'M03a': 45, 'M03b': 45, 'M03c': 45, 'M04': 150, 'M05': 150, 'M06': 270}
 
 
 def title_timing(tpath):
