@@ -251,6 +251,10 @@ def _cands(work):
     c = cfg(work)
     m = Manifest(work).media
     _add_exif_times(work, m)
+    for mid in read_json(Path(work) / 'solemn.json', {}).get('media', []):  # director: pastor/prayer shots
+        for k in m:
+            if k.startswith(mid):
+                m[k]['solemn'] = True
     obs = _load_obs(work, m)
     sel = read_json(Path(work) / 'selections.json', {'windows': {}, 'media': {}})
     return m, candidates(m, obs, sel, c['mode'], c.get('synthetic_ok', False), c.get('consent'))

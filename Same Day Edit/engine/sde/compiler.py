@@ -152,7 +152,8 @@ def candidates(manifest, observations, selections, mode='post_awards_recap', syn
                             'reason': res['reason'], 'role': e.get('role'), 'team_id': e.get('team_id'),
                             'audio': w.get('audio'), 'category': w.get('category') or e.get('category'),
                             'order': _order_key(e), 'manual': bool(w.get('manual')),
-                            'essential': 'ESSENTIAL' in e.get('flags', []) or bool(e.get('essential'))})
+                            'essential': 'ESSENTIAL' in e.get('flags', []) or bool(e.get('essential')),
+                            'solemn': bool(e.get('solemn'))})
     return out
 
 
@@ -252,7 +253,9 @@ def compile_edl(manifest, cands, policy, mode='post_awards_recap', teams=None, l
         pref = {s: song['sections'][s]['frames'] / FPS for s in SECTIONS}
         hi = dict(pref)
         total_pref = sum(pref.values())
-    pool = {s: sorted([c for c in cands if c['section'] == s and usable(c)], key=lambda c: (-(c['score'] or 0), c['id']))
+    # Solemn media (pastor praying, job/solemn.json) may only appear in S05, never in fun/celebration sections.
+    pool = {s: sorted([c for c in cands if c['section'] == s and usable(c) and (not c.get('solemn') or s == 'S05')],
+                      key=lambda c: (-(c['score'] or 0), c['id']))
             for s in SECTIONS}
     photos = {s: [c for c in pool[s] if c['kind'] == 'photo'] for s in SECTIONS}
     vids = {s: [c for c in pool[s] if c['kind'] == 'video'] for s in SECTIONS}
@@ -469,7 +472,11 @@ def compile_edl(manifest, cands, policy, mode='post_awards_recap', teams=None, l
                 picks.append((c, a, f))
             remaining -= items[-1]['frames']
         if s != 'S04' or not teams:
-            items.sort(key=lambda it: (it.get('order') or '', it.get('src_in', 0)))
+            if s == 'S05':  # bridge (soft, solemn) opens S05: pastor/prayer first, worship next, lighter moments last
+                items.sort(key=lambda it: (0 if it.get('solemn') else 1 if it.get('category') == 'worship_candlelight' else 2,
+                                           it.get('order') or '', it.get('src_in', 0)))
+            else:
+                items.sort(key=lambda it: (it.get('order') or '', it.get('src_in', 0)))
         items = [it for it in items if it['frames'] >= to_frames(1.5) or it['type'] != 'clip']
         if s == 'S01':
             items = items + items_tail  # detail/reveal shots, then the title
@@ -555,7 +562,7 @@ def _clip(c, a, f, manifest):
     return {'type': 'clip', 'media_id': c['media_id'], 'src_in': a, 'frames': int(f), 'gain': gain,
             'score': c['score'], 'window': c['id'], 'role': c['role'], 'team_id': c['team_id'],
             'peak': c['peak_s'] is not None, 'order': c['order'], 'audio_kind': c.get('audio'), 'category': c.get('category'),
-            'src_duration': e.get('duration')}
+            'src_duration': e.get('duration'), 'solemn': bool(c.get('solemn'))}
 
 
 def section_hash(sec):

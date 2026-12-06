@@ -80,3 +80,13 @@ Tested: 7 keys and 16 models, including gemini-4-hydrogen, gemini-4-neon and 3.8
   - (A) all 5 teams have usable footage: equal team blocks with cards.
   - (B) any team missing: no team cards and no identifiable single-team block. Use a short neutral "talent night" montage of audience, hosts, wide stage and applause, or drop the performance part.
 - The owner will give further advice. The 14:51–14:54 phone clips are a prayer moment, not performances.
+
+## Solemn rule (15:55, owner)
+
+Whenever the pastor is on screen, the music must be solemn and soft.
+
+- `job/solemn.json` lists media-id prefixes (the pastor praying: 2da4cd29, a98e2eb5, e94f2fc8).
+- Solemn media may appear only in S05, and they are ordered first, under the bridge (121–149 s).
+- Worship and candlelight come next; food, gifts and greetings come last.
+- Code is in `compiler.py` (pool filter and S05 sort) and `cli._cands`.
+- Add any new pastor clip to `solemn.json`.
