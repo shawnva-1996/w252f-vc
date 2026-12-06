@@ -1,0 +1,85 @@
+# Paskong Pinoy SDE v2: handoff (post-event, from 6 Dec 2026, 17:20)
+
+Read `CLAUDE_RESUME_HERE.md` first for the job, processes and rules. The owner's brief artifact is "Taking the SDE to v2"
+(a private claude.ai artifact, mirrored in this file).
+
+## Starting point
+
+- **Screened master:** `~/SDE/job/out/w252f-sde-2026-12-06_post_awards_recap_170804.mp4` (also
+  `~/Desktop/SDE_FINAL_MASTER.mp4`).
+  - 4:14.7, owner-approved C2 recording (standard version), QA pass, −15.1 LUFS.
+  - **Keep it unchanged.** v2 is a new master.
+- **Target bar:** the Birthday "Biyaya Ka" teaser (`November December birthday teaser/BIRTHDAY_MUSIC_VIDEO_V2.md`):
+  - a timeline driven by measured audio;
+  - lyric lines with **measured word timing plus a karaoke highlight**;
+  - reveals on the downbeat;
+  - 1080p30 H.264/AAC.
+- The watcher is running (single writer) with Gemini re-enabled (150 s deadline). Gemini is allowed again.
+
+## Work items (in order)
+
+1. **5th performance.** Copy Sony C0348–C0371 (14:29–16:00), plus any phone clips from about 15:10–15:35. Use
+   `camera_pull_loop.sh`, newest-first batches; watch disk.
+   - Identify each performance by the dance name on the stage screen.
+   - The name mapping is PRIVATE: it goes in `~/SDE/private/teams.json` (T01–T05, `confirmed: true`) and in tags,
+     never in this repo.
+   - When all 5 performances are present, switch S04 from the neutral montage to fair team blocks with the 3D team
+     cards (`team_T0x.mov`). Card 2 lands on the Budots drop at 79.9 s.
+2. **Lyrics.**
+   - Line timing for all 29 lines is in `engine/music_maps/c2_iisang_pasko.json` (`lyrics`).
+   - Add word timing: a Gemini listen per section, snapped to `beats_s`, then a check by ear on the bridge and finale.
+   - Render as a lower third (max 2 lines, title font, gold karaoke fill). Bridge lines use soft fades only. No
+     lyrics in the final birit.
+   - Burn in at assemble time as an overlay track. ffmpeg here has no fontconfig, so render text with PIL or
+     three.js, not `drawtext`.
+3. **Colour grade** (owner to pick a look; Warm Pasko Gold is recommended).
+   - Normalise iPhone HLG (gentler tone map, saturation trim) and Sony 709 (white balance, shadow denoise).
+   - Fit per-camera match LUTs from pairs where both cameras filmed the same moment (e.g. a 15:49 performance).
+   - Apply one creative LUT, then grain and vignette. Check skin on a vectorscope.
+4. **Unused 3D assets:**
+   - closing title at 259.1 s;
+   - M03 bursts at 47.4 / 58.0 s (festive shots only);
+   - M04 spotlight for the awarding (winner must be verified by the owner);
+   - M06 wall at 243.97 s and hero group photo at 249.17 s.
+5. **AI extras** (owner to choose; free route first, quote before paid):
+   - a parol-lighting opener (three.js);
+   - candle and light B-roll under the bridge;
+   - RIFE slow-motion on the 235.6 s biggest hit (cloud);
+   - selective denoise of the darkest Sony shots (cloud).
+   - **Never generate people or events.**
+6. **Audio:** −14 LUFS for online and −16 for the projector. Add 2–3 s live-sound lifts on applause and the winner
+   reveal; no live sound under the bridge.
+7. **Before public posting:**
+   - organiser consent;
+   - minors' faces;
+   - opt-outs;
+   - music rights: Suno plan tier (free tier is non-commercial);
+   - no "W252F" branding (joint event).
+8. **Deliverables:**
+   - 16:9 v2 master;
+   - 9:16 cut of 60–90 s (frame 0 is the cover);
+   - 15 s teaser;
+   - thumbnail;
+   - credits card (names only with consent).
+9. **Archive:** camera originals to Drive (`VIDEOS/SDE_CAMERA_BACKUP`; the upload loop starts after the event) and
+   masters to OneDrive (the owner drags in `~/SDE/onedrive_out`).
+
+## Owner decisions pending
+
+- the look;
+- permission to copy the remaining Sony clips;
+- the lyric style (karaoke or calm);
+- which AI extras;
+- whether v2 will be posted online;
+- whether to purge team names from git history (commit 0418481), which needs a force-push.
+
+## Rules carried over
+
+- Pastor shots are solemn: S05 bridge only.
+- No empty-chairs shots.
+- No repeats or look-alike neighbours.
+- No bokeh or dust in transitions (clean three.js light wash only).
+- Never show some teams while others are missing.
+- No `rm` with wildcards.
+- One watcher only.
+- Disk floor 5 GB.
