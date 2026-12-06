@@ -1,0 +1,137 @@
+{
+ "source": "/Users/shawndabi/SDE/private/nde/D2_screenrec_audio.m4a",
+ "song_start_in_file_s": 3.664,
+ "bpm": 116.2,
+ "beat_grid": "music_analyze.py beats_s",
+ "removed": [
+  "chorus interruption ~182.0-198.0",
+  "garbled N420F line ~198.0-202.3",
+  "\"En! En!\" ~180.5-182.0"
+ ],
+ "segments": [
+  {
+   "name": "intro..bridge (unchanged)",
+   "src_from": 3.664,
+   "src_to": 135.14
+  },
+  {
+   "name": "W252F \u00b7 Sisiwit: call + lines + break (continuous)",
+   "src_from": 135.14,
+   "src_to": 151.696
+  },
+  {
+   "name": "Group Hope \u00b7 Kuratsa Pantomina: call + colour line",
+   "src_from": 155.318,
+   "src_to": 163.585
+  },
+  {
+   "name": "Group Hope \u00b7 Kuratsa Pantomina: fill 4 bar(s)",
+   "src_from": 147.563,
+   "src_to": 155.829
+  },
+  {
+   "name": "Group Faith \u00b7 Itik-Itik: call + colour line",
+   "src_from": 163.585,
+   "src_to": 169.784
+  },
+  {
+   "name": "Group Faith \u00b7 Itik-Itik: fill 4 bar(s)",
+   "src_from": 147.563,
+   "src_to": 155.829
+  },
+  {
+   "name": "Group Faith \u00b7 Itik-Itik: fill 1 bar(s)",
+   "src_from": 147.563,
+   "src_to": 149.629
+  },
+  {
+   "name": "Group Love \u00b7 Dayang Dayang: call + colour line",
+   "src_from": 169.273,
+   "src_to": 179.63
+  },
+  {
+   "name": "Group Love \u00b7 Dayang Dayang: fill 3 bar(s)",
+   "src_from": 147.563,
+   "src_to": 153.763
+  },
+  {
+   "name": "N420F \u00b7 Singkil (music only): fill 2 bar(s)",
+   "src_from": 147.563,
+   "src_to": 151.696
+  },
+  {
+   "name": "N420F \u00b7 Singkil (music only): \"Gintong pamaypay\u2026\" line",
+   "src_from": 202.362,
+   "src_to": 206.518
+  },
+  {
+   "name": "N420F \u00b7 Singkil (music only): fill 4 bar(s)",
+   "src_from": 147.563,
+   "src_to": 155.829
+  },
+  {
+   "name": "rap build, winner, final chorus, birit, outro (unchanged)",
+   "src_from": 207.029,
+   "src_to": 302.067
+  }
+ ],
+ "team_blocks_output_time": [
+  {
+   "team": "W252F \u00b7 Sisiwit",
+   "start_s": 131.476,
+   "end_s": 148.032,
+   "dur_s": 16.556,
+   "beats": 32,
+   "parts": [
+    "call + lines + break (continuous)"
+   ]
+  },
+  {
+   "team": "Group Hope \u00b7 Kuratsa Pantomina",
+   "start_s": 148.032,
+   "end_s": 164.565,
+   "dur_s": 16.533,
+   "beats": 32,
+   "parts": [
+    "call + colour line",
+    "fill 4 bar(s)"
+   ]
+  },
+  {
+   "team": "Group Faith \u00b7 Itik-Itik",
+   "start_s": 164.565,
+   "end_s": 181.096,
+   "dur_s": 16.531,
+   "beats": 32,
+   "parts": [
+    "call + colour line",
+    "fill 4 bar(s)",
+    "fill 1 bar(s)"
+   ]
+  },
+  {
+   "team": "Group Love \u00b7 Dayang Dayang",
+   "start_s": 181.096,
+   "end_s": 197.653,
+   "dur_s": 16.557,
+   "beats": 32,
+   "parts": [
+    "call + colour line",
+    "fill 3 bar(s)"
+   ]
+  },
+  {
+   "team": "N420F \u00b7 Singkil (music only)",
+   "start_s": 197.653,
+   "end_s": 214.208,
+   "dur_s": 16.555,
+   "beats": 32,
+   "parts": [
+    "fill 2 bar(s)",
+    "\"Gintong pamaypay\u2026\" line",
+    "fill 4 bar(s)"
+   ]
+  }
+ ],
+ "output_duration_s": 309.246
+}

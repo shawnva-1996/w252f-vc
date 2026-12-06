@@ -217,3 +217,10 @@ Official NDE soundtrack is D2, replacing NDE C2. See [D2 execution handoff](../.
   - **Chorus and final chorus** ("Iba-ibang Landas, Iisang Pamilya"): words cycle through all five team colours (one family).
   - **Intro, verses, worship:** Warm Pasko Gold (gold and white).
   - **Prayer bridge:** soft white and warm gold, calm fade, no team colours.
+
+## 7 Dec 00:05: owner decisions and step 1 done
+
+- Cards: gold M11 over each team's colour weave (approved).
+- M12 closing title kept as delivered.
+- M10 gets a WINNER label.
+- Step 1 (corrected D2 audio) is done; see `NDE_NEXT_SESSION_HANDOFF_2026-12-07.md`.
