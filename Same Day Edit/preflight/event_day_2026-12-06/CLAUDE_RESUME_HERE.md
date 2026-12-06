@@ -192,3 +192,5 @@ Target: the same technical level as the Birthday "Biyaya Ka" teaser. The owner a
 - Design suggestions.
 - Using the unused pre-rendered 3D assets: team cards `team_T01..T05.mov`, the closing title, M04 spotlight.
 - Team names are visible on the stage screen during each performance (the dance name). The name mapping is PRIVATE: it lives in ~/SDE/private/teams.json, never in this public repo.
+
+- 17:15 owner: Gemini allowed again (not urgent). Deadline restored to 150 s. The watcher was restarted to analyse the 45 clips that had been reviewed by eye. The final 17:08 master is unchanged.
