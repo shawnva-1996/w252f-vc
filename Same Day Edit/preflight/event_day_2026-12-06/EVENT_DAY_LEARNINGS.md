@@ -45,12 +45,23 @@ These are live notes from the event Mac, added as they happen. Names, keys, tags
      restarting `fskit_agent`.
    - ntfs-3g has no `-f` flag; use `-o no_detach`. FSKit mounts must sit under `/Volumes`. Test with an image made by
      `mkntfs -F -f -Q` before using the real disk, so no password is needed.
+   - **Update (13:46):** once the owner enabled macFUSE in System Settings, an `mkntfs` test image mounted read/write
+     at `/Volumes/SDETEST`. The real block device still fails:
+     - As the user, ntfs-3g refuses block devices: "Either mount the volume as root, or rebuild NTFS-3G with
+       integrated FUSE support".
+     - `/dev/rdisk8s1` fails with "Failed to read NTFS $Bitmap: Invalid argument" (raw devices need aligned I/O).
+     - Run as root with `backend=fskit`, the mount doesn't appear, probably because FSKit enablement is per user.
+     - Not solved yet. Next idea: a setuid ntfs-3g built with integrated FUSE.
    - **Paused at 13:45 at the owner's request.** The job stays on the internal disk.
    - Never reformat a shared drive that holds other people's data.
    - **Preflight fix for next time:** the day before, check the external drive's file system with
      `diskutil info <vol> | grep Personality`. If it isn't exFAT or APFS, swap the drive or reformat it in advance.
 6. **Password dialogs** time out or get cancelled easily during a live event. Batch every root step into one script
    (`mount_passport_rw.sh`) so the owner types the password only once.
+
+7. **Camera storage, halved.** `camera_pull_loop.sh` reads `seen_sources` (`local:incoming_camera:<file>`) in the job
+   manifest. It deletes local copies the job has already ingested and never re-copies them; the original stays on the
+   card. This freed 0.8 GB at 13:48.
 
 ## Files
 
