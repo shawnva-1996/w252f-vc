@@ -1,0 +1,60 @@
+# Event-day learnings: Sun 6 Dec 2026 (live SDE)
+
+These are live notes from the event Mac, added as they happen. Names, keys, tags and team labels stay in `~/SDE/private` and the job config (this repo is public).
+
+## Status at 13:45
+
+- The job is `w252f-sde-2026-12-06` at `~/SDE/job`, on the internal disk because no writable external drive was available.
+  It was initialised at 13:20 with `--exclude-from ~/SDE/ingest_test`.
+- **Single writer:** `~/SDE/sde watch --work ~/SDE/job --interval 300` has run continuously since 13:21.
+- **Consent:** recorded with `sde consent` for both local edit and Gemini analysis. The organiser name is only in `config.json`.
+- **Music:** C2 song map, full version, timing only. There is no authorised export, so the master plays natural sound.
+- **Assets and titles:** M01–M06 stage-assets all ok. The 3D titles and team cards were copied from `~/SDE/cache/titles`.
+- **Progress:** 26 media ingested, S01 and S06 rendered. Fairness alerts for teams with no footage are expected before 14:45.
+
+## Learnings
+
+1. **Gemini keys.** `gemini.env` holds one comma-separated `GEMINI_API_KEYS` variable, so a key check must split it
+   (`gemini_key_check.py`). All 7 keys answered HTTP 200.
+   - The primary model `gemini-3.7-flash` returned 503 ("high demand") repeatedly.
+   - The engine fell back to `gemini-3-flash-preview` and kept working.
+   - Expect 503s at peak and don't treat them as a blocker.
+2. **Rehearsal exclusion.** `~/SDE/ingest_test/manifest.json` was empty, so the exclusion set was empty. The first
+   Drive files were checked by `creation_time`: they were shot today (11:32 SGT).
+3. **Storage.**
+   - Ingest **copies** originals into `$J/originals`; it doesn't hardlink them. Anything in `~/SDE/incoming_camera`
+     therefore takes space twice.
+   - Phone HEVC HDR 1080p30 runs about 4.3 MB/s (a 139 s clip was 593 MB).
+   - The ZV-E10 shot about 0.76 GB in 30 min (19 clips).
+   - The engine's hard reserve is 10 GB (`doctor`) and 15 GB is preferred. The internal disk started at 17.4 GB, so
+     the job has only about 6 GB of real headroom.
+4. **ZV-E10 camera.**
+   - The card mounts as `/Volumes/Untitled` (plus a small `PMHOME`). Clips are in `PRIVATE/M4ROOT/CLIP/C####.MP4`.
+   - The card also holds old, unrelated footage, so **copy only today's clips by mtime**. Today's clips start at
+     C0312.
+   - `camera_pull_loop.sh` copies today's clips every 2 minutes while the card is mounted. It exits with a "DISK LOW"
+     alert when the internal disk drops below 11 GB.
+   - Give the camera back fast: copy, verify sizes, then `diskutil eject` both volumes so the photographer can keep
+     shooting.
+5. **External HDD.** The runbook assumed an exFAT or APFS SSD. The drive on the day was **NTFS (WD My Passport)**,
+   which macOS 26 mounts **read-only** (FSKit ntfs). We tried a free route with no restart:
+   - `brew install --cask macfuse` (5.5.0), using an osascript `SUDO_ASKPASS` dialog for the password.
+   - `brew trust --formula gromgit/fuse/ntfs-3g-mac && brew install gromgit/fuse/ntfs-3g-mac` (GPL).
+   - Tapping the System Settings toggle did nothing. `pluginkit -e use -i io.macfuse.app.fsmodule.macfuse` shows `+`,
+     but the mount still fails with `MFMount: File system extension not enabled` (fuse error 4), even after
+     restarting `fskit_agent`.
+   - ntfs-3g has no `-f` flag; use `-o no_detach`. FSKit mounts must sit under `/Volumes`. Test with an image made by
+     `mkntfs -F -f -Q` before using the real disk, so no password is needed.
+   - **Paused at 13:45 at the owner's request.** The job stays on the internal disk.
+   - Never reformat a shared drive that holds other people's data.
+   - **Preflight fix for next time:** the day before, check the external drive's file system with
+     `diskutil info <vol> | grep Personality`. If it isn't exFAT or APFS, swap the drive or reformat it in advance.
+6. **Password dialogs** time out or get cancelled easily during a live event. Batch every root step into one script
+   (`mount_passport_rw.sh`) so the owner types the password only once.
+
+## Files
+
+- `camera_pull_loop.sh`: today-only camera copy plus the disk guard.
+- `mount_passport_rw.sh`: NTFS read/write remount attempt. It falls back to a read-only mount automatically. It is
+  not working yet; see learning 5.
+- `gemini_key_check.py`: per-key HTTP check that never prints keys.
