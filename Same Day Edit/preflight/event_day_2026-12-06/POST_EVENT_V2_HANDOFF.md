@@ -83,3 +83,25 @@ Read `CLAUDE_RESUME_HERE.md` first for the job, processes and rules. The owner's
 - No `rm` with wildcards.
 - One watcher only.
 - Disk floor 5 GB.
+
+## Update 17:30: performances identified (the owner allows team names in the repo)
+
+Identified from the dance name on the stage screen. The programme order matched exactly.
+
+| Entry | Team | Dance | Footage |
+|---|---|---|---|
+| 1 | W252F (card "W2") | Sisiwit | **No footage found.** Nothing was filmed 15:04–15:35 on any device. Ask the phone shooters. |
+| 2 | Group Hope | Kuratsa Pantomina | 15:35, Drive `2293701f` (219 s) |
+| 3 | Group Faith | Itik-Itik | 15:49–15:50, Sony C0368 `5ffdccd1` and C0369 `f0c2ff45` |
+| 4 | Group Love | Dayang Dayang | 15:58, Sony C0370 `90d05404` (also the 15:59 Drive clip `c5df169c`) |
+| 5 | N420F (card "N4") | Singkil | 16:13 Sony C0371 `29f40328`, and 16:15 Drive `0bc8350e` (second angle) |
+
+- **Fairness:** until Sisiwit footage exists, no team cards go in. Keep the neutral S04 montage, or ask the owner.
+  `teams.json` T04 is now "Group Love", confirmed.
+- **Candlelight found:** Sony C0350–C0364 (14:48–15:02) hold the REAL candlelight service:
+  - candle close-ups, the room holding candles in the dark;
+  - the pastor praying over people (C0350 `c47f2bab`, C0351 `a8dc0727`, added to `solemn.json`);
+  - a singer and the keyboard player by candlelight.
+  - Use these under the S05 bridge in v2. No AI candle B-roll is needed.
+  - These clips are not Gemini-analysed (manual windows), so approve them with `section_override=S05`.
+- **Drive:** 131 media, all ingested (17:28). All 70 Sony clips from today are in the job.
