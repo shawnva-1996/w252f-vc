@@ -173,3 +173,7 @@ The watcher is stopped. Sample frames and boards are fine, but no section render
 - Target: 4:45–5:15, 105–118 BPM, solemn beat-out bridge for the prayer and candlelight, five equal 8-bar dance blocks with downbeat hits for the cards, winner not named, no fade-out.
 - **Everything timing-related waits for the new song:** the C2 song map, Muse cue times (M07 flare, card landings, closing title), lyrics (new words) and the S04 block length.
 - When the song arrives: analyse it with `tools/music_analyze.py` and `build_music_map_c2.py` (adapt to a new map), re-map sections, then render. The HOLD for Muse assets still applies.
+
+## Latest owner selection: NDE Option C Take 2
+
+See [NDE C2 Claude handoff](../../NDE_C2_CLAUDE_HANDOFF_2026-12-06.md). This is a NEW song (Suno ID aa44996f-2e2d-4733-8757-98f7d3d093eb), not SDE C2. Creative selection locked. Group Love / Dayang Dayang winner reveal by name supersedes the older 'winner not named' note. Exact dance blocks, pronunciation and drumless bridge require repair; no further spending. Preserve 22:15 HOLD for Muse M07–M12, do not render or assemble until released; no public posting. Authorized local audio file remains outstanding.
