@@ -166,3 +166,10 @@ The watcher is stopped. Sample frames and boards are fine, but no section render
   - **B. Fiesta Pop:** full frame, punchier gold, split screens, sticker team cards, kinetic lyrics on the Budots and rap.
   - **C. Memory Reel:** tilted photo prints, Film Nostalgia and grain, Georgia Italic time-stamped captions.
   - The owner is choosing. The direction will shape Muse M08–M12 styling, so tell Muse once chosen.
+
+## 22:30 owner: NEW MUSIC for the next-day edit (NDE)
+
+- The owner will commission a new Suno song via ChatGPT. Handoff: `Same Day Edit/NDE_SUNO_CHATGPT_HANDOFF_2026-12-06.md`, built from `MATERIALS_INDEX.md`.
+- Target: 4:45–5:15, 105–118 BPM, solemn beat-out bridge for the prayer and candlelight, five equal 8-bar dance blocks with downbeat hits for the cards, winner not named, no fade-out.
+- **Everything timing-related waits for the new song:** the C2 song map, Muse cue times (M07 flare, card landings, closing title), lyrics (new words) and the S04 block length.
+- When the song arrives: analyse it with `tools/music_analyze.py` and `build_music_map_c2.py` (adapt to a new map), re-map sections, then render. The HOLD for Muse assets still applies.

@@ -8,6 +8,8 @@
 
 **Muse's role:** Muse owns the creative assets; Claude owns the edit, the grade, the lyrics and the final assembly.
 
+> **Update 22:30:** the NDE will use a NEW Suno song (see `../NDE_SUNO_CHATGPT_HANDOFF_2026-12-06.md`). Style and design work can proceed, but **all cue times in this file are provisional** until the new song is locked and measured. Render timing-specific versions only after that.
+
 ## Global rules (all assets)
 
 1. **Format:** 1920×1080, 30 fps, delivered at the length stated. Overlays use either a pure black plate (the engine
