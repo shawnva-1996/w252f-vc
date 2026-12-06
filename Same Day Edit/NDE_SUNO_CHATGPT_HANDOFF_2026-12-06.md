@@ -45,9 +45,11 @@ the music beat for beat.
 8. A peaceful ending.
 
 **Rules:**
-- **Fairness:** the five dances must get **equal musical time**, and none should sound more important than another.
-- Do **not** name the winner in the lyrics. The picture reveals it.
-- **Joint event:** no lyric should brand only one group. Use "iisang pamilya / iisang samahan".
+- **Fairness:** the five dance blocks get **equal musical time**, and **every team is named and celebrated** in its own block.
+- **Celebrate the winner:** **Group Love won with Dayang Dayang.** The build-and-reveal section celebrates this win by
+  name, while still honouring all five teams as one family.
+- **Joint event:** the chorus belongs to everyone ("iisang pamilya / iisang samahan"). Team names live in the dance
+  blocks and the reveal.
 
 ## 3. Required structure (target 4:45–5:15; steady tempo; clear 4/4; 8-bar phrases)
 
@@ -58,8 +60,8 @@ the music beat for beat.
 | 3 | Chorus 1 | 0:25–0:30 | togetherness, raffle fun | **The hook (the song's title line)**: anthemic, singable |
 | 4 | Worship lift | 0:20–0:25 | praise and worship, hands raised | Gospel lift; joyful, not a party drop |
 | 5 | **Solemn bridge** | 0:35–0:45 | sermon, **pastor praying, candlelight** | **Beat out.** Piano, pads or strings, soft lead vocal, reverent lyric about light, prayer and gratitude to Jesus. No drums, no party sounds. Builds gently at the very end |
-| 6 | **Dance showcase** | 1:10–1:20 | **five equal blocks, one per dance**, in programme order: Sisiwit → Kuratsa Pantomina → Itik-Itik → Dayang Dayang → Singkil | **Five blocks of exactly 8 bars each**, each starting with a **strong downbeat hit** (a team card lands there). Mostly instrumental or a chant. The dance name may be sung or chanted once on each block's first bar. An optional, subtle regional colour per block (rondalla, bamboo percussion, kulintang), but please **verify each dance's regional origin before choosing motifs**. Same tempo throughout |
-| 7 | Build and reveal | 0:15–0:20 | awards and winner reveal | Riser to **one big hit** (the winner moment), then release |
+| 6 | **Dance showcase** | 1:10–1:20 | **five equal blocks, one per dance**, in programme order: Sisiwit → Kuratsa Pantomina → Itik-Itik → Dayang Dayang → Singkil | **Five blocks of exactly 8 bars each**, each starting with a **strong downbeat hit** (a team card lands there). Each block **opens by singing or chanting the team name and its dance** (e.g. "Group Love, Dayang Dayang!"), then rides a groove with one short line about that dance's look (see §4). An optional, subtle regional colour per block (rondalla, bamboo percussion, kulintang), but please **verify each dance's regional origin before choosing motifs**. Same tempo throughout |
+| 7 | Build and reveal | 0:15–0:20 | awards and **winner reveal: Group Love, Dayang Dayang** | Riser to **one big hit** on the winner's name, then release into a line that lifts all five teams |
 | 8 | Final chorus | 0:35–0:45 | gifts, birthday, group photo, celebration | Biggest chorus, with choir/crowd voices on the hook. **One biggest hit** for the strongest celebration shot |
 | 9 | Final birit | 0:10–0:15 | hero group photo | A soaring sustained high note (birit) over the full band |
 | 10 | Outro / resolution | 0:10–0:15 | closing title | Beat stops; gongs, chimes and piano **decay naturally**. No fade-out |
@@ -70,20 +72,55 @@ the music beat for beat.
 - No fade-out.
 - Avoid sudden key or tempo changes inside the dance showcase.
 
-## 4. Lyrics
+## 4. Lyrics: make them about THIS event
 
 - **Language:** Tagalog / Taglish, Filipino Christian Christmas.
 - **Themes:** coming together from different places and stories; Christ's love as hope; light in the candles; gratitude; one family.
-- **Bridge:** reverent, about candlelight and prayer (e.g. light, "Salamat, Hesus"). Keep it gentle.
-- **Showcase:** the five dance names (Sisiwit, Kuratsa Pantomina, Itik-Itik, Dayang Dayang, Singkil), each used once on its block's downbeat, or instrumental only.
-- **Avoid:** real artists' names or styles by name, existing song lyrics, and naming the winner.
+
+### The five teams and their dances
+
+Each must be named in its own block, in this order:
+
+| Order | Team | Dance | What we saw (use in that team's line) |
+|---|---|---|---|
+| 1 | **W252F** | **Sisiwit** | red and black costumes |
+| 2 | **Group Hope** | **Kuratsa Pantomina** | blue and white Filipiniana with butterfly sleeves, green gloves, flowers in the hair |
+| 3 | **Group Faith** | **Itik-Itik** | flowing yellow and purple skirts |
+| 4 | **Group Love** | **Dayang Dayang** | orange striped malong, pearls and head ornaments. **The winner** |
+| 5 | **N420F** | **Singkil** | golden fans, bamboo poles, green malong |
+
+"W252F" and "N420F" are hard to sing. Propose singable renderings (e.g. spelled out, "W-two-five-two-F", or chanted by a
+group) and keep them clear.
+
+### Details from the day to weave into the verses and chorus
+
+All of these are visible in our footage:
+
+- **The journey in:** the Suntec City Christmas arch and tree, the giant LED wall, the escalators going up, and room 606 waiting.
+- **The welcome:** the "Paskong Pinoy Remix" backdrop with parol stars and woven banig-style patterns, the
+  registration table, and gifts wrapped in green and red.
+- **Faith:** the worship band (guitars, keyboard), hands raised and clapping, and the pastor praying over the people.
+- **The bridge:** **candles glowing in the dark room**, everyone holding a light, and a song sung by candlelight.
+- **The fun:** the "Raffle Draw" screen, and hosts in red and blue Filipiniana.
+- **The finale:** winners holding bouquets and gifts, gold fans raised, everyone squeezing into **one big group photo**.
+- **The date and place:** 6 December 2026, Singapore, far from home but together.
+
+### The bridge stays reverent
+
+The bridge is about candlelight, prayer and "Salamat, Hesus". No team names there, and no party words.
+
+### Avoid
+
+- real artists' names or styles by name;
+- existing song lyrics;
+- inventing details that aren't in the list above.
 
 ## 5. What we need back from you
 
 1. **2–3 Suno style prompts** (genre, instruments, vocals, mood; within Suno's style-field limits), each aiming at the
    structure above.
 2. **Full lyrics with Suno section tags** ([Intro], [Verse], [Chorus], [Bridge], [Instrumental Break], [Chant],
-   [Build], [Final Chorus], [Outro] …), including the five dance-name lines.
+   [Build], [Final Chorus], [Outro] …), including the five team-and-dance lines, the winner celebration and the event details above.
 3. A **section timing sheet** (target start/end for each section).
 4. Suno guidance:
    - how many takes to generate;
