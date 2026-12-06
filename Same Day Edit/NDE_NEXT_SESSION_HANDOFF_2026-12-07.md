@@ -86,3 +86,12 @@ Personal viewing only. **No spending.** Preserve the screened SDE and all earlie
 - Never drive the Chrome that runs VizPresenter.
 - **Archive:** 69 of 70 Sony originals are verified on Drive. C0386 is blocked by a 15 GiB quota (the rclone
   `sde-gdrive` account is full). **Do NOT delete from the camera or the Mac** until the owner resolves C0386.
+
+## 7 Dec 01:20: steps 2–4 done (draft, awaiting owner)
+
+- Owner approved the D2 song/corrected audio.
+- **Timeline + renderer:** `engine/tools/nde_d2.py` (run with `~/SDE/venv/bin/python`; `edl` prints the timeline, `render [--from --to] --out`). EDL copy: `engine/music_maps/nde_d2_edl_v1.json`. Work folder `~/SDE/nde_job` (live SDE job read-only). Muse assets in `~/SDE/nde_assets/muse`.
+- **Test:** `~/Desktop/NDE_TEST_showcase_v1.mp4` (+ `_720p`), W252F + Hope, 33.1 s. Awaiting owner OK.
+- **Master draft:** `~/Desktop/NDE_D2_MASTER_v2.mp4`, 309.23 s, 9277 frames, 1080p30 H.264/AAC, −16.0 LUFS, peak −4.0 dBFS, no black/silence except the natural end (dark parol + gong decay). Blocks 497/496/496/497/496 frames (32 beats each).
+- **Open items for the owner:** (1) no clip clearly shows the Group Love winner being announced: winner = M10 + WINNER over G10, then Love's own dance footage, then the 16:49 all-performers stage photo (`0d69b757`); (2) ear-check output ~170.6 s: Faith's 3rd bar and Love's call share one source beat (cut list), so a "Da-" fragment may be audible; (3) stacked lyrics sometimes cross faces (frontier standard item 6 not yet enforced); (4) G09 gongs unused; (5) full owner playback.
+- Disk: ~2.2 GB free (below the 5 GB floor). Deleted only regenerable files: `job/out/bed.wav`, `nat.wav`, `video_only.mp4` (assemble intermediates of the preserved 21:41 draft) and my unshown NDE master v1.
