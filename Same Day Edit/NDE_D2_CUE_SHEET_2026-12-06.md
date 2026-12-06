@@ -121,6 +121,16 @@ vocals.**
 The cut list moves every time after 135.0. **Muse waits for the final cut list before rendering timing-specific
 versions.**
 
+## 6b. Owner decisions (23:10)
+
+- **N420F: music only.**
+  - The garbled 198.0–202.3 line is removed.
+  - The block is the "En! En!" call (if clean) or instrumental bars, plus 202.3–206.8 "Gintong pamaypay…", plus fill.
+  - The M11 card and the green stacked lyric carry "N420F · Singkil".
+- **Bridge: keep the drums as generated.** Visuals stay calm (no festive graphics; calm fade lyrics), and no Demucs.
+- **AI supplementary video:** see `preflight/MUSE_NDE_AI_VIDEO_HANDOFF_2026-12-06.md` (G01–G12; no people; no spend
+  without OK).
+
 ## 7. Blockers and owner decisions
 
 1. **N420F call:** pick fix (a), (b) or (c).
