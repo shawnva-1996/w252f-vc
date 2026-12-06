@@ -63,7 +63,7 @@ Brightness range over the full 10 s (was 16–35 in the fading raws) and final l
 | P03 Spectacle | 4.1 | 5.49 | PASS — gold stars along all edges, deep blue centre | PASS |
 | W01 Spectacle | 2.9 | 3.46 | PASS with strong scrim — crystals dimmed behind the text | PASS |
 | W02 Spectacle | 5.0 | 3.64 | PASS — parols + lantern row, dark teal centre | PASS |
-| W03 Spectacle | 7.1 | 2.27 | PASS — star lower-left, candles along bottom | PASS |
+| W03 Spectacle | 7.1 → **6.3 (fixed cut)** | 2.27 → **1.37 (fixed cut)** | PASS — star lower-left, candles along bottom | PASS — see "W03 lyrics incident" below; fixed cut re-tested PASS |
 
 What is left is gentle shimmer (lights twinkling), not a fade: no file's brightness trends up or down across its 10 s. Lyric test method as before — real longest two-line slide per song, white 65 px bold (DejaVu Sans Bold) at y=90 with the theme's text shadow, composited and viewed. P01 Spectacle's first words sit over the left-edge parol and P02 Spectacle's line ends run over the tree's dark upper foliage; both stay readable.
 
@@ -72,6 +72,28 @@ What is left is gentle shimmer (lights twinkling), not a fade: no file's brightn
 - **Drive:** the six calm no-fade files replaced the v3 files in place (same file IDs); the six spectacle files are new files in the same folder. Folder listing verified 09:20 SGT — all 12 present, sizes byte-identical to the local finals. Folder: https://drive.google.com/drive/folders/1t_XjOe3OmWBEZZZT7KStpylTX_j630aL
 - **VizPresenter:** all 12 uploaded via the MCP (`get_upload_link` → PUT → `add_background`) and verified with `list_backgrounds` — 22 backgrounds in the Media bin, the 12 new ones named "Dec6 … (Calm)" / "Dec6 … (Spectacle)". The MCP has no tool that attaches a background to a song; the operator picks one per song in the playlist app.
 - **Note:** P03 Spectacle is 13.1 MB, over the 10 MB frontier cap (dense gold stars compress poorly). It uploaded fine and plays within VizPresenter's limits.
+
+## W03 lyrics incident + fix + More Candles — 6 Dec 2026, ~09:38–10:00 SGT
+
+### What Shawn reported
+
+"The other animations you animated have lyrics. There should be none." He also likes the new W03 and wants even more candles.
+
+### What was actually wrong
+
+A full-timeline text sweep of all 13 finals — frames at t=0.5, 1, 2, 3, 4, 5, 6, 7, 8, 9, 9.5 s, viewed as contact sheets (tesseract is not installed on this machine, so the check was by eye; the hallucinated text is a distinct multi-line block, clearly visible at thumbnail size) — found exactly **one** file with baked-in text: **W03 Spectacle**. The generator had hallucinated gibberish "lyrics" into the scene: seven lines of fake Silent-Night-ish text with the word "Christmas" repeated ("Anth lehame. beth beth releheth Christmas / lo lehame. rave your let les vei dssren / …"), centred upper-middle (x≈620–1410, y≈280–560 in 1920×1080) — exactly where the real lyrics go. The text fades in between t=6.0 s (clean frame) and t=6.5 s (faint text) in the raw and stays visible through the end. **The other 12 finals are clean at all 11 timestamps.** The earlier lyric test used only the t=5 s frame, which is why this was missed — that is the process failure, not a rendering one.
+
+### The fix (W03 Spectacle)
+
+Re-cut from the raw's clean window only: trim t=0–6.0 s, slowed 0.6x to 10 s, standard top-20% scrim, 0.5 s near-identical loop join. Re-verified: 1920×1080, 30 fps, 10.000 s, H.264 yuv420p CRF 17, no audio, brightness range 6.3, loop seam 1.37, **clean at all 11 timestamps**, lyric test PASS with the real W03 slide. The file replaced the bad cut **in place on Drive** (same file ID `16ULEv0JOtyYFsRHkWqtNh1gLABHmMSmt`, 5,992,040 bytes, verified by folder listing) and was added to VizPresenter as **"Dec6 W03 Silent Night (Spectacle, Fixed — No Lyrics)" (m-nczkjdu0)**. The old Media bin entry **"Dec6 W03 Silent Night (Spectacle)" (m-zmmqjmr) still exists** — the MCP has no delete tool — and must NOT be picked by the operator.
+
+### W03 More Candles (new file)
+
+New generation per Shawn's request: the whole bottom filled with dense rows of red and gold pillar candles plus two tall candelabras at the edges; star lower-left, dark calm centre, locked-off camera. The raw came back 1280×720 at 24 fps and was upscaled to 1920×1080 at 30 fps in the finish pass. Verified: 10.000 s, H.264, no audio, brightness range 3.0, loop seam 1.55, **clean at all 11 timestamps**, lyric test PASS. Drive: new file `1CogSWxE4nJMI9pub1rIjMqw0hi5jJqtC` (6,247,972 bytes). VizPresenter: **"Dec6 W03 Silent Night (Spectacle, More Candles)" (m-kdziobk4)**. Media bin now holds 25 backgrounds; the set is 13 files.
+
+### Rule change from this incident
+
+**Text QC must sample the full timeline — 11 timestamps per file (t=0.5, 1, 2, 3, 4, 5, 6, 7, 8, 9, 9.5) — never a single mid-frame.** AI generators can hallucinate text late in a clip that a t=5 check will never see.
 
 ## Open items
 

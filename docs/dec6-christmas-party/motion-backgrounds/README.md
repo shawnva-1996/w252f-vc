@@ -1,10 +1,10 @@
 # Christmas in His Light — Motion Backgrounds
 
-Twelve animated backgrounds for the W252F Christmas party, Sun 6 Dec 2026, Suntec Room 606A&B (first song ~1:35pm). Praise and worship set, playlist `pl-nnf2vog9` ("6 Dec Christmas Party · Order of Service"). Two versions of each song: **Calm** (the original v3 set, re-cut with the fade removed) and **Spectacle** (same scenes, more lights and decorations).
+Thirteen animated backgrounds for the W252F Christmas party, Sun 6 Dec 2026, Suntec Room 606A&B (first song ~1:35pm). Praise and worship set, playlist `pl-nnf2vog9` ("6 Dec Christmas Party · Order of Service"). Two versions of each song: **Calm** (the original v3 set, re-cut with the fade removed) and **Spectacle** (same scenes, more lights and decorations) — plus a fixed W03 Spectacle (see below) and a new W03 "More Candles" variant.
 
 **Drive folder:** https://drive.google.com/drive/folders/1t_XjOe3OmWBEZZZT7KStpylTX_j630aL
 
-**VizPresenter:** all twelve are already in the Media bin (names below). The operator picks one per song in the playlist; the MCP has no tool that attaches a background to a song, so that last step is done in the app.
+**VizPresenter:** all thirteen are already in the Media bin (names below). The operator picks one per song in the playlist; the MCP has no tool that attaches a background to a song, so that last step is done in the app.
 
 ## Song assignments
 
@@ -28,7 +28,17 @@ Twelve animated backgrounds for the W252F Christmas party, Sun 6 Dec 2026, Sunte
 | P03 | Sumigaw Sa Galak (E) | ch-sumigaw-sa-galak | P03_Shout_of_Glory_Spectacle.mp4 | 10 s | 13.1 MB | https://drive.google.com/file/d/1AJgYA4tNCC9OB1YDwBWzEq99pNt0wqz9/view | Dec6 P03 Sumigaw Sa Galak (Spectacle) — m-ky1nvndm |
 | W01 | Goodness of God | sot-035 | W01_Heavens_Goodness_Spectacle.mp4 | 10 s | 9.2 MB | https://drive.google.com/file/d/1dLk1RC-iMoFNGgdfUU1osTN2MoH_p8j4/view | Dec6 W01 Goodness of God (Spectacle) — m-jsupeikj |
 | W02 | Kabutihan ng Diyos (G) | mine-zhbazloi34h | W02_Liwanag_ng_Kabutihan_Spectacle.mp4 | 10 s | 8.3 MB | https://drive.google.com/file/d/1Qqyf_skfHZAceCFpQwB9_MB9e59ZjaUM/view | Dec6 W02 Kabutihan ng Diyos (Spectacle) — m-wx8ubfvw |
-| W03 | Silent Night (C) | mine-wmilk0s3l8n | W03_Bethlehems_Silent_Night_Spectacle.mp4 | 10 s | 8.0 MB | https://drive.google.com/file/d/16ULEv0JOtyYFsRHkWqtNh1gLABHmMSmt/view | Dec6 W03 Silent Night (Spectacle) — m-zmmqjmr |
+| W03 | Silent Night (C) | mine-wmilk0s3l8n | W03_Bethlehems_Silent_Night_Spectacle.mp4 | 10 s | 5.7 MB | https://drive.google.com/file/d/16ULEv0JOtyYFsRHkWqtNh1gLABHmMSmt/view | Dec6 W03 Silent Night (Spectacle, Fixed — No Lyrics) — m-nczkjdu0 |
+
+> **W03 Spectacle was replaced (6 Dec ~10:00).** The first Spectacle cut had AI-hallucinated gibberish "lyrics" baked in — fake Silent-Night-ish text fading in at t≈6 s and visible through the last ~3.5 s. The file on Drive (same ID, same name) is now a re-cut from the raw's clean first 6 seconds, slowed to 10 s, verified text-free at 11 timestamps across the full timeline. The old Media bin entry **Dec6 W03 Silent Night (Spectacle) — m-zmmqjmr — must NOT be used**; it cannot be deleted from the bin, so pick the **Fixed — No Lyrics** entry instead.
+
+### W03 extra variant
+
+| Code | Song | VizPresenter song ID | File | Duration | Size | Drive link | Media bin |
+|------|------|----------------------|------|----------|------|------------|-----------|
+| W03 | Silent Night (C) | mine-wmilk0s3l8n | W03_Bethlehems_Silent_Night_Spectacle_More_Candles.mp4 | 10 s | 6.0 MB | https://drive.google.com/file/d/1CogSWxE4nJMI9pub1rIjMqw0hi5jJqtC/view | Dec6 W03 Silent Night (Spectacle, More Candles) — m-kdziobk4 |
+
+Shawn asked for the new W03 with even more candles: dense rows of red and gold pillar candles fill the whole bottom, with two tall candelabras at the edges. Star lower-left, dark calm centre, no camera movement, no text anywhere (verified at 11 timestamps).
 
 The 7th set song (Jesus Is The Answer, altar call) gets no background.
 
@@ -38,7 +48,7 @@ The 7th set song (Jesus Is The Answer, altar call) gets no background.
 - **No fade in or out.** The generated clips fade in from dark and dim again at the end; the re-cut keeps only each clip's steady middle (slowed), and the three clips with no steady part are a single still frame. The loop join is a 0.5 s crossfade between near-identical frames, so nothing visibly fades when the file loops.
 - Top 20% lyric zone: a black gradient scrim is baked into the top of each video (alpha 150 at y=0 fading to 0 at y=280), so white lyrics stay readable even on the brighter frames. W01 Spectacle carries a stronger scrim (alpha 210 at y=0 fading to 0 at y=500) because its crystal curtain fills the top half.
 - Lyrics are **never** baked into the video; they come from VizPresenter
-- No text, watermarks, people, faces or statues in any frame
+- No text, watermarks, people, faces or statues in any frame — **verified at 11 timestamps across each file's full 10 s** (t=0.5, 1, 2, 3, 4, 5, 6, 7, 8, 9, 9.5). A single mid-frame check is not enough: the first W03 Spectacle cut passed its t=5 check and still carried hallucinated text from t≈6 s onward.
 - All files are under the 10 MB frontier cap **except P03 Spectacle (13.1 MB)** — its dense gold stars compress poorly. VizPresenter accepts it (2 GB upload limit); the cap is a guideline, not a blocker.
 
 ## Design rules applied
@@ -54,7 +64,7 @@ Three files are stills (a single frozen frame, 10 s): P02 Calm, P01 Spectacle, P
 
 ## How to use (VizPresenter)
 
-1. The twelve videos are already in the Media bin (names in the tables above).
+1. The thirteen videos are already in the Media bin (names in the tables above).
 2. In the playlist `pl-nnf2vog9`, set each song's media background to its Calm or Spectacle version — pick one per song, or alternate by verse if the operator prefers.
 3. Leave the background brightness filter at its 72% default; raise it only if the room is very bright.
 4. Loop mode on for each background; the join is baked in, so no ping-pong setting is needed.
@@ -62,4 +72,4 @@ Three files are stills (a single frozen frame, 10 s): P02 Calm, P01 Spectacle, P
 
 ## QC
 
-Full verification record: [QC_REPORT.md](QC_REPORT.md). In short: all twelve frames were checked by eye, lyric readability was tested with the real longest two-line slides at 65 px bold, brightness over each 10 s file is now flat (range 0.0-7.1/255, was 16-35 in the fading raws), and the loop seams measure 0.08-5.49/255. Two earlier versions were superseded: v1 (too active) and v2 (a religious statue slipped into W02; P02 was still a full-frame busy tree). The v3 files as first delivered also faded in and out; the versions on Drive and in VizPresenter now are the no-fade re-cut.
+Full verification record: [QC_REPORT.md](QC_REPORT.md). In short: all thirteen files were checked by eye at 11 timestamps each across the full 10 s, lyric readability was tested with the real longest two-line slides at 65 px bold, brightness over each 10 s file is now flat (range 0.0-7.1/255, was 16-35 in the fading raws), and the loop seams measure 0.08-5.49/255. Two earlier versions were superseded: v1 (too active) and v2 (a religious statue slipped into W02; P02 was still a full-frame busy tree). The v3 files as first delivered also faded in and out; the versions on Drive and in VizPresenter now are the no-fade re-cut. The first W03 Spectacle cut was superseded a second time (~10:00, same Drive ID) after AI-hallucinated gibberish text was found in its last ~3.5 s; the replacement is verified text-free at all 11 timestamps.
