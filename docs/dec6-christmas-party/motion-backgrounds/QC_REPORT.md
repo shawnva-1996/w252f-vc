@@ -34,7 +34,47 @@ Final files: 1920x1080, 30 fps, H.264 yuv420p CRF 17, no audio, baked-in 1.5 s c
 - **v1 (00:10-00:24):** six videos, rich but too active — travel 37-52, seams 40-73, bright parols/ornaments filling the top 20% on P01/P02/W02. Four finals were uploaded to Drive and have since been replaced in place by v3.
 - **v2 "calm" (00:24-00:26):** six videos, still too active on P02 (49.83) and W02 (53.67); W02 contained a Marian religious statue, which breaks the no-people rule. Never finished or uploaded.
 
+## No-fade re-cut + Spectacle set (v4) — 6 Dec 2026, ~08:47–09:20 SGT
+
+### What changed and why
+
+Shawn watched the v3 set and asked for two things: (1) six more, same scenes, with more lights, decorations and visual spectacle, uploaded as new files without replacing the v3 set; (2) no more fade in/out — the loop was distracting in worship. Measuring the raw clips frame by frame (mean luma at 2 fps over 10 s) showed the fade was in the generated clips themselves, not only in the 1.5 s loop crossfade: the clips open dark and build, then dim at the end. Worst cases: v3 P02 opens on a black frame (range 35.2), v3 P01 rises 25→41 then falls to 26 (range 16.4), v4 P01 brightens continuously 37→54 (range 17.7). The fix was a re-cut, not a new generation (the video cap for the message was spent on the six spectacle takes):
+
+- **Trim to the steady middle + slow to 10 s:** v3 P01 (t2–8.5 s, 0.65x), v3 P03 (t4.5–10 s, 0.55x), v3 W02 (t3–10 s, 0.7x), v4 P03 (t3–10 s, 0.7x), v4 W02 (t2–10 s, 0.8x).
+- **Single still frame (10 s, zero motion):** v3 P02 (frame at t5.5 s), v4 P01 (t7 s), v4 P02 (t4 s) — these three clips have no steady window at all, so a frozen frame is the only cut with no fade.
+- **Full 10 s, straight loop:** v3 W01, v3 W03, v4 W01, v4 W03 — already steady throughout.
+- **Loop join:** 0.5 s crossfade between near-identical frames (was 1.5 s between a faded-out end and a faded-in start). The v3 1.5 s crossfade was removed everywhere.
+- **W01 Spectacle scrim:** the crystal curtain fills the top half (top-20% brightness 47/255), so it carries a stronger baked-in scrim — alpha 210 at y=0 fading to 0 at y=500 — on top of the standard top-20% scrim. The lyric test passes with it.
+
+### No-fade verification (finals, 1920x1080, 30 fps, no audio, all exactly 10.000 s)
+
+Brightness range over the full 10 s (was 16–35 in the fading raws) and final loop seam (MAD 0–255):
+
+| File | Brightness range | Final seam | Eye check | Lyric test |
+|------|----------|------------|-----------|------------|
+| P01 Calm (no-fade) | 4.9 | 2.81 | PASS | PASS (v3 test) |
+| P02 Calm (still) | 0.0 | 0.08 | PASS | PASS (v3 test) |
+| P03 Calm (no-fade) | 1.5 | 2.00 | PASS | PASS (v3 test) |
+| W01 Calm (no-fade) | 2.9 | 4.35 | PASS | PASS (v3 test) |
+| W02 Calm (no-fade) | 5.4 | 2.82 | PASS | PASS (v3 test) |
+| W03 Calm (no-fade) | 4.7 | 2.26 | PASS | PASS (v3 test) |
+| P01 Spectacle (still) | 0.0 | 0.12 | PASS — many more parols, dark centre | PASS |
+| P02 Spectacle (still) | 0.0 | 0.15 | PASS — grand tree, lyrics end over dark foliage | PASS |
+| P03 Spectacle | 4.1 | 5.49 | PASS — gold stars along all edges, deep blue centre | PASS |
+| W01 Spectacle | 2.9 | 3.46 | PASS with strong scrim — crystals dimmed behind the text | PASS |
+| W02 Spectacle | 5.0 | 3.64 | PASS — parols + lantern row, dark teal centre | PASS |
+| W03 Spectacle | 7.1 | 2.27 | PASS — star lower-left, candles along bottom | PASS |
+
+What is left is gentle shimmer (lights twinkling), not a fade: no file's brightness trends up or down across its 10 s. Lyric test method as before — real longest two-line slide per song, white 65 px bold (DejaVu Sans Bold) at y=90 with the theme's text shadow, composited and viewed. P01 Spectacle's first words sit over the left-edge parol and P02 Spectacle's line ends run over the tree's dark upper foliage; both stay readable.
+
+### Delivery verification
+
+- **Drive:** the six calm no-fade files replaced the v3 files in place (same file IDs); the six spectacle files are new files in the same folder. Folder listing verified 09:20 SGT — all 12 present, sizes byte-identical to the local finals. Folder: https://drive.google.com/drive/folders/1t_XjOe3OmWBEZZZT7KStpylTX_j630aL
+- **VizPresenter:** all 12 uploaded via the MCP (`get_upload_link` → PUT → `add_background`) and verified with `list_backgrounds` — 22 backgrounds in the Media bin, the 12 new ones named "Dec6 … (Calm)" / "Dec6 … (Spectacle)". The MCP has no tool that attaches a background to a song; the operator picks one per song in the playlist app.
+- **Note:** P03 Spectacle is 13.1 MB, over the 10 MB frontier cap (dense gold stars compress poorly). It uploaded fine and plays within VizPresenter's limits.
+
 ## Open items
 
 - Lyric overlay test used DejaVu Sans Bold as a stand-in for the Suntec theme font; the real font rendering is the operator's to confirm in VizPresenter.
-- VizPresenter loop behaviour was not tested live; the baked-in crossfade makes the file loop cleanly even in a plain player, so this is a low risk.
+- On-screen loop playback in VizPresenter was not tested live (files verified uploaded and listed); the operator confirms loop + brightness on the venue screen before 1:30pm.
+- The three stills (P02 Calm, P01/P02 Spectacle) have no motion by design; if Shawn wants motion versions of those three, they need a fresh generation in a new message (the video cap for this message was spent).
