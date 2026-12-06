@@ -149,3 +149,7 @@ Identified from the dance name on the stage screen. The programme order matched 
 - **Lyric style samples:** made with `lyrics/make_samples.py` (PIL text over real footage plus the song; Poppins ExtraBold). They are on the brief page. The owner is choosing 1 karaoke, 2 calm, or 3 word-pop.
 
 - 21:55: **card text confirmed:** W252F · Sisiwit, Group Hope · Kuratsa Pantomina, Group Faith · Itik-Itik, Group Love · Dayang Dayang, N420F · Singkil. It is stored as `card_text` in private `teams.json`. M11 can be re-rendered.
+
+- 22:00: visual samples were made for the owner.
+  - `looks/make_looks.py` renders 3 real frames (iPhone HDR via the engine's hdr_filter, Sony stage, Sony candlelight), ungraded and in Warm Pasko Gold, Clean Natural and Film Nostalgia. It includes a per-camera normalisation step (iPhone saturation trim; Sony light denoise and cooler balance). These filter values are the starting point for the v2 grade.
+  - Lyric style stills were also made. Both are on the brief page.
