@@ -116,3 +116,12 @@ Identified from the dance name on the stage screen. The programme order matched 
 
 - **v2 is for personal viewing only and will NOT be posted publicly.** Consent and music-rights steps are no longer blockers (apply only if it ever goes public). Audio target is −16 LUFS (projector and personal playback).
 - **Deliverable: one 16:9 v2 master only.** No 9:16 vertical, teaser or thumbnail.
+
+## Archive (21:27, owner request)
+
+- Today's 70 Sony originals (13.02 GB, list in `~/SDE/.archive_list.txt`) are uploading from the card to Drive `VIDEOS/SDE_CAMERA_BACKUP/Sony_ZV-E10_originals_2026-12-06` (rclone sde-gdrive, 3 transfers, md5 verified by rclone; log `~/SDE/archive_upload.log`). The rate is about 0.28 MB/s (~13 h on this network).
+- **Delete ONLY after `rclone check --one-way` passes:**
+  - from the card, only today's 70 clips (266 older files stay; never format);
+  - from the Mac, the camera copies in `job/originals` and `incoming_camera`.
+- The earlier 6 Mbps working-copy uploader was stopped. Its `V1_*_6Mbps` files on Drive are redundant.
+- No credits card in v2 (owner); the edit ends on the closing 3D title.
