@@ -141,3 +141,5 @@ Whenever the pastor is on screen, the music must be solemn and soft.
    on the new code.
 
 - 16:30: S01 is fixed as the Suntec entrance photo, the fast-forward windows @0.50-4.50 and @9.50-13.17, then M01. Photo `90b67a99` (empty chairs) is rejected under BOTH window ids (@0.00-0.00 and @0.00-3.00): **window ids can change after re-analysis, so check `sde compile` output after every reject.** `avail()` now uses the same per-media cap as `_ok_to_use`.
+
+- 16:35 owner: the bokeh transition "looks like dirt on the screen". It is replaced by a CLEAN three.js light wash and streak with no particles (`transition3d/light_sweep.html`). Overlays carry `look: wash2` so sections re-render when the asset changes. **Never use bokeh or dust particles in transitions.** Owner also said: no `rm` with wildcards; overwrite or use new filenames.

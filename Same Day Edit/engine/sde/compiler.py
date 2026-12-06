@@ -525,7 +525,7 @@ def compile_edl(manifest, cands, policy, mode='post_awards_recap', teams=None, l
             continue
         # transitions & effects (no time added): M02 parol wipe at each section start, M03 bursts on game peaks
         if cursor > 0:
-            overlays.append({'asset': 'M02', 'at': 0})
+            overlays.append({'asset': 'M02', 'at': 0, 'look': 'wash2'})  # 'look' bumps the section hash when the asset is re-rendered
         # owner 16:10: variety, not hard cuts only - three.js light sweep (M02/M02b) on every 3rd cut, never on solemn shots
         fpos, ncut = 0, 0
         for k, it in enumerate(items[:-1]):
@@ -537,7 +537,7 @@ def compile_edl(manifest, cands, policy, mode='post_awards_recap', teams=None, l
                 continue  # keep the calm worship stretch clean
             ncut += 1
             if ncut % 3 == 0 and fpos > 12:
-                overlays.append({'asset': ['M02b', 'M02'][(ncut // 3) % 2], 'at': max(0, fpos - 6)})
+                overlays.append({'asset': ['M02b', 'M02'][(ncut // 3) % 2], 'at': max(0, fpos - 6), 'look': 'wash2'})
         if s == 'S03' and song and lay.get('S03', {}).get('burst_at_s'):
             # music-led: bursts on the measured refrain accents; a shortened S03 keeps the END of its music span
             sec_m = song['sections']['S03']
