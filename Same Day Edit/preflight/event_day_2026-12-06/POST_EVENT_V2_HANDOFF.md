@@ -156,3 +156,7 @@ Identified from the dance name on the stage screen. The programme order matched 
 
 - 22:10: **v2 draft 1 is done:** `~/Desktop/SDE_V2_DRAFT1.mp4` (`out/..._214110.mp4`), 4:16.3, all 5 teams, song, QA pass, −15.3 LUFS. The team cards still show the OLD text until M11. Not graded, no lyrics yet.
 - Kinetic lyric samples 4–6 (Scattered Collage, Beat Bounce, Stacked Type Wall) were made with `lyrics/make_kinetic.py`. Kinetic styles are for Budots/rap only; the bridge stays a calm fade. A 3D fly-through lyric would need Muse (three.js). The owner is choosing among 1–6, or a mix.
+
+## HOLD (22:15, owner): NO render or assemble of v2 until Muse delivers the AI and 3D animations (M07–M12).
+
+The watcher is stopped. Sample frames and boards are fine, but no section renders or master assembly. When Muse delivers: stage the assets, compile, render, assemble, QA, then owner playback.
