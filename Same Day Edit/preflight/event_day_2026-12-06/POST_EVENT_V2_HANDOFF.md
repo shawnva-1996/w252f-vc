@@ -153,3 +153,6 @@ Identified from the dance name on the stage screen. The programme order matched 
 - 22:00: visual samples were made for the owner.
   - `looks/make_looks.py` renders 3 real frames (iPhone HDR via the engine's hdr_filter, Sony stage, Sony candlelight), ungraded and in Warm Pasko Gold, Clean Natural and Film Nostalgia. It includes a per-camera normalisation step (iPhone saturation trim; Sony light denoise and cooler balance). These filter values are the starting point for the v2 grade.
   - Lyric style stills were also made. Both are on the brief page.
+
+- 22:10: **v2 draft 1 is done:** `~/Desktop/SDE_V2_DRAFT1.mp4` (`out/..._214110.mp4`), 4:16.3, all 5 teams, song, QA pass, −15.3 LUFS. The team cards still show the OLD text until M11. Not graded, no lyrics yet.
+- Kinetic lyric samples 4–6 (Scattered Collage, Beat Bounce, Stacked Type Wall) were made with `lyrics/make_kinetic.py`. Kinetic styles are for Budots/rap only; the bridge stays a calm fade. A 3D fly-through lyric would need Muse (three.js). The owner is choosing among 1–6, or a mix.
