@@ -154,3 +154,47 @@ Whenever the pastor is on screen, the music must be solemn and soft.
 - The camera loop no longer exits on low disk; it pauses copying and keeps deleting ingested copies.
 - Long Sony clips often hit the Gemini 150 s deadline and fall back to manual windows (never auto-selected). If S04 or S06 stay thin, review contact sheets.
 - At 16:58 the timeline was valid at 3:04 (S06 41 s).
+
+## EVENT OUTCOME (17:10). The live SDE is complete.
+
+- **Final master:** `~/SDE/job/out/w252f-sde-2026-12-06_post_awards_recap_170804.mp4`, also at
+  `~/Desktop/SDE_FINAL_MASTER.mp4`.
+  - 4:14.7 (C2 standard version 4:16 is effectively full); QA passed; −15.1 LUFS; owner-approved C2 recording.
+- **Alternative:** `~/Desktop/SDE_MASTER_LATEST.mp4`, 2:38, song, no performances.
+- **Late footage (after 15:05) was reviewed by Claude from contact sheets**, not Gemini (the owner said to stop
+  Gemini when it takes over 1 min).
+  - Approvals are in `job/review/claude_late_review.csv`.
+  - S04 has 3 shots each from 4 performances:
+    - A: blue and white dresses, 15:35
+    - B: Itik-Itik, yellow and purple, 15:49–15:50
+    - C: Dayang Dayang, orange malong, 15:58
+    - D: Singkil, gold fans, 16:13
+  - S06 has winners, gifts, flowers, crowd and celebration.
+  - **The 5th performance was not found.** It is probably on the Sony clips C0348–C0371 (14:29–16:00), which were
+    never copied.
+- **The event ran ~45–60 min behind the order of service.** Clock rules must use content, not the printed schedule.
+- **Manual (unanalysed) windows have no category, so they get no section.** They need a director `section_override`
+  to be used at all.
+- **ffmpeg here has no fontconfig**, so `drawtext` fails silently. Label contact sheets with PIL, or by grid
+  position.
+- **Lessons:**
+  - The venue Wi-Fi (0.2 MB/s) nearly sank the day. Bring a 5G hotspot.
+  - Copy cameras early and often.
+  - Disk (16 GB Mac) was the constant constraint: keep masters to the latest 2, and prune superseded section
+    versions.
+  - One watcher restart is needed per engine change.
+
+## NEXT: post-event improvement (owner, 17:12)
+
+Target: the same technical level as the Birthday "Biyaya Ka" teaser. The owner asked for:
+
+- Lyrics on screen.
+- Design suggestions.
+- Using the unused pre-rendered 3D assets: team cards `team_T01..T05.mov`, the closing title, M04 spotlight.
+- Team names are visible on the stage screen during each performance (the dance name). Owner's list, from
+  14:00 chat:
+  - W252F – Sisiwit
+  - Group Hope – Kuratsa Pantomina
+  - Group Love – Dayang Dayang
+  - Group Faith – Itik Itik
+  - N420F – Singkil

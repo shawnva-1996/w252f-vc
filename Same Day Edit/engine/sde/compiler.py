@@ -24,9 +24,9 @@ SECTIONS = ['S01', 'S02', 'S03', 'S04', 'S05', 'S06']
 NAMES = {'S01': 'Magical opening', 'S02': 'Arrivals', 'S03': 'Games', 'S04': 'Performances',
          'S05': 'Heartwarming moments', 'S06': 'Grand finale'}
 CAT_SECTION = {'decor_venue': {'S01': 5, 'S06': 2.5}, 'arrivals_greetings': {'S02': 5, 'S05': 3.5, 'S06': 3},
-               'games': {'S03': 5}, 'performance': {'S04': 5}, 'audience_reaction': {'S03': 4.2, 'S04': 4.2, 'S02': 3.5},
+               'games': {'S03': 5, 'S06': 3.2}, 'performance': {'S04': 5}, 'audience_reaction': {'S03': 4.2, 'S04': 4.2, 'S02': 3.5, 'S06': 3.4},
                'food_fellowship': {'S05': 5, 'S02': 3.5}, 'gifts_birthday': {'S05': 5},
-               'group_photo': {'S06': 5, 'S05': 3.5}, 'hosts_announcement': {'S04': 3.5, 'S03': 3.5},
+               'group_photo': {'S06': 5, 'S05': 3.5}, 'hosts_announcement': {'S04': 3.5, 'S03': 3.5, 'S06': 2.6},
                'worship_candlelight': {'S05': 5}, 'other': {}}
 SECTION_FRAMING = {'S01': {'detail', 'wide'}, 'S02': {'wide', 'medium', 'close'}, 'S03': {'wide', 'medium', 'close'},
                    'S04': {'wide', 'medium'}, 'S05': {'medium', 'close', 'detail', 'wide'}, 'S06': {'wide', 'medium'}}
@@ -202,7 +202,7 @@ def _declump(items):
     return out
 
 
-NEUTRAL_PERF_FROM = '2026-12-06T15:00'  # talent show started after the worship block (band footage is NOT a performance)
+NEUTRAL_PERF_FROM = '2026-12-06T15:10'  # talent show started after the worship block (band footage is NOT a performance)
 
 
 def _neutral_perf_pool(cands):
@@ -210,7 +210,7 @@ def _neutral_perf_pool(cands):
     block only; performances = capture-time clusters (gap > 4 min); round-robin one shot per performance so every
     performance gets the same screen time."""
     from datetime import datetime
-    v = [c for c in cands if c.get('category') == 'performance' and c['kind'] == 'video' and usable(c)
+    v = [c for c in cands if (c.get('category') == 'performance' or c.get('status') == 'approved') and c['kind'] == 'video' and usable(c)
          and (c.get('order') or '') >= NEUTRAL_PERF_FROM]
     v.sort(key=lambda c: (c.get('order') or '', c['in_s']))
     clusters, last = [], None
@@ -228,7 +228,12 @@ def _neutral_perf_pool(cands):
     out = []
     for k in range(max([len(cl) for cl in clusters] or [0])):
         out += [cl[k] for cl in clusters if k < len(cl)]
-    return out
+    # owner 17:00: reach the full song; Budots/rap = highest energy -> festive post-worship footage, never worship/solemn
+    fest = [c for c in cands if c['kind'] == 'video' and usable(c) and not c.get('solemn') and c not in out
+            and c.get('category') in ('audience_reaction', 'games', 'hosts_announcement')
+            and (c.get('order') or '') >= NEUTRAL_PERF_FROM]
+    fest.sort(key=lambda c: -(c['score'] or 0))
+    return out + fest
 
 
 def usable(c):
@@ -315,7 +320,9 @@ def compile_edl(manifest, cands, policy, mode='post_awards_recap', teams=None, l
         hi = dict(pref)
         total_pref = sum(pref.values())
     # Solemn media (pastor praying, job/solemn.json) may only appear in S05, never in fun/celebration sections.
-    pool = {s: sorted([c for c in cands if c['section'] == s and usable(c) and (not c.get('solemn') or s == 'S05')],
+    pool = {s: sorted([c for c in cands if c['section'] == s and usable(c) and (not c.get('solemn') or s == 'S05')
+                       and (s != 'S06' or c.get('category') == 'group_photo' or c.get('status') == 'approved'
+                            or (c.get('order') or '') >= NEUTRAL_PERF_FROM)],
                       key=lambda c: (-(c['score'] or 0), c['id']))
             for s in SECTIONS}
     photos = {s: [c for c in pool[s] if c['kind'] == 'photo'] for s in SECTIONS}

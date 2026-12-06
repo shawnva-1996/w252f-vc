@@ -193,7 +193,7 @@ def cmd_analyze(a):
                 data, mime = photo_bytes(work / e['file']), 'image/jpeg'
             left = (deadline - time.monotonic()) if deadline else 150
             obs = pool.observe(e['sha256'], data, mime, e.get('duration', 0) if e['kind'] == 'video' else 0,
-                               deadline_s=max(15, min(150, left)))
+                               deadline_s=max(15, min(60, left)))  # owner 17:05: >1 min -> Claude reviews
             return 'done' if obs else 'failed'
         except Exception as ex:
             log('analyze error', media_id=e['media_id'], err=str(ex)[:150])
