@@ -151,9 +151,22 @@ def candidates(manifest, observations, selections, mode='post_awards_recap', syn
                             'out_s': w['out_s'], 'peak_s': w.get('peak_s'), 'score': sc, 'status': status,
                             'reason': res['reason'], 'role': e.get('role'), 'team_id': e.get('team_id'),
                             'audio': w.get('audio'), 'category': w.get('category') or e.get('category'),
-                            'order': e.get('creation_time') or e.get('added_at'), 'manual': bool(w.get('manual')),
+                            'order': _order_key(e), 'manual': bool(w.get('manual')),
                             'essential': 'ESSENTIAL' in e.get('flags', []) or bool(e.get('essential'))})
     return out
+
+
+def _order_key(e):
+    """Chronological key on ONE clock (local time). Video creation_time is UTC ('...Z'); photos carry their EXIF
+    capture time as 'exif_time' (local, added in cli._cands). Fallback: ingest time."""
+    from datetime import datetime
+    t = e.get('creation_time')
+    if t:
+        try:
+            return datetime.fromisoformat(t.replace('Z', '+00:00')).astimezone().strftime('%Y-%m-%dT%H:%M:%S')
+        except ValueError:
+            pass
+    return e.get('exif_time') or e.get('added_at') or ''
 
 
 def usable(c):
@@ -526,7 +539,8 @@ def _ok_to_use(c, picks, used_media):
             pa, pb = a, a + f / FPS
             if not (c['out_s'] <= pa or c['in_s'] >= pb):
                 return False
-    if used_media.get(c['media_id'], 0) >= 2:
+    # Variety cap: 2 shots per source clip, except director-approved windows (e.g. one continuous travel clip), max 6.
+    if used_media.get(c['media_id'], 0) >= (6 if c.get('status') == 'approved' else 2):
         return False
     used_media[c['media_id']] = used_media.get(c['media_id'], 0) + 1
     return True

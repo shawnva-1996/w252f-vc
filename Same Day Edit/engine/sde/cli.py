@@ -218,11 +218,39 @@ def _load_obs(work, manifest):
     return {mid: pool.cached(e['sha256']) for mid, e in manifest.items() if pool.cached(e['sha256'])}
 
 
+_EXIF_CACHE = {}
+
+
+def _add_exif_times(work, media):
+    """Photos have no creation_time: read EXIF DateTimeOriginal (local) so photos and videos sort on one clock.
+    In-memory only; never written to the manifest (single writer)."""
+    try:
+        from PIL import Image
+    except ImportError:
+        return
+    for mid, e in media.items():
+        if e.get('kind') != 'photo' or e.get('creation_time') or not e.get('file'):
+            continue
+        if mid not in _EXIF_CACHE:
+            t = None
+            try:
+                ex = Image.open(Path(work) / e['file']).getexif()
+                raw = ex.get_ifd(0x8769).get(36867) or ex.get(306)
+                if raw:
+                    t = str(raw).strip()[:19].replace(':', '-', 2).replace(' ', 'T')
+            except Exception:
+                t = None
+            _EXIF_CACHE[mid] = t
+        if _EXIF_CACHE[mid]:
+            e['exif_time'] = _EXIF_CACHE[mid]
+
+
 def _cands(work):
     from .compiler import candidates
     from .ingest import Manifest
     c = cfg(work)
     m = Manifest(work).media
+    _add_exif_times(work, m)
     obs = _load_obs(work, m)
     sel = read_json(Path(work) / 'selections.json', {'windows': {}, 'media': {}})
     return m, candidates(m, obs, sel, c['mode'], c.get('synthetic_ok', False), c.get('consent'))

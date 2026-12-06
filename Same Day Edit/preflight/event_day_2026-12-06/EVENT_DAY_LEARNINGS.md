@@ -69,3 +69,27 @@ These are live notes from the event Mac, added as they happen. Names, keys, tags
 - `mount_passport_rw.sh`: NTFS read/write remount attempt. It falls back to a read-only mount automatically. It is
   not working yet; see learning 5.
 - `gemini_key_check.py`: per-key HTTP check that never prints keys.
+
+## 14:20–14:45 additions
+
+8. **Disk floor:** the owner set it to 5 GB. The engine checks free space only in `doctor`; ingest and render never
+   block. The real disk drain was macOS swap (7.6 GB used), not footage. Quit unused apps before the event.
+9. **HEIC:** the venv Pillow could not open iPhone HEIC. Fixed with `pip install pillow-heif` plus a
+   `zz_heif_opener.pth` in site-packages that registers the opener. Restart the watcher afterwards, because it is a
+   long-running Python process.
+10. **Compression:** `compress_originals.py` shrinks heavy originals in place (over 150 MB and over 30 Mbps) to about
+    20 Mbps HEVC, keeping resolution, frame rate, duration and HDR transfer. It verifies with ffprobe, then does an
+    atomic `os.replace`, and never touches the manifest. Phone 4K at 100 Mbps comes out about 5× smaller.
+11. **Camera to Drive:** the Drive connector caps uploads at 10 MB, so it can't carry video.
+    - Use rclone `sde-gdrive` instead: run `gdrive_auth.sh` (`rclone authorize drive --auth-no-open-browser`) and
+      open the link in Safari or Firefox. Never use the Chrome that runs VizPresenter.
+    - ZV-E10 clips go to `VIDEOS/V1_ZVE10_2026-12-06`.
+    - In zsh, never name a variable `path`: it overwrites PATH.
+12. **Review sheet duplicates:** the same `window_id` can appear under two sections, and the last row wins. Give every
+    duplicate row the same decision and override.
+13. **Engine fixes (this commit):**
+    - `_ok_to_use` lets director-approved windows use up to 6 shots per source; other picks keep the cap of 2. This
+      allows one continuous travel clip (Suntec LED wall → escalators → room 606) to run across S01 and S02.
+    - The section order now uses one clock: video UTC `creation_time` is converted to local time, and photos use
+      EXIF DateTimeOriginal. Before this, photos sorted by download time, after every video.
+    - Gemini scores shortlisted clips 98–100, so a director pick needs `score_override=100` to win a slot.
