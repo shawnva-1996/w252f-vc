@@ -12,6 +12,13 @@
 
 > **Update 22:30:** the NDE will use a NEW Suno song (see `../NDE_SUNO_CHATGPT_HANDOFF_2026-12-06.md`). Style and design work can proceed, but **all cue times in this file are provisional** until the new song is locked and measured. Render timing-specific versions only after that.
 
+> **NDE lock (22:45):**
+> - Visual direction **B. Fiesta Pop**.
+> - **Per-team colours:** W252F red `#C8312B`, Group Hope blue `#2F5FB3`, Group Faith yellow `#F2C230`, Group Love orange `#E8762C`, N420F green `#2E8B57` with gold `#E7B75A`.
+> - M11 cards are sticker-style in each team's colour. M10 winner is in Group Love orange plus gold.
+> - Lyrics are a Stacked Type Wall in the team colour during each dance block.
+> - All cue times come from the D2 map (in progress); no C2 times.
+
 ## Global rules (all assets)
 
 1. **Format:** 1920×1080, 30 fps, delivered at the length stated. Overlays use either a pure black plate (the engine

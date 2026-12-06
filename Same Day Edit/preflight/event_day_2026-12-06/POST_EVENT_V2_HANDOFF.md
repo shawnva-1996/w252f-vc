@@ -182,3 +182,31 @@ See [NDE C2 Claude handoff](../../NDE_C2_CLAUDE_HANDOFF_2026-12-06.md). This is 
 
 Official NDE soundtrack is D2, replacing NDE C2. See [D2 execution handoff](../../NDE_D2_CLAUDE_HANDOFF_2026-12-06.md). Suno ID a0810116-02de-4e24-8367-14f2f58cbd5b; 297.52s metadata, reported 116 BPM/G major. All prior cue timestamps superseded. Correct team calls and explicit Group Love winner, equalize all five eight-bar blocks, sacred bridge and final belt QC. No additional spending; authorized file pending. Preserve Muse M07–M12 render HOLD, one 16:9 personal-viewing master, no public posting. Screened SDE and draft unchanged.
 - 22:35 archive status: **69 of 70 Sony originals are on Drive and checksum-verified** (rclone check: 69 match, 0 differ). **C0386.MP4 is missing:** the uploading Google account (rclone `sde-gdrive`, free 15 GiB) is FULL (storageQuotaExceeded). The owner's 5 TB is a different account. **Do not delete anything from the card or the Mac until C0386 is uploaded and verified.** Options: re-auth rclone with the 5 TB account, or free ~1 GB by deleting the redundant `V1_*_6Mbps` copies (owner OK needed).
+
+## 22:45 owner: NDE creative lock and D2 audio located
+
+- **Visual direction: B. Fiesta Pop.**
+  - Full frame, punchier gold grade (Warm Pasko Gold base).
+  - Split screens of two angles.
+  - Sticker-style team cards.
+  - Kinetic type on rock/rap; calm on the prayer.
+- **Lyric style: 6, Stacked Type Wall**, mixed with 4/5 where useful. The prayer bridge stays a calm fade.
+- **Per-team colours** (taken from each team's costumes; used for that team's cards and its stacked lyrics):
+
+  | Team · Dance | Colour | Hex |
+  |---|---|---|
+  | W252F · Sisiwit | red | `#C8312B` |
+  | Group Hope · Kuratsa Pantomina | blue | `#2F5FB3` |
+  | Group Faith · Itik-Itik | yellow | `#F2C230` |
+  | Group Love · Dayang Dayang | orange | `#E8762C` |
+  | N420F · Singkil | green with gold | `#2E8B57` / `#E7B75A` |
+
+- **D2 audio:** Muse's Drive extract (file ID `1x7wN8dQWaSPkDYYbVvnYnSwBbHWhCVsT`) is downloaded to `~/SDE/private/nde/D2_screenrec_audio.m4a`.
+  - sha256 matches `5fe9077c…342693`.
+  - AAC 44.1 kHz, about 63 kbps, 302.07 s.
+  - The owner says to use it; it is still a screen-recording extract, so it is a quality limit for the final mix.
+- **Local analysis** (`~/SDE/private/nde/d2_local.json`):
+  - 116.2 BPM, 581 beats.
+  - Audio starts at about **3.6 s** in this file (screen-recording lead-in; song length 297.52 s), so all D2 cues need this offset.
+  - Quieter stretch around 114–132 s (file time), likely the bridge. Dip around 240 s, likely the breakdown. Decay 282–300 s.
+- A Gemini structural and lyric listen (2 models) is running: `~/SDE/private/nde/d2_gemini.json`.
