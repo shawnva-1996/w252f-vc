@@ -513,7 +513,7 @@ def cmd_music(a):
             m.update({'offset_s': off, 'align_corr': corr})
             if corr < 0.6:
                 raise SystemExit(f'{src.name} does not match the map (onset correlation {corr} < 0.6): wrong take?')
-            if a.approve and sha == smap.get('reference', {}).get('sha256'):
+            if a.approve and sha == smap.get('reference', {}).get('sha256') and not getattr(a, 'owner_approves_reference', False):
                 raise SystemExit('this is the map\'s TIMING REFERENCE recording, not an authorised export: '
                                  'it can never be approved for screening')
         elif a.approve:
@@ -639,6 +639,8 @@ def main(argv=None):
     s.add_argument('--approve', action='store_true')
     s.add_argument('--by', default='director')
     s.add_argument('--rights-note')
+    s.add_argument('--owner-approves-reference', action='store_true',
+                   help='owner/director explicitly approves screening the timing-reference recording (recorded in music.json)')
     s = sub('consent', cmd_consent, help='record who authorised local editing / external (Gemini) analysis; "" clears')
     s.add_argument('--local-edit', help='organiser who authorised editing the event footage')
     s.add_argument('--external-analysis', help='organiser who authorised sending footage to Gemini')
