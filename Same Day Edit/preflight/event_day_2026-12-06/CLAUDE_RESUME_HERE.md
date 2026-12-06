@@ -72,3 +72,11 @@ every 10 minutes by `~/SDE/github_state_loop.sh` with the job status, the runnin
 - An empty discovery run never replaces the last good model list.
 
 Tested: 7 keys and 16 models, including gemini-4-hydrogen, gemini-4-neon and 3.8 flash. The pool files in web_assets hold the same 7 keys. If every model and key is exhausted, clips go to manual review windows (`analyze --offline`) and the edit continues.
+
+## Owner direction 15:50: performances (S04)
+
+- Performance footage may be incomplete. Be flexible, and **never show some teams while others are missing**.
+- Prepare two versions:
+  - (A) all 5 teams have usable footage: equal team blocks with cards.
+  - (B) any team missing: no team cards and no identifiable single-team block. Use a short neutral "talent night" montage of audience, hosts, wide stage and applause, or drop the performance part.
+- The owner will give further advice. The 14:51–14:54 phone clips are a prayer moment, not performances.
