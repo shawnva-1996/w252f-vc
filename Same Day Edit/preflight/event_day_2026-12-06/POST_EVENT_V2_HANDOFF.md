@@ -160,3 +160,9 @@ Identified from the dance name on the stage screen. The programme order matched 
 ## HOLD (22:15, owner): NO render or assemble of v2 until Muse delivers the AI and 3D animations (M07–M12).
 
 The watcher is stopped. Sample frames and boards are fine, but no section renders or master assembly. When Muse delivers: stage the assets, compile, render, assemble, QA, then owner playback.
+
+- 22:20: **three visual direction boards** (`directions/make_directions.py`, real frames), on the brief page:
+  - **A. Parol Cinema:** 2.39:1 letterbox, lyrics in the bar, Warm Pasko Gold, Anton titles with a gold rule.
+  - **B. Fiesta Pop:** full frame, punchier gold, split screens, sticker team cards, kinetic lyrics on the Budots and rap.
+  - **C. Memory Reel:** tilted photo prints, Film Nostalgia and grain, Georgia Italic time-stamped captions.
+  - The owner is choosing. The direction will shape Muse M08–M12 styling, so tell Muse once chosen.
