@@ -125,3 +125,11 @@ Identified from the dance name on the stage screen. The programme order matched 
   - from the Mac, the camera copies in `job/originals` and `incoming_camera`.
 - The earlier 6 Mbps working-copy uploader was stopped. Its `V1_*_6Mbps` files on Drive are redundant.
 - No credits card in v2 (owner); the edit ends on the closing 3D title.
+
+## 21:40: Sisiwit found (owner upload); all 5 performances in
+
+- Drive `VIDEOS/a3b5e96e-…mp4` → media `f98fc617075247f2`: Sisiwit (W252F), 4:23, **only 1024×576**, so ask for the original. It has no creation_time; S04 team blocks follow team order (T01–T05), so placement is still correct.
+- Team tags are in the private `tags.csv` for all five teams (team_verified, verified_by owner).
+- **S04 is now fair team blocks:** exactly 4 approved shots per team (`review/fair_s04.csv`), and the compile is valid at the **full 4:16** (all sections full).
+- **Card text problem:** the pre-rendered `team_T0x.mov` still read W2, Group Hope, Group Faith, **ENTRY 4**, N4. The M11 refresh is needed (owner to confirm text) before any v2 master is final.
+- v2 draft 1 is being rendered to `~/Desktop/SDE_V2_DRAFT1.mp4` for review.
