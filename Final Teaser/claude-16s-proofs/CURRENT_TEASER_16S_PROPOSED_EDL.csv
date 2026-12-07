@@ -1,0 +1,25 @@
+id,track,out_in_s,out_out_s,out_frame_in,out_frame_out,source,source_in,source_out,speed,blend,gain,purpose
+V1-01,V1 picture,0.000,1.000,0,29,current teaser,f0,f29,1.00,normal,1.0,seal (unchanged)
+V1-02,V1 picture,1.000,2.033,30,60,current teaser,f30,f90,2.00 (every 2nd frame),normal,1.0,envelope opening sped up 2x: saves ~1.0 s
+V1-03,V1 picture,2.033,2.567,61,76,current teaser,f93,f108,1.00,normal,1.0,firework burst (real speed)
+V1-04,V1 picture,2.200,11.500,66,345,current teaser,f125,f404,1.00,dissolve in over f66-f76 (11 frames),1.0,duo; landing push 107%->100% over f66-f88; 100%->105% push f330-f345 into the cut
+V1-05,V1 picture,11.367,16.533,341,495,poster_program.jpeg (Drive 1E4eXfRAQXBx1AaqWUx0LQU1s3hrgkeF5),still,still,n/a,dissolve in over f341-f349 (8 frames),1.0,hi-res original poster; slow 100%->104.5% push centred on the date band
+V2-01,V2 light,2.100,2.533,63,75,Muse V5_light_hit_take2 (1yRjoeBkn2sDssiXNbnL9OfsAKR1tz5rP),0,0.42 s,24->30 fps,screen,0.50,reveal hit on the burst
+V2-02,V2 light,2.433,3.033,73,90,Muse A3_light_leak (1PB3GNE7e5C882WcZJigGLdl1uSMQP23k),0,0.58 s,24->30 fps,screen,0.35,warm leak after the reveal
+V2-03,V2 particles,4.667,7.267,140,217,Muse M6_confetti_burst (16AkHzLOm4cZbAUxPwN9J1v031MUkgAi5),0,2.58 s,24->30 fps,screen,0.42,confetti under CHRISTMAS PARTY NA!
+V2-04,V2 light,11.300,11.733,339,351,Muse V5_light_hit_take2,0,0.42 s,24->30 fps,screen,0.85,hit into the poster (replaces stray frames + black)
+V2-05,V2 light,11.733,13.233,352,396,Muse A2_border_shine (1sgfmygQs-XmfdevAXaFc6ibgbUvrjNHG),0,1.5 s,24->30 fps,screen,0.75,gold glint across the poster
+V2-06,V2 particles,13.333,15.933,400,477,Muse M6_confetti_burst,0,2.58 s,24->30 fps,screen,0.50,confetti on the date pop
+V3-01,V3 3D text,4.850,6.300,145,189,Three.js (word.html) Anton gold foil + dark-red bevel,n/a,n/a,n/a,alpha + soft shadow,1.0,"CHRISTMAS" (spoken word 5.23 s) enters 0.42 s with overshoot; whip-away exit 0.28 s
+V3-02,V3 3D text,5.020,6.300,151,189,Three.js gold,n/a,n/a,n/a,alpha + soft shadow,1.0,"PARTY NA!" (spoken 5.33-5.95 s)
+V3-03,V3 plate,13.367,16.533,401,495,PIL plate (dark red 89% + gold rule),n/a,n/a,n/a,alpha,1.0,readability plate over the poster's own date band
+V3-04,V3 3D text,13.450,16.533,404,495,Three.js gold,n/a,n/a,n/a,alpha + soft shadow,1.0,"6TH DECEMBER 2026" (wording copied from poster)
+V3-05,V3 3D text,13.610,16.533,408,495,Three.js ivory (Poppins ExtraBold),n/a,n/a,n/a,alpha + soft shadow,1.0,"SUNTEC RM.606A&B | 1PM - 5PM" (wording copied from poster)
+A1-01,A1 dialogue,2.074,11.42,,,unedited footage (Drive 1g1b14z-4IrQeMrDxADA4NXVsx9K_X-fK),0.00 s,9.35 s,1.00,HPF 85 Hz; afftdn 8 dB; -2 dB @250 Hz; +3 dB @3.2 kHz; comp 3:1 @-22 dB,+3 dB,clean voices; sync = teaser picture (offset 4.0412 s)
+A2-01,A2 bed,0.000,1.030,,,current teaser mix,0.00 s,1.03 s,1.00,,,intro music
+A2-02,A2 bed,1.000,2.080,,,current teaser mix,2.02 s,3.10 s,1.00,30 ms crossfades,,skip slow middle so the burst SFX hits with the picture
+A2-03,A2 bed,2.060,2.430,,,current teaser mix,3.08 s,3.45 s,1.00,,,burst
+A2-04,A2 bed,2.133,11.333,,,MDX-Net music stem of current teaser,4.10 s,13.30 s,1.00,-3 dB @1.8 kHz; -4 dB; sidechain duck 5:1 keyed by A1,,music bed under the voices
+A2-05,A2 bed,10.133,16.533,,,convolution ring-out (RT60 20 s; held to 13.1 s then -32 dB fade) of stem 12.10-13.30 s,,,,,,music rings out over ~4 s; -65 dB by 16.0 s; 0.35 s final fade
+A2-06,A2 bed,11.253,14.290,,,current teaser mix,13.40 s,16.46 s,1.00,fade out 0.8 s,,original poster sparkle SFX; bridges the old drop-out
+MIX,master,0.000,16.533,,,A1+A2,,,,alimiter 0.89 then 2-pass loudnorm,,-13.9 LUFS integrated / -1.5 dBTP / LRA 7.9 LU / 48 kHz

@@ -1,0 +1,93 @@
+{
+  "version": "2026-12-03-current-16s",
+  "title": "Paskong Pinoy Remix — current short Final Teaser",
+  "editorialStatus": "OWNER_DESIGNATED_CURRENT_BASELINE_NOT_FINAL_RELEASE_APPROVAL",
+  "basedOn": "User uploaded actual MP4 directly in conversation 2026-12-03",
+  "originalFile": "4701f39f-1135-43a7-b366-961764e03a0c.mp4",
+  "sha256": "bc0ad44827a71a4427ea27f8343cdce168430837dbab07841450b24f9acceb0b",
+  "source": {
+    "driveId": "1Pmjxdeob_oGnlelcF82Ce2Y2BV7yVEp2",
+    "url": "https://drive.google.com/file/d/1Pmjxdeob_oGnlelcF82Ce2Y2BV7yVEp2/view",
+    "parentFolderId": "1Q1ZDqbe5ivGgDMIkNGaBbiM2F4W2hQd8",
+    "contactSheetDriveId": "1C-zI3zXPQ0beosaIJdLufYnr6YAiw0rt",
+    "durationSeconds": 16.533333,
+    "frameCount": 496,
+    "video": {
+      "codec": "h264",
+      "width": 512,
+      "height": 910,
+      "fps": 30
+    },
+    "audio": {
+      "codec": "aac",
+      "channels": 2,
+      "sampleRateHz": 44100,
+      "durationSeconds": 16.46,
+      "integratedLUFS": -8.13,
+      "truePeakDbTP": 1.63,
+      "samplePeakDbFS": 0,
+      "meanDbFS": -10.8
+    }
+  },
+  "sceneMapConfidence": "ESTIMATED_FROM_SAMPLED_FRAMES_AND_FRAME_DIFFERENCE_NOT_FRAME_ACCURATE_EDL",
+  "segments": [
+    {
+      "id": "S01",
+      "fromSeconds": 0,
+      "toSecondsApprox": 3.8,
+      "type": "existing_cgi_intro",
+      "observed": "red Christmas envelope gold wax seal tree bokeh envelope opens red smoke golden burst",
+      "editingDecision": "KEEP_AS_BASELINE; TEST_FAST_REVEAL_OR_REAL_VOICE_JCUT",
+      "personNames": []
+    },
+    {
+      "id": "S02",
+      "fromSecondsApprox": 3.8,
+      "toSecondsApprox": 13.53,
+      "type": "authentic_two_person_video",
+      "observed": "two women speaking/gesturing in front of CITY HARVEST CHURCH repeated red-black backdrop under ornate Filipino Christmas border",
+      "identityStatus": "UNVERIFIED_NAMES; user previously proposed Kath and Cristy",
+      "editingDecision": "PRESERVE_AUTHENTIC_VIDEO_AND_AUDIO, LIMIT_DIGITAL_PUSHINS, VOICE_AUDIT",
+      "personNames": []
+    },
+    {
+      "id": "S03",
+      "fromSecondsApprox": 13.53,
+      "toSecondsApprox": 14.9,
+      "type": "existing_gold_transition",
+      "observed": "gold festive swirling visuals into event graphics",
+      "editingDecision": "AUDIT_REUSE_EXISTING_V6_LIGHT_EFFECT; AVOID_FLASH_OVERLOAD",
+      "personNames": []
+    },
+    {
+      "id": "S04",
+      "fromSecondsApprox": 14.9,
+      "toSeconds": 16.533333,
+      "type": "event_posters",
+      "observed": "festive event flyer(s) with dense text and likely more than one poster layout visible in adjacent sampled seconds",
+      "editingDecision": "CHOOSE_ONE_VERIFIED_OFFICIAL_POSTER, ENSURE_2S_READABLE_HOLD_IF_POSSIBLE",
+      "personNames": []
+    }
+  ],
+  "lockedChoices": {
+    "currentCutSupersedesOld59Or70SecondTimelines": true,
+    "noSyntheticRecasting": true,
+    "noRunningCaptions": true,
+    "existingMusicLicenseNotAutomaticallyConfirmed": true,
+    "releaseDateSensitiveCountdown": "2 days to go applies only 2026-12-04 for Sunday 2026-12-06",
+    "existingMuseGraphicsBeforeNewCredits": true,
+    "ownerApprovedCurrentBaselineNotAutomaticallyFinalPublicRelease": true,
+    "claudeRole": "code-driven technical edits and A/B proofs",
+    "museRole": "optional text-free, face-free CGI only if existing assets cannot achieve target, after user budget authorization",
+    "adrianRole": "human master editing, final timeline, compliance and review render"
+  },
+  "pendingVerification": [
+    "Exact audible two-person dialogue and word timestamps",
+    "Owner-confirmed identities of the two visible people if names are to appear",
+    "Which original event flyer/poster is authoritative",
+    "Whether edit should preserve 16.533s precisely or slight retime for 2s end-card",
+    "Audio distortion status; music source and rights",
+    "Final approved posting date and any countdown",
+    "Director approval of new technique proofs before full render"
+  ]
+}

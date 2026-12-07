@@ -1,0 +1,142 @@
+{
+  "schemaVersion": "1.0",
+  "project": "Paskong Pinoy Remix — Final Teaser",
+  "revision": "V10.1",
+  "effectiveDate": "2026-12-02",
+  "authoritativeDecision": "Final Teaser/V10_1_CAST_AND_EDITOR_WORKFLOW_2026-12-02.md",
+  "mappingType": "ROLE_SLOT_NOT_GLOBAL_STRING_REPLACEMENT",
+  "casting": [
+    {
+      "roleId": "LEAD",
+      "legacyRole": "Monica protagonist",
+      "currentName": "Liezel",
+      "historicalAliases": [
+        "Leizel"
+      ],
+      "status": "REFERENCE_VERIFIED_NEW_GOOGLE_FLOW_SHOTS_PENDING",
+      "refImageDriveId": "1RbSGaHX5R_ybN1SptpdNJailfVmjOYBB",
+      "secondaryHistoricalVideoId": "1HfWpG73UmyXe3OZrHXgtQxqDgWFSjRQl",
+      "scenes": [
+        "opening_greeting",
+        "phone_discovery",
+        "dance_reaction",
+        "acceptance",
+        "practice",
+        "lead_roll_call"
+      ],
+      "museShots": [
+        "L9-A",
+        "L9-B",
+        "L9-C",
+        "L9-D",
+        "L9-E",
+        "L9-F"
+      ],
+      "notes": "Lead takes Monica's former full-story role. Former P11 recording still depicts Liezel, not supporting role Ate Ana."
+    },
+    {
+      "roleId": "PHONE_RULES_SUPPORT",
+      "legacyRole": "Liezel / Leizel P11 and later V8 speaking",
+      "currentName": "Ate Ana",
+      "status": "REFERENCE_VERIFIED_GOOGLE_FLOW_SHOTS_PENDING",
+      "refImageDriveId": "1EnZ08L8JhYSd_XRpfhvOg5jTPWdtnaa8",
+      "scenes": [
+        "P11_phone",
+        "post_rules_invitation"
+      ],
+      "dialogue": "Kayang kaya, tara sali na!",
+      "notes": "Owner explicitly corrected Anna as typo: P11-support Ate Ana IS the P14 trio-right Ate Ana. Use ate_ana.jpeg as authentic owner-named source; trio video supports continuity. Do not use Leizel P11 face or V8 Leizel talking takes as Ana.",
+      "historicalTypos": [
+        "Anna"
+      ],
+      "secondarySourceVideoDriveId": "1OlisR42bSUJsncxIXcN9JXvcBBdP8nNV",
+      "samePersonAsTrioRight": true
+    },
+    {
+      "roleId": "HEARTFELT_INVITE_P13",
+      "legacyRole": "Tita Tere / Mommy Tere",
+      "currentName": "Ate Weng",
+      "nameAliasConfirmedByOwner": "Rowena",
+      "status": "OWNER_REFERENCE_UPLOADED_VERIFIED_NEW_GOOGLE_FLOW_SHOT_PENDING",
+      "refImageDriveId": "1qpz7FwexMXEr38Hb_eV3IHHwOma06I9t",
+      "scenes": [
+        "P13_invitation",
+        "roll_call"
+      ],
+      "dialogue": "Tara na sa Paskong Pinoy Remix!",
+      "notes": "Owner uploaded new Rowena/Weng authentic photo 1200x1600 as primary; two additional W2 Rowena Wheng named images exist in legacy project Drive. Do not use former Tere scene/voice. Birthday video identity match no longer needed.",
+      "additionalHistoricalImageDriveIds": [
+        "1nKhvGgQaLvTqA9fxErx22ZGi49eq7P5y",
+        "1nWypHgIBkPbnKMZMyKCuii5VomByuLh2"
+      ]
+    },
+    {
+      "roleId": "TRIO_P14",
+      "status": "UNCHANGED",
+      "performers": [
+        {
+          "name": "Ate Joy",
+          "position": "LEFT"
+        },
+        {
+          "name": "Renee",
+          "position": "CENTER"
+        },
+        {
+          "name": "Ate Ana",
+          "position": "RIGHT"
+        }
+      ],
+      "sourceDriveId": "1OlisR42bSUJsncxIXcN9JXvcBBdP8nNV",
+      "notes": "Owner confirmed P11 supporting Ate Ana is the same person as P14 RIGHT. Reuse P14 original group footage; no group regeneration."
+    }
+  ],
+  "unchangedRoles": [
+    {
+      "roleId": "P03",
+      "name": "Jessa"
+    },
+    {
+      "roleId": "P04",
+      "name": "Ate Susie"
+    },
+    {
+      "roleId": "P09",
+      "name": "Ate Margie"
+    }
+  ],
+  "sourceLocations": {
+    "leadPhotoFolder": "https://drive.google.com/drive/folders/1DjYSbAVLTJ7EyCn7ywAGlgRMCBeQEI3t",
+    "birthdayVerifiedRosterFolder": "https://drive.google.com/drive/folders/1-nm2Trddu-3UheSaUkKJDkqOq5qT5evm",
+    "museV10Output": "https://drive.google.com/drive/folders/1eTK4q06C0vc_aijwLKXV3rBRP246-u3C",
+    "wengPhoto": "https://drive.google.com/file/d/1qpz7FwexMXEr38Hb_eV3IHHwOma06I9t/view",
+    "anaPhoto": "https://drive.google.com/file/d/1EnZ08L8JhYSd_XRpfhvOg5jTPWdtnaa8/view"
+  },
+  "renderPolicy": {
+    "mustWaitForPersonReference": true,
+    "noGlobalNameReplacement": true,
+    "provenanceVerifiedBeforeFaceGeneration": true,
+    "birthdayFrontierStandard": true,
+    "previewBeforeFinalRender": true,
+    "humanMasterEditor": "Adrian",
+    "museCloudBrowserGoogleFlow": true,
+    "approvedAssetProofThenBatchThenMaster": true
+  },
+  "pendingIdentityQuestions": [],
+  "castConfirmedByOwnerAt": "2026-12-02",
+  "productionRoles": {
+    "director": "ChatGPT",
+    "ai_video_operator": "Muse (Google Flow cloud browser, Gemini analysis/TTS where appropriate)",
+    "master_editor": "Adrian (human manual editing, final project and picture lock)",
+    "previousMasterEditor": "Claude (superseded, existing code/media assets reusable)",
+    "permissions": "No paid credits without owner approval; no publication before owner approval"
+  },
+  "outstandingTasks": [
+    "Muse inspect new Liezel/Ana/Weng sources and V10 existing clips",
+    "Muse generate one approved Google Flow proof each with cost/no-refusal gate",
+    "Muse deposit raw videos and audio stems with metadata",
+    "Adrian manually cut, grade, 3D titles, effects and mix and make proof",
+    "Owner reviews proofs and gives GO for full export",
+    "License check on Suno Free music before public/paid use"
+  ]
+}

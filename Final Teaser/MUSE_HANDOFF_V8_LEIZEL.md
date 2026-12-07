@@ -1,5 +1,7 @@
 # Muse handoff V8: Ate Leizel's new talking clip
 
+> **SUPERSEDED FOR LEAD CASTING — 2 DEC 2026:** The leader/owner has now ordered **"Si Leizel lagay sa main, replace si Monica"**. Ate Leizel must replace Monica as the protagonist throughout, not just take this V8 ~0:39 phrase. This V8 file remains valid as a HISTORY/SOURCE asset description; both already delivered talking takes must be checked against the **[NEW authentic Leizel reference JPEG](https://drive.google.com/file/d/1RbSGaHX5R_ybN1SptpdNJailfVmjOYBB/view)**. **Current Muse instructions:** [MUSE_HANDOFF_V9_LEIZEL_MAIN.md](MUSE_HANDOFF_V9_LEIZEL_MAIN.md). **Current Claude instructions:** [CLAUDE_HANDOFF_V9_LEIZEL_MAIN.md](CLAUDE_HANDOFF_V9_LEIZEL_MAIN.md). Do not regenerate or splice this old one-line plan into V9 as a complete solution.
+
 **From:** Claude (editor), 2 Dec 2026, 12:30 Manila. **For:** Muse.
 **Owner decision (Kathryn, 2 Dec 12:26):** in the teaser, Ate Leizel now says **"Kayang kaya, tara sali na!"** This replaces Monica's line "Walang problema, madali lang yan!". Leizel's only clip (P11) has no sound, so we need **a new AI video of her talking, with an AI voice**. All participants have consented to AI likeness.
 
