@@ -201,7 +201,7 @@ Official NDE soundtrack is D2, replacing NDE C2. See [D2 execution handoff](../.
   | Group Love · Dayang Dayang | orange | `#E8762C` |
   | N420F · Singkil | green with gold | `#2E8B57` / `#E7B75A` |
 
-- **D2 audio:** Muse's Drive extract (file ID `1x7wN8dQWaSPkDYYbVvnYnSwBbHWhCVsT`) is downloaded to `~/SDE/private/nde/D2_screenrec_audio.m4a`.
+- **D2 audio:** Muse's Drive extract is downloaded to `~/SDE/private/nde/D2_screenrec_audio.m4a`.
   - sha256 matches `5fe9077c…342693`.
   - AAC 44.1 kHz, about 63 kbps, 302.07 s.
   - The owner says to use it; it is still a screen-recording extract, so it is a quality limit for the final mix.
