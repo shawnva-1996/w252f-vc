@@ -1,0 +1,2561 @@
+{
+ "schema": "nde-d2-edl-1",
+ "audio": "/Users/shawndabi/SDE/private/nde/D2_NDE_orig_v1.wav",
+ "cutlist": "/Users/shawndabi/Desktop/Tools/w252f-vc/repo/Same Day Edit/engine/music_maps/d2_cutlist_v2_original.json",
+ "fps": 30,
+ "width": 1920,
+ "height": 1080,
+ "total_frames": 8952,
+ "total_s": 298.403,
+ "segments": [
+  {
+   "id": "N01",
+   "f0": 0,
+   "f1": 717,
+   "items": [
+    {
+     "t": 0.0,
+     "type": "photo",
+     "media": "9b6793fe",
+     "pin": true,
+     "f0": 0,
+     "frames": 96
+    },
+    {
+     "t": 3.186,
+     "type": "clip",
+     "media": "c1b6980b",
+     "src_in": 0.5,
+     "note": "FF: LED wall at the Suntec entrance",
+     "f0": 96,
+     "frames": 108
+    },
+    {
+     "t": 6.808,
+     "type": "clip",
+     "media": "c1b6980b",
+     "src_in": 8.7,
+     "note": "FF: escalators up to the 606 door",
+     "f0": 204,
+     "frames": 140
+    },
+    {
+     "t": 11.475,
+     "type": "gfx",
+     "path": "M07_parol_ignition_opener.mp4",
+     "src_in": 0,
+     "note": "M07: flare peak lands on the 21.0 title hit",
+     "f0": 344,
+     "frames": 176
+    },
+    {
+     "t": 17.336,
+     "type": "gfx",
+     "path": "G02_capiz_parol_closeup.mp4",
+     "src_in": 0,
+     "pin": true,
+     "note": "G02 under the 3D opening title",
+     "f0": 520,
+     "frames": 197
+    }
+   ]
+  },
+  {
+   "id": "N02",
+   "f0": 717,
+   "f1": 1664,
+   "items": [
+    {
+     "t": 23.898,
+     "type": "clip",
+     "media": "34a168cd",
+     "src_in": 3.4,
+     "note": "backdrop reveal (after the ceiling-light pan)",
+     "f0": 717,
+     "frames": 124
+    },
+    {
+     "t": 28.031,
+     "type": "clip",
+     "media": "b9962044",
+     "src_in": 3.0,
+     "f0": 841,
+     "frames": 62
+    },
+    {
+     "t": 30.098,
+     "type": "clip",
+     "media": "f5c05328",
+     "src_in": 1.0,
+     "f0": 903,
+     "frames": 62
+    },
+    {
+     "t": 32.164,
+     "type": "clip",
+     "media": "10c87d86",
+     "src_in": 0.1,
+     "f0": 965,
+     "frames": 63
+    },
+    {
+     "t": 34.254,
+     "type": "clip",
+     "media": "b0569845",
+     "src_in": 15.5,
+     "f0": 1028,
+     "frames": 62
+    },
+    {
+     "t": 36.321,
+     "type": "clip",
+     "media": "15769965",
+     "src_in": 3.0,
+     "f0": 1090,
+     "frames": 62
+    },
+    {
+     "t": 38.387,
+     "type": "clip",
+     "media": "3130c938",
+     "src_in": 6.2,
+     "f0": 1152,
+     "frames": 62
+    },
+    {
+     "t": 40.454,
+     "type": "clip",
+     "media": "1a2a6a12",
+     "src_in": 1.0,
+     "f0": 1214,
+     "frames": 62
+    },
+    {
+     "t": 42.52,
+     "type": "clip",
+     "media": "9b76b7f4",
+     "src_in": 0.5,
+     "f0": 1276,
+     "frames": 61
+    },
+    {
+     "t": 44.564,
+     "type": "clip",
+     "media": "295a52de",
+     "src_in": 0.5,
+     "f0": 1337,
+     "frames": 63
+    },
+    {
+     "t": 46.654,
+     "type": "clip",
+     "media": "5acc7eea",
+     "src_in": 0.2,
+     "f0": 1400,
+     "frames": 62
+    },
+    {
+     "t": 48.72,
+     "type": "clip",
+     "media": "53ca287a",
+     "src_in": 2.0,
+     "f0": 1462,
+     "frames": 62
+    },
+    {
+     "t": 50.81,
+     "type": "clip",
+     "media": "aa0e4dab",
+     "src_in": 0.3,
+     "f0": 1524,
+     "frames": 62
+    },
+    {
+     "t": 52.877,
+     "type": "clip",
+     "media": "c4171089",
+     "src_in": 1.0,
+     "f0": 1586,
+     "frames": 78
+    }
+   ]
+  },
+  {
+   "id": "N03",
+   "f0": 1664,
+   "f1": 3200,
+   "items": [
+    {
+     "t": 55.454,
+     "type": "clip",
+     "media": "979763f9",
+     "src_in": 10.2,
+     "note": "drop: greetings and hugs",
+     "f0": 1664,
+     "frames": 124
+    },
+    {
+     "t": 59.587,
+     "type": "clip",
+     "media": "7936257d",
+     "src_in": 11.0,
+     "f0": 1788,
+     "frames": 124
+    },
+    {
+     "t": 63.72,
+     "type": "clip",
+     "media": "92f8b222",
+     "src_in": 113.5,
+     "f0": 1912,
+     "frames": 124
+    },
+    {
+     "t": 67.853,
+     "type": "clip",
+     "media": "9f96f27d",
+     "src_in": 0.5,
+     "f0": 2036,
+     "frames": 124
+    },
+    {
+     "t": 71.987,
+     "type": "clip",
+     "media": "2028df5d",
+     "src_in": 47.5,
+     "f0": 2160,
+     "frames": 124
+    },
+    {
+     "t": 76.143,
+     "type": "clip",
+     "media": "07544250",
+     "src_in": 5.2,
+     "f0": 2284,
+     "frames": 124
+    },
+    {
+     "t": 80.276,
+     "type": "clip",
+     "media": "b3280237",
+     "src_in": 0.5,
+     "note": "\"Sa tunog ng gitara\"",
+     "f0": 2408,
+     "frames": 124
+    },
+    {
+     "t": 84.409,
+     "type": "clip",
+     "media": "9f96f27d",
+     "src_in": 205.0,
+     "f0": 2532,
+     "frames": 124
+    },
+    {
+     "t": 88.542,
+     "type": "clip",
+     "media": "92f8b222",
+     "src_in": 208.5,
+     "note": "\"Mga kamay ay sabay na itinaas\"",
+     "f0": 2656,
+     "frames": 124
+    },
+    {
+     "t": 92.676,
+     "type": "clip",
+     "media": "281002e4",
+     "src_in": 9.0,
+     "f0": 2780,
+     "frames": 124
+    },
+    {
+     "t": 96.809,
+     "type": "split",
+     "a": [
+      "7936257d",
+      27.0
+     ],
+     "b": [
+      "9f96f27d",
+      152.5
+     ],
+     "f0": 2904,
+     "frames": 125
+    },
+    {
+     "t": 100.965,
+     "type": "clip",
+     "media": "712174a7",
+     "src_in": 0.2,
+     "f0": 3029,
+     "frames": 62
+    },
+    {
+     "t": 103.032,
+     "type": "clip",
+     "media": "c4171089",
+     "src_in": 7.5,
+     "note": "belt: worship leader arm raised",
+     "f0": 3091,
+     "frames": 109
+    }
+   ]
+  },
+  {
+   "id": "N04",
+   "f0": 3200,
+   "f1": 3944,
+   "items": [
+    {
+     "t": 106.654,
+     "type": "clip",
+     "media": "3585cb5c",
+     "src_in": 0.0,
+     "note": "candle close-up",
+     "f0": 3200,
+     "frames": 108
+    },
+    {
+     "t": 110.253,
+     "type": "clip",
+     "media": "d91972cf",
+     "src_in": 13.5,
+     "note": "the Word",
+     "f0": 3308,
+     "frames": 124
+    },
+    {
+     "t": 114.386,
+     "type": "clip",
+     "media": "087633f8",
+     "src_in": 18.5,
+     "note": "pastor praying (solemn)",
+     "f0": 3432,
+     "frames": 140
+    },
+    {
+     "t": 119.053,
+     "type": "clip",
+     "media": "13532f03",
+     "src_in": 4.5,
+     "f0": 3572,
+     "frames": 124
+    },
+    {
+     "t": 123.187,
+     "type": "clip",
+     "media": "671d77a4",
+     "src_in": 4.5,
+     "note": "keyboard by candlelight",
+     "f0": 3696,
+     "frames": 108
+    },
+    {
+     "t": 126.809,
+     "type": "clip",
+     "media": "de0f39bb",
+     "src_in": 6.0,
+     "f0": 3804,
+     "frames": 140
+    }
+   ]
+  },
+  {
+   "id": "N05",
+   "f0": 3944,
+   "f1": 4550,
+   "items": [
+    {
+     "t": 131.476,
+     "type": "weavecard",
+     "team": "T01",
+     "pin": true,
+     "f0": 3944,
+     "frames": 62
+    },
+    {
+     "t": 133.543,
+     "type": "clip",
+     "media": "f98fc617",
+     "src_in": 5.2,
+     "team": "T01",
+     "pin": true,
+     "f0": 4006,
+     "frames": 124
+    },
+    {
+     "t": 137.676,
+     "type": "clip",
+     "media": "f98fc617",
+     "src_in": 14.2,
+     "team": "T01",
+     "pin": true,
+     "f0": 4130,
+     "frames": 140
+    },
+    {
+     "t": 142.32,
+     "type": "clip",
+     "media": "f98fc617",
+     "src_in": 23.2,
+     "team": "T01",
+     "pin": true,
+     "f0": 4270,
+     "frames": 140
+    },
+    {
+     "t": 146.987,
+     "type": "clip",
+     "media": "f98fc617",
+     "src_in": 32.2,
+     "team": "T01",
+     "pin": true,
+     "f0": 4410,
+     "frames": 140
+    }
+   ]
+  },
+  {
+   "id": "N06",
+   "f0": 4550,
+   "f1": 4798,
+   "items": [
+    {
+     "t": 151.654,
+     "type": "weavecard",
+     "team": "T02",
+     "pin": true,
+     "f0": 4550,
+     "frames": 62
+    },
+    {
+     "t": 153.721,
+     "type": "clip",
+     "media": "2293701f",
+     "src_in": 5.2,
+     "team": "T02",
+     "pin": true,
+     "f0": 4612,
+     "frames": 92
+    },
+    {
+     "t": 156.809,
+     "type": "clip",
+     "media": "2293701f",
+     "src_in": 27.7,
+     "team": "T02",
+     "pin": true,
+     "f0": 4704,
+     "frames": 94
+    }
+   ]
+  },
+  {
+   "id": "N07",
+   "f0": 4798,
+   "f1": 4968,
+   "items": [
+    {
+     "t": 159.921,
+     "type": "weavecard",
+     "team": "T03",
+     "pin": true,
+     "f0": 4798,
+     "frames": 62
+    },
+    {
+     "t": 161.987,
+     "type": "clip",
+     "media": "5ffdccd1",
+     "src_in": 22.5,
+     "team": "T03",
+     "pin": true,
+     "f0": 4860,
+     "frames": 108
+    }
+   ]
+  },
+  {
+   "id": "N08",
+   "f0": 4968,
+   "f1": 5356,
+   "items": [
+    {
+     "t": 165.609,
+     "type": "weavecard",
+     "team": "T04",
+     "pin": true,
+     "f0": 4968,
+     "frames": 62
+    },
+    {
+     "t": 167.676,
+     "type": "clip",
+     "media": "90d05404",
+     "src_in": 0.4,
+     "team": "T04",
+     "pin": true,
+     "f0": 5030,
+     "frames": 109
+    },
+    {
+     "t": 171.298,
+     "type": "clip",
+     "media": "90d05404",
+     "src_in": 19.4,
+     "team": "T04",
+     "pin": true,
+     "f0": 5139,
+     "frames": 109
+    },
+    {
+     "t": 174.921,
+     "type": "clip",
+     "media": "90d05404",
+     "src_in": 31.4,
+     "team": "T04",
+     "pin": true,
+     "f0": 5248,
+     "frames": 108
+    }
+   ]
+  },
+  {
+   "id": "N09",
+   "f0": 5356,
+   "f1": 5838,
+   "items": [
+    {
+     "t": 178.543,
+     "type": "split",
+     "a": [
+      "f98fc617",
+      118.5
+     ],
+     "b": [
+      "2293701f",
+      120.0
+     ],
+     "pin": true,
+     "note": "chorus \"Iba-ibang landas, iisang pamilya\": W252F | Hope",
+     "f0": 5356,
+     "frames": 109
+    },
+    {
+     "t": 182.165,
+     "type": "split",
+     "a": [
+      "f0c2ff45",
+      138.5
+     ],
+     "b": [
+      "90d05404",
+      124.5
+     ],
+     "pin": true,
+     "note": "Faith | Love",
+     "f0": 5465,
+     "frames": 124
+    },
+    {
+     "t": 186.298,
+     "type": "split",
+     "a": [
+      "0bc8350e",
+      24.0
+     ],
+     "b": [
+      "8d8f9516",
+      0.5
+     ],
+     "pin": true,
+     "note": "N420F | crowd",
+     "f0": 5589,
+     "frames": 124
+    },
+    {
+     "t": 190.432,
+     "type": "clip",
+     "media": "03b83111",
+     "src_in": 8.0,
+     "pin": true,
+     "note": "crowd cheering",
+     "f0": 5713,
+     "frames": 125
+    }
+   ]
+  },
+  {
+   "id": "N10",
+   "f0": 5838,
+   "f1": 6101,
+   "items": [
+    {
+     "t": 194.588,
+     "type": "weavecard",
+     "team": "T05",
+     "pin": true,
+     "f0": 5838,
+     "frames": 61
+    },
+    {
+     "t": 196.631,
+     "type": "clip",
+     "media": "29f40328",
+     "src_in": 100.5,
+     "team": "T05",
+     "pin": true,
+     "f0": 5899,
+     "frames": 93
+    },
+    {
+     "t": 199.743,
+     "type": "clip",
+     "media": "29f40328",
+     "src_in": 220.5,
+     "team": "T05",
+     "pin": true,
+     "f0": 5992,
+     "frames": 109
+    }
+   ]
+  },
+  {
+   "id": "N11",
+   "f0": 6101,
+   "f1": 6893,
+   "items": [
+    {
+     "t": 203.365,
+     "type": "strip5",
+     "pin": true,
+     "clips": [
+      [
+       "f98fc617",
+       136.0
+      ],
+      [
+       "2293701f",
+       62.0
+      ],
+      [
+       "f0c2ff45",
+       168.5
+      ],
+      [
+       "90d05404",
+       154.5
+      ],
+      [
+       "0bc8350e",
+       231.0
+      ]
+     ],
+     "note": "\"Limang grupo, limang talento\": all five, equal width",
+     "f0": 6101,
+     "frames": 78
+    },
+    {
+     "t": 205.966,
+     "type": "gfx",
+     "path": "G01_islands_lighting_up.mp4",
+     "src_in": 0,
+     "note": "\"Mula Luzon, Visayas, Mindanao\"",
+     "f0": 6179,
+     "frames": 170
+    },
+    {
+     "t": 211.631,
+     "type": "winner",
+     "note": "M10 + WINNER over G10 gold rain on \"Dayang Dayang!\"",
+     "f0": 6349,
+     "frames": 155
+    },
+    {
+     "t": 216.809,
+     "type": "clip",
+     "media": "90d05404",
+     "src_in": 212.5,
+     "team": "T04",
+     "note": "the winners, real footage (\"Kayo ang panalo!\")",
+     "f0": 6504,
+     "frames": 63
+    },
+    {
+     "t": 218.899,
+     "type": "clip",
+     "media": "0d69b757",
+     "src_in": 0.2,
+     "note": "\"Pero bawat grupo, may husay\": all performers on stage",
+     "f0": 6567,
+     "frames": 93
+    },
+    {
+     "t": 221.988,
+     "type": "clip",
+     "media": "26dea2f3",
+     "src_in": 0.5,
+     "f0": 6660,
+     "frames": 78
+    },
+    {
+     "t": 224.588,
+     "type": "clip",
+     "media": "d05ac4e8",
+     "src_in": 12.5,
+     "natural": 0.9,
+     "note": "applause lift (live sound)",
+     "f0": 6738,
+     "frames": 77
+    },
+    {
+     "t": 227.166,
+     "type": "clip",
+     "media": "7936257d",
+     "src_in": 34.5,
+     "f0": 6815,
+     "frames": 78
+    }
+   ]
+  },
+  {
+   "id": "N12",
+   "f0": 6893,
+   "f1": 8196,
+   "items": [
+    {
+     "t": 229.766,
+     "type": "clip",
+     "media": "38454958",
+     "src_in": 10.0,
+     "note": "drop: dance circle",
+     "f0": 6893,
+     "frames": 123
+    },
+    {
+     "t": 233.876,
+     "type": "clip",
+     "media": "03b83111",
+     "src_in": 36.5,
+     "f0": 7016,
+     "frames": 124
+    },
+    {
+     "t": 238.009,
+     "type": "clip",
+     "media": "32d1594d",
+     "src_in": 14.5,
+     "f0": 7140,
+     "frames": 125
+    },
+    {
+     "t": 242.166,
+     "type": "clip",
+     "media": "dbc9a4a1",
+     "src_in": 31.0,
+     "f0": 7265,
+     "frames": 124
+    },
+    {
+     "t": 246.299,
+     "type": "clip",
+     "media": "64867eff",
+     "src_in": 0.2,
+     "note": "\"regalo at ngiti ng nagwagi\"",
+     "f0": 7389,
+     "frames": 124
+    },
+    {
+     "t": 250.432,
+     "type": "clip",
+     "media": "60915db1",
+     "src_in": 0.8,
+     "note": "\"Sa birthday\": candles lit",
+     "f0": 7513,
+     "frames": 63
+    },
+    {
+     "t": 252.522,
+     "type": "clip",
+     "media": "82715a22",
+     "src_in": 0.5,
+     "f0": 7576,
+     "frames": 62
+    },
+    {
+     "t": 254.588,
+     "type": "clip",
+     "media": "872b34cf",
+     "src_in": 0.5,
+     "f0": 7638,
+     "frames": 62
+    },
+    {
+     "t": 256.655,
+     "type": "clip",
+     "media": "789811a5",
+     "src_in": 0.2,
+     "note": "\"Sama-sama sa isang malaking larawan\"",
+     "f0": 7700,
+     "frames": 62
+    },
+    {
+     "t": 258.721,
+     "type": "clip",
+     "media": "4d86600f",
+     "src_in": 22.5,
+     "note": "prayer over the celebrants",
+     "f0": 7762,
+     "frames": 124
+    },
+    {
+     "t": 262.855,
+     "type": "clip",
+     "media": "cbef1461",
+     "src_in": 0.5,
+     "f0": 7886,
+     "frames": 124
+    },
+    {
+     "t": 266.988,
+     "type": "split",
+     "a": [
+      "a2795a1f",
+      13.0
+     ],
+     "b": [
+      "0f1ebacf",
+      0.5
+     ],
+     "f0": 8010,
+     "frames": 124
+    },
+    {
+     "t": 271.144,
+     "type": "clip",
+     "media": "a8752e93",
+     "src_in": 0.2,
+     "f0": 8134,
+     "frames": 62
+    }
+   ]
+  },
+  {
+   "id": "N13",
+   "f0": 8196,
+   "f1": 8952,
+   "items": [
+    {
+     "t": 273.211,
+     "type": "gfx",
+     "path": "G11_parol_fireworks.mp4",
+     "src_in": 0,
+     "note": "biggest hit",
+     "f0": 8196,
+     "frames": 94
+    },
+    {
+     "t": 276.322,
+     "type": "gallery",
+     "photos": [
+      "016b9d20",
+      "39672943",
+      "44dec90d",
+      "5208d821",
+      "5c3dc79b",
+      "cc681d2c"
+     ],
+     "note": "M06 photo wall",
+     "f0": 8290,
+     "frames": 220
+    },
+    {
+     "t": 283.683,
+     "type": "photo",
+     "media": "d17ff2e7",
+     "note": "HERO group photo on the 287.2 file-time birit",
+     "f0": 8510,
+     "frames": 79
+    },
+    {
+     "t": 286.284,
+     "type": "closing",
+     "note": "M12 over G12 parol dimming; natural resolution, no fade",
+     "f0": 8589,
+     "frames": 363
+    }
+   ]
+  }
+ ],
+ "overlays": [
+  {
+   "t": 17.336,
+   "kind": "alpha",
+   "path": "/Users/shawndabi/SDE/job/titles/opening.mov",
+   "halo": true,
+   "note": "3D opening title",
+   "f0": 520
+  },
+  {
+   "t": 23.44,
+   "kind": "key",
+   "path": "/Users/shawndabi/SDE/nde_assets/muse/M08_wash_24f_L2R.mp4",
+   "frames": 24,
+   "note": "M08 clean light wash",
+   "f0": 703
+  },
+  {
+   "t": 55.14,
+   "kind": "key",
+   "path": "/Users/shawndabi/SDE/nde_assets/muse/M08_wash_24f_R2L.mp4",
+   "frames": 24,
+   "note": "M08 clean light wash",
+   "f0": 1654
+  },
+  {
+   "t": 131.076,
+   "kind": "key",
+   "path": "/Users/shawndabi/SDE/nde_assets/muse/M08_wash_24f_L2R.mp4",
+   "frames": 24,
+   "note": "M08 clean light wash",
+   "f0": 3932
+  },
+  {
+   "t": 151.254,
+   "kind": "key",
+   "path": "/Users/shawndabi/SDE/nde_assets/muse/M08_wash_24f_R2L.mp4",
+   "frames": 24,
+   "note": "M08 clean light wash",
+   "f0": 4538
+  },
+  {
+   "t": 159.521,
+   "kind": "key",
+   "path": "/Users/shawndabi/SDE/nde_assets/muse/M08_wash_24f_L2R.mp4",
+   "frames": 24,
+   "note": "M08 clean light wash",
+   "f0": 4786
+  },
+  {
+   "t": 165.209,
+   "kind": "key",
+   "path": "/Users/shawndabi/SDE/nde_assets/muse/M08_wash_24f_R2L.mp4",
+   "frames": 24,
+   "note": "M08 clean light wash",
+   "f0": 4956
+  },
+  {
+   "t": 194.188,
+   "kind": "key",
+   "path": "/Users/shawndabi/SDE/nde_assets/muse/M08_wash_24f_L2R.mp4",
+   "frames": 24,
+   "note": "M08 clean light wash",
+   "f0": 5826
+  },
+  {
+   "t": 178.143,
+   "kind": "key",
+   "path": "/Users/shawndabi/SDE/nde_assets/muse/M08_wash_24f_R2L.mp4",
+   "frames": 24,
+   "note": "M08 clean light wash",
+   "f0": 5344
+  },
+  {
+   "t": 229.43699999999998,
+   "kind": "key",
+   "path": "/Users/shawndabi/SDE/nde_assets/muse/M08_wash_24f_L2R.mp4",
+   "frames": 24,
+   "note": "M08 clean light wash",
+   "f0": 6883
+  },
+  {
+   "t": 55.50666666666667,
+   "kind": "key",
+   "path": "/Users/shawndabi/SDE/nde_assets/muse/G03_rock_energy_burst.mp4",
+   "src_in": 30,
+   "frames": 50,
+   "fade_out": 0.6,
+   "note": "G03 burst on the drop",
+   "f0": 1665
+  },
+  {
+   "t": 229.80366666666666,
+   "kind": "key",
+   "path": "/Users/shawndabi/SDE/nde_assets/muse/G03_rock_energy_burst.mp4",
+   "src_in": 30,
+   "frames": 50,
+   "fade_out": 0.6,
+   "note": "G03 burst on the drop",
+   "f0": 6894
+  }
+ ],
+ "lyrics": [
+  {
+   "start": 9.836,
+   "end": 12.936,
+   "text": "Sa arko't puno, kumikislap ang ilaw,",
+   "words": [
+    "Sa",
+    "arko't",
+    "puno,",
+    "kumikislap",
+    "ang",
+    "ilaw,"
+   ],
+   "word_t": [
+    9.836,
+    10.072,
+    10.545,
+    10.959,
+    11.669,
+    11.964
+   ],
+   "palette": "goldwhite"
+  },
+  {
+   "start": 13.136,
+   "end": 17.236,
+   "text": "Akyat sa Suntec, room six-oh-six!",
+   "words": [
+    "Akyat",
+    "sa",
+    "Suntec,",
+    "room",
+    "six-oh-six!"
+   ],
+   "word_t": [
+    13.136,
+    13.739,
+    14.084,
+    14.86,
+    15.377
+   ],
+   "palette": "goldwhite"
+  },
+  {
+   "start": 17.336,
+   "end": 23.836,
+   "text": "Halina, halina, sama-sama!",
+   "words": [
+    "Halina,",
+    "halina,",
+    "sama-sama!"
+   ],
+   "word_t": [
+    17.336,
+    18.935,
+    20.534
+   ],
+   "palette": "goldwhite"
+  },
+  {
+   "start": 29.836,
+   "end": 31.636,
+   "text": "Disyembre sais, Singapore ang tagpuan,",
+   "words": [
+    "Disyembre",
+    "sais,",
+    "Singapore",
+    "ang",
+    "tagpuan,"
+   ],
+   "word_t": [
+    29.836,
+    30.205,
+    30.44,
+    30.809,
+    30.977
+   ],
+   "palette": "goldwhite"
+  },
+  {
+   "start": 31.636,
+   "end": 33.636,
+   "text": "Suntec City, six-oh-six ang puntahan!",
+   "words": [
+    "Suntec",
+    "City,",
+    "six-oh-six",
+    "ang",
+    "puntahan!"
+   ],
+   "word_t": [
+    31.636,
+    31.941,
+    32.208,
+    32.666,
+    32.856
+   ],
+   "palette": "goldwhite"
+  },
+  {
+   "start": 33.636,
+   "end": 35.536,
+   "text": "Akyat sa escalator, kita mo ang ilaw,",
+   "words": [
+    "Akyat",
+    "sa",
+    "escalator,",
+    "kita",
+    "mo",
+    "ang",
+    "ilaw,"
+   ],
+   "word_t": [
+    33.636,
+    33.878,
+    34.017,
+    34.432,
+    34.64,
+    34.779,
+    34.952
+   ],
+   "palette": "goldwhite"
+  },
+  {
+   "start": 35.536,
+   "end": 37.536,
+   "text": "Paskong Pinoy, halina't makisaya na!",
+   "words": [
+    "Paskong",
+    "Pinoy,",
+    "halina't",
+    "makisaya",
+    "na!"
+   ],
+   "word_t": [
+    35.536,
+    35.887,
+    36.2,
+    36.59,
+    36.981
+   ],
+   "palette": "goldwhite"
+  },
+  {
+   "start": 37.536,
+   "end": 39.436,
+   "text": "May parol, may banig, makulay ang paligid,",
+   "words": [
+    "May",
+    "parol,",
+    "may",
+    "banig,",
+    "makulay",
+    "ang",
+    "paligid,"
+   ],
+   "word_t": [
+    37.536,
+    37.692,
+    37.941,
+    38.097,
+    38.346,
+    38.627,
+    38.782
+   ],
+   "palette": "goldwhite"
+  },
+  {
+   "start": 39.436,
+   "end": 41.336,
+   "text": "Ngiti ng bawat isa, saya'y 'di mapigil.",
+   "words": [
+    "Ngiti",
+    "ng",
+    "bawat",
+    "isa,",
+    "saya'y",
+    "'di",
+    "mapigil."
+   ],
+   "word_t": [
+    39.436,
+    39.668,
+    39.801,
+    40.033,
+    40.232,
+    40.497,
+    40.663
+   ],
+   "palette": "goldwhite"
+  },
+  {
+   "start": 41.336,
+   "end": 43.336,
+   "text": "Berde't pulang regalo, handog sa isa't isa,",
+   "words": [
+    "Berde't",
+    "pulang",
+    "regalo,",
+    "handog",
+    "sa",
+    "isa't",
+    "isa,"
+   ],
+   "word_t": [
+    41.336,
+    41.625,
+    41.883,
+    42.172,
+    42.429,
+    42.558,
+    42.783
+   ],
+   "palette": "goldwhite"
+  },
+  {
+   "start": 43.336,
+   "end": 45.336,
+   "text": "Malayo man sa bayan, dito may pamilya!",
+   "words": [
+    "Malayo",
+    "man",
+    "sa",
+    "bayan,",
+    "dito",
+    "may",
+    "pamilya!"
+   ],
+   "word_t": [
+    43.336,
+    43.621,
+    43.799,
+    43.942,
+    44.227,
+    44.441,
+    44.619
+   ],
+   "palette": "goldwhite"
+  },
+  {
+   "start": 45.336,
+   "end": 49.836,
+   "text": "Iba-ibang kuwento, pero iisa ang saya,",
+   "words": [
+    "Iba-ibang",
+    "kuwento,",
+    "pero",
+    "iisa",
+    "ang",
+    "saya,"
+   ],
+   "word_t": [
+    45.336,
+    46.238,
+    47.058,
+    47.55,
+    48.042,
+    48.452
+   ],
+   "palette": "goldwhite"
+  },
+  {
+   "start": 49.836,
+   "end": 55.336,
+   "text": "Sa biyaya ni Kristo, walang nag-iisa!",
+   "words": [
+    "Sa",
+    "biyaya",
+    "ni",
+    "Kristo,",
+    "walang",
+    "nag-iisa!"
+   ],
+   "word_t": [
+    49.836,
+    50.246,
+    51.066,
+    51.476,
+    52.398,
+    53.218
+   ],
+   "palette": "goldwhite"
+  },
+  {
+   "start": 55.536,
+   "end": 59.636,
+   "text": "Iba-ibang landas, iisang pamilya!",
+   "words": [
+    "Iba-ibang",
+    "landas,",
+    "iisang",
+    "pamilya!"
+   ],
+   "word_t": [
+    55.536,
+    56.509,
+    57.305,
+    58.013
+   ],
+   "palette": "cycle"
+  },
+  {
+   "start": 59.636,
+   "end": 64.136,
+   "text": "Itaas ang kamay, isigaw ang saya!",
+   "words": [
+    "Itaas",
+    "ang",
+    "kamay,",
+    "isigaw",
+    "ang",
+    "saya!"
+   ],
+   "word_t": [
+    59.636,
+    60.282,
+    60.743,
+    61.481,
+    62.219,
+    62.68
+   ],
+   "palette": "cycle"
+  },
+  {
+   "start": 64.136,
+   "end": 68.136,
+   "text": "Kahit malayo sa ating bayan,",
+   "words": [
+    "Kahit",
+    "malayo",
+    "sa",
+    "ating",
+    "bayan,"
+   ],
+   "word_t": [
+    64.136,
+    64.811,
+    65.583,
+    65.969,
+    66.644
+   ],
+   "palette": "cycle"
+  },
+  {
+   "start": 68.136,
+   "end": 72.336,
+   "text": "Dito sa piling n'yo, may tahanan!",
+   "words": [
+    "Dito",
+    "sa",
+    "piling",
+    "n'yo,",
+    "may",
+    "tahanan!"
+   ],
+   "word_t": [
+    68.136,
+    68.653,
+    68.997,
+    69.686,
+    70.288,
+    70.719
+   ],
+   "palette": "cycle"
+  },
+  {
+   "start": 72.336,
+   "end": 76.536,
+   "text": "Sa pag-ibig ni Kristo, tayo'y nagkakaisa,",
+   "words": [
+    "Sa",
+    "pag-ibig",
+    "ni",
+    "Kristo,",
+    "tayo'y",
+    "nagkakaisa,"
+   ],
+   "word_t": [
+    72.336,
+    72.623,
+    73.341,
+    73.628,
+    74.273,
+    74.847
+   ],
+   "palette": "cycle"
+  },
+  {
+   "start": 76.536,
+   "end": 80.536,
+   "text": "Ito ang Pasko, ating biyaya!",
+   "words": [
+    "Ito",
+    "ang",
+    "Pasko,",
+    "ating",
+    "biyaya!"
+   ],
+   "word_t": [
+    76.536,
+    77.018,
+    77.501,
+    78.272,
+    78.948
+   ],
+   "palette": "goldwhite"
+  },
+  {
+   "start": 80.536,
+   "end": 84.536,
+   "text": "Sa tunog ng gitara at bawat awitin,",
+   "words": [
+    "Sa",
+    "tunog",
+    "ng",
+    "gitara",
+    "at",
+    "bawat",
+    "awitin,"
+   ],
+   "word_t": [
+    80.536,
+    80.841,
+    81.375,
+    81.68,
+    82.29,
+    82.596,
+    83.129
+   ],
+   "palette": "goldwhite"
+  },
+  {
+   "start": 84.536,
+   "end": 89.436,
+   "text": "Pangalan Mo, Hesus, aming pupurihin.",
+   "words": [
+    "Pangalan",
+    "Mo,",
+    "Hesus,",
+    "aming",
+    "pupurihin."
+   ],
+   "word_t": [
+    84.536,
+    85.493,
+    85.971,
+    86.736,
+    87.406
+   ],
+   "palette": "goldwhite"
+  },
+  {
+   "start": 89.436,
+   "end": 93.336,
+   "text": "Mga kamay ay sabay na itinaas,",
+   "words": [
+    "Mga",
+    "kamay",
+    "ay",
+    "sabay",
+    "na",
+    "itinaas,"
+   ],
+   "word_t": [
+    89.436,
+    89.868,
+    90.473,
+    90.819,
+    91.424,
+    91.77
+   ],
+   "palette": "goldwhite"
+  },
+  {
+   "start": 93.336,
+   "end": 97.336,
+   "text": "Sa piling Mo, may ligaya at lakas.",
+   "words": [
+    "Sa",
+    "piling",
+    "Mo,",
+    "may",
+    "ligaya",
+    "at",
+    "lakas."
+   ],
+   "word_t": [
+    93.336,
+    93.648,
+    94.273,
+    94.664,
+    95.054,
+    95.679,
+    95.991
+   ],
+   "palette": "goldwhite"
+  },
+  {
+   "start": 97.336,
+   "end": 100.336,
+   "text": "Ikaw ang pag-asa,",
+   "words": [
+    "Ikaw",
+    "ang",
+    "pag-asa,"
+   ],
+   "word_t": [
+    97.336,
+    98.039,
+    98.625
+   ],
+   "palette": "goldwhite"
+  },
+  {
+   "start": 100.336,
+   "end": 106.836,
+   "text": "Ikaw ang dahilan ng aming Pasko!",
+   "words": [
+    "Ikaw",
+    "ang",
+    "dahilan",
+    "ng",
+    "aming",
+    "Pasko!"
+   ],
+   "word_t": [
+    100.336,
+    101.156,
+    101.839,
+    103.069,
+    103.616,
+    104.573
+   ],
+   "palette": "goldwhite"
+  },
+  {
+   "start": 107.336,
+   "end": 110.136,
+   "text": "Sa dilim, ang kandila'y nagbibigay-liwanag,",
+   "words": [
+    "Sa",
+    "dilim,",
+    "ang",
+    "kandila'y",
+    "nagbibigay-liwanag,"
+   ],
+   "word_t": [
+    107.336,
+    107.523,
+    107.898,
+    108.133,
+    108.648
+   ],
+   "palette": "bridge"
+  },
+  {
+   "start": 110.136,
+   "end": 112.336,
+   "text": "Ang Iyong Salita, sa aming puso'y tatak.",
+   "words": [
+    "Ang",
+    "Iyong",
+    "Salita,",
+    "sa",
+    "aming",
+    "puso'y",
+    "tatak."
+   ],
+   "word_t": [
+    110.136,
+    110.324,
+    110.587,
+    110.925,
+    111.076,
+    111.339,
+    111.639
+   ],
+   "palette": "bridge"
+  },
+  {
+   "start": 112.336,
+   "end": 114.536,
+   "text": "Habang ang pastor ay nananalangin,",
+   "words": [
+    "Habang",
+    "ang",
+    "pastor",
+    "ay",
+    "nananalangin,"
+   ],
+   "word_t": [
+    112.336,
+    112.697,
+    112.922,
+    113.283,
+    113.463
+   ],
+   "palette": "bridge"
+  },
+  {
+   "start": 114.536,
+   "end": 116.736,
+   "text": "Sa munting apoy, ang pag-asa'y maningning.",
+   "words": [
+    "Sa",
+    "munting",
+    "apoy,",
+    "ang",
+    "pag-asa'y",
+    "maningning."
+   ],
+   "word_t": [
+    114.536,
+    114.683,
+    115.015,
+    115.272,
+    115.456,
+    115.861
+   ],
+   "palette": "bridge"
+  },
+  {
+   "start": 116.736,
+   "end": 118.936,
+   "text": "Sa bawat awit sa liwanag ng kandila,",
+   "words": [
+    "Sa",
+    "bawat",
+    "awit",
+    "sa",
+    "liwanag",
+    "ng",
+    "kandila,"
+   ],
+   "word_t": [
+    116.736,
+    116.9,
+    117.187,
+    117.433,
+    117.597,
+    117.966,
+    118.13
+   ],
+   "palette": "bridge"
+  },
+  {
+   "start": 118.936,
+   "end": 121.136,
+   "text": "Sa katahimikan, Ikaw ang aming kasama.",
+   "words": [
+    "Sa",
+    "katahimikan,",
+    "Ikaw",
+    "ang",
+    "aming",
+    "kasama."
+   ],
+   "word_t": [
+    118.936,
+    119.096,
+    119.658,
+    119.898,
+    120.099,
+    120.379
+   ],
+   "palette": "bridge"
+  },
+  {
+   "start": 121.136,
+   "end": 123.236,
+   "text": "Salamat, Hesus, sa pag-ibig Mong tunay.",
+   "words": [
+    "Salamat,",
+    "Hesus,",
+    "sa",
+    "pag-ibig",
+    "Mong",
+    "tunay."
+   ],
+   "word_t": [
+    121.136,
+    121.51,
+    121.81,
+    121.96,
+    122.334,
+    122.559
+   ],
+   "palette": "bridge"
+  },
+  {
+   "start": 123.236,
+   "end": 126.836,
+   "text": "Salamat, Hesus, Ikaw ang liwanag ng aming buhay.",
+   "words": [
+    "Salamat,",
+    "Hesus,",
+    "Ikaw",
+    "ang",
+    "liwanag",
+    "ng",
+    "aming",
+    "buhay."
+   ],
+   "word_t": [
+    123.236,
+    123.754,
+    124.168,
+    124.479,
+    124.738,
+    125.204,
+    125.411,
+    125.774
+   ],
+   "palette": "bridge"
+  },
+  {
+   "start": 131.336,
+   "end": 135.336,
+   "text": "Double-you! Two! Five! Two! Eff! Si-si-wit!",
+   "words": [
+    "Double-you!",
+    "Two!",
+    "Five!",
+    "Two!",
+    "Eff!",
+    "Si-si-wit!"
+   ],
+   "word_t": [
+    131.336,
+    132.189,
+    132.582,
+    133.042,
+    133.435,
+    133.829
+   ],
+   "palette": "team:T01"
+  },
+  {
+   "start": 135.336,
+   "end": 139.136,
+   "text": "Pula't itim, sa indak ay buhay!",
+   "words": [
+    "Pula't",
+    "itim,",
+    "sa",
+    "indak",
+    "ay",
+    "buhay!"
+   ],
+   "word_t": [
+    135.336,
+    135.992,
+    136.566,
+    136.894,
+    137.468,
+    137.796
+   ],
+   "palette": "team:T01"
+  },
+  {
+   "start": 139.136,
+   "end": 143.136,
+   "text": "Pula't itim, sa indak ay buhay!",
+   "words": [
+    "Pula't",
+    "itim,",
+    "sa",
+    "indak",
+    "ay",
+    "buhay!"
+   ],
+   "word_t": [
+    139.136,
+    139.827,
+    140.431,
+    140.776,
+    141.38,
+    141.725
+   ],
+   "palette": "team:T01"
+  },
+  {
+   "start": 151.536,
+   "end": 155.336,
+   "text": "Group Hope! Kuratsa Pantomina!",
+   "words": [
+    "Group",
+    "Hope!",
+    "Kuratsa",
+    "Pantomina!"
+   ],
+   "word_t": [
+    151.536,
+    152.159,
+    152.782,
+    153.584
+   ],
+   "palette": "team:T02"
+  },
+  {
+   "start": 155.336,
+   "end": 159.536,
+   "text": "Bughaw at puti, bulaklak at luntiang guwantes!",
+   "words": [
+    "Bughaw",
+    "at",
+    "puti,",
+    "bulaklak",
+    "at",
+    "luntiang",
+    "guwantes!"
+   ],
+   "word_t": [
+    155.336,
+    155.846,
+    156.101,
+    156.548,
+    157.186,
+    157.441,
+    158.078
+   ],
+   "palette": "team:T02"
+  },
+  {
+   "start": 159.836,
+   "end": 162.336,
+   "text": "Group Faith! Itik-Itik!",
+   "words": [
+    "Group",
+    "Faith!",
+    "Itik-Itik!"
+   ],
+   "word_t": [
+    159.836,
+    160.367,
+    160.975
+   ],
+   "palette": "team:T03"
+  },
+  {
+   "start": 162.336,
+   "end": 165.836,
+   "text": "Dilaw at lila, ang saya ng bawat hakbang!",
+   "words": [
+    "Dilaw",
+    "at",
+    "lila,",
+    "ang",
+    "saya",
+    "ng",
+    "bawat",
+    "hakbang!"
+   ],
+   "word_t": [
+    162.336,
+    162.738,
+    162.967,
+    163.369,
+    163.656,
+    164.001,
+    164.23,
+    164.632
+   ],
+   "palette": "team:T03"
+  },
+  {
+   "start": 165.836,
+   "end": 169.536,
+   "text": "Dayang Dayang!",
+   "words": [
+    "Dayang",
+    "Dayang!"
+   ],
+   "word_t": [
+    165.836,
+    167.264
+   ],
+   "palette": "team:T04"
+  },
+  {
+   "start": 169.536,
+   "end": 176.836,
+   "text": "Kahel na malong, perlas na kumikinang!",
+   "words": [
+    "Kahel",
+    "na",
+    "malong,",
+    "perlas",
+    "na",
+    "kumikinang!"
+   ],
+   "word_t": [
+    169.536,
+    170.467,
+    170.999,
+    172.196,
+    173.261,
+    173.793
+   ],
+   "palette": "team:T04"
+  },
+  {
+   "start": 178.336,
+   "end": 182.136,
+   "text": "Iba-ibang landas, iisang pamilya!",
+   "words": [
+    "Iba-ibang",
+    "landas,",
+    "iisang",
+    "pamilya!"
+   ],
+   "word_t": [
+    178.336,
+    179.238,
+    179.976,
+    180.632
+   ],
+   "palette": "cycle"
+  },
+  {
+   "start": 182.136,
+   "end": 186.136,
+   "text": "Itaas ang kamay, isigaw ang saya!",
+   "words": [
+    "Itaas",
+    "ang",
+    "kamay,",
+    "isigaw",
+    "ang",
+    "saya!"
+   ],
+   "word_t": [
+    182.136,
+    182.71,
+    183.12,
+    183.776,
+    184.432,
+    184.842
+   ],
+   "palette": "cycle"
+  },
+  {
+   "start": 186.136,
+   "end": 190.336,
+   "text": "Kahit malayo sa ating bayan,",
+   "words": [
+    "Kahit",
+    "malayo",
+    "sa",
+    "ating",
+    "bayan,"
+   ],
+   "word_t": [
+    186.136,
+    186.845,
+    187.655,
+    188.061,
+    188.77
+   ],
+   "palette": "cycle"
+  },
+  {
+   "start": 190.336,
+   "end": 194.336,
+   "text": "Dito sa piling n'yo, may tahanan!",
+   "words": [
+    "Dito",
+    "sa",
+    "piling",
+    "n'yo,",
+    "may",
+    "tahanan!"
+   ],
+   "word_t": [
+    190.336,
+    190.828,
+    191.156,
+    191.812,
+    192.386,
+    192.796
+   ],
+   "palette": "cycle"
+  },
+  {
+   "start": 198.636,
+   "end": 203.136,
+   "text": "Gintong pamaypay, kawayan at luntiang malong!",
+   "words": [
+    "Gintong",
+    "pamaypay,",
+    "kawayan",
+    "at",
+    "luntiang",
+    "malong!"
+   ],
+   "word_t": [
+    198.636,
+    199.275,
+    200.055,
+    200.694,
+    200.978,
+    201.687
+   ],
+   "palette": "team:T05"
+  },
+  {
+   "start": 203.136,
+   "end": 205.936,
+   "text": "Limang grupo, limang talento, bawat indak, sariling kuwento!",
+   "words": [
+    "Limang",
+    "grupo,",
+    "limang",
+    "talento,",
+    "bawat",
+    "indak,",
+    "sariling",
+    "kuwento!"
+   ],
+   "word_t": [
+    203.136,
+    203.402,
+    203.668,
+    203.935,
+    204.267,
+    204.5,
+    204.766,
+    205.099
+   ],
+   "palette": "cycle"
+  },
+  {
+   "start": 205.936,
+   "end": 211.836,
+   "text": "Mula Luzon, Visayas, Mindanao, kulturang Pinoy, ating itanghal! Hey!",
+   "words": [
+    "Mula",
+    "Luzon,",
+    "Visayas,",
+    "Mindanao,",
+    "kulturang",
+    "Pinoy,",
+    "ating",
+    "itanghal!",
+    "Hey!"
+   ],
+   "word_t": [
+    205.936,
+    206.308,
+    206.804,
+    207.425,
+    208.107,
+    208.789,
+    209.285,
+    209.72,
+    210.402
+   ],
+   "palette": "goldwhite"
+  },
+  {
+   "start": 211.836,
+   "end": 216.336,
+   "text": "Dayang Dayang! Da-dayang-dayang!",
+   "words": [
+    "Dayang",
+    "Dayang!",
+    "Da-dayang-dayang!"
+   ],
+   "word_t": [
+    211.836,
+    212.656,
+    213.579
+   ],
+   "palette": "team:T04"
+  },
+  {
+   "start": 216.336,
+   "end": 219.136,
+   "text": "Kayo ang panalo!",
+   "words": [
+    "Kayo",
+    "ang",
+    "panalo!"
+   ],
+   "word_t": [
+    216.336,
+    217.025,
+    217.599
+   ],
+   "palette": "team:T04"
+  },
+  {
+   "start": 219.136,
+   "end": 222.136,
+   "text": "Pero bawat grupo, may husay na taglay!",
+   "words": [
+    "Pero",
+    "bawat",
+    "grupo,",
+    "may",
+    "husay",
+    "na",
+    "taglay!"
+   ],
+   "word_t": [
+    219.136,
+    219.457,
+    219.831,
+    220.259,
+    220.526,
+    220.901,
+    221.115
+   ],
+   "palette": "goldwhite"
+  },
+  {
+   "start": 222.136,
+   "end": 224.336,
+   "text": "Limang talento, iisang saya,",
+   "words": [
+    "Limang",
+    "talento,",
+    "iisang",
+    "saya,"
+   ],
+   "word_t": [
+    222.136,
+    222.573,
+    223.12,
+    223.557
+   ],
+   "palette": "cycle"
+  },
+  {
+   "start": 224.336,
+   "end": 229.836,
+   "text": "Palakpakan para sa buong pamilya!",
+   "words": [
+    "Palakpakan",
+    "para",
+    "sa",
+    "buong",
+    "pamilya!"
+   ],
+   "word_t": [
+    224.336,
+    225.724,
+    226.418,
+    226.88,
+    227.69
+   ],
+   "palette": "goldwhite"
+  },
+  {
+   "start": 229.836,
+   "end": 233.436,
+   "text": "Iba-ibang landas, iisang pamilya!",
+   "words": [
+    "Iba-ibang",
+    "landas,",
+    "iisang",
+    "pamilya!"
+   ],
+   "word_t": [
+    229.836,
+    230.691,
+    231.39,
+    232.011
+   ],
+   "palette": "cycle"
+  },
+  {
+   "start": 233.436,
+   "end": 238.136,
+   "text": "Itaas ang kamay, isigaw ang saya!",
+   "words": [
+    "Itaas",
+    "ang",
+    "kamay,",
+    "isigaw",
+    "ang",
+    "saya!"
+   ],
+   "word_t": [
+    233.436,
+    234.11,
+    234.592,
+    235.363,
+    236.134,
+    236.616
+   ],
+   "palette": "cycle"
+  },
+  {
+   "start": 238.136,
+   "end": 242.136,
+   "text": "Kahit malayo sa ating bayan,",
+   "words": [
+    "Kahit",
+    "malayo",
+    "sa",
+    "ating",
+    "bayan,"
+   ],
+   "word_t": [
+    238.136,
+    238.811,
+    239.583,
+    239.969,
+    240.644
+   ],
+   "palette": "cycle"
+  },
+  {
+   "start": 242.136,
+   "end": 246.336,
+   "text": "Dito sa piling n'yo, may tahanan!",
+   "words": [
+    "Dito",
+    "sa",
+    "piling",
+    "n'yo,",
+    "may",
+    "tahanan!"
+   ],
+   "word_t": [
+    242.136,
+    242.653,
+    242.997,
+    243.686,
+    244.289,
+    244.719
+   ],
+   "palette": "cycle"
+  },
+  {
+   "start": 246.336,
+   "end": 250.336,
+   "text": "Mga bouquet, regalo at ngiti ng nagwagi,",
+   "words": [
+    "Mga",
+    "bouquet,",
+    "regalo",
+    "at",
+    "ngiti",
+    "ng",
+    "nagwagi,"
+   ],
+   "word_t": [
+    246.336,
+    246.678,
+    247.361,
+    247.908,
+    248.181,
+    248.659,
+    248.933
+   ],
+   "palette": "cycle"
+  },
+  {
+   "start": 250.336,
+   "end": 254.536,
+   "text": "Sa birthday at tawanan, kay tamis ng sandali.",
+   "words": [
+    "Sa",
+    "birthday",
+    "at",
+    "tawanan,",
+    "kay",
+    "tamis",
+    "ng",
+    "sandali."
+   ],
+   "word_t": [
+    250.336,
+    250.591,
+    251.229,
+    251.484,
+    252.122,
+    252.441,
+    252.887,
+    253.142
+   ],
+   "palette": "goldwhite"
+  },
+  {
+   "start": 254.536,
+   "end": 257.136,
+   "text": "Taas ang pamaypay, lapit pa, halina!",
+   "words": [
+    "Taas",
+    "ang",
+    "pamaypay,",
+    "lapit",
+    "pa,",
+    "halina!"
+   ],
+   "word_t": [
+    254.536,
+    254.833,
+    255.081,
+    255.627,
+    255.974,
+    256.222
+   ],
+   "palette": "goldwhite"
+  },
+  {
+   "start": 257.136,
+   "end": 259.136,
+   "text": "Sama-sama sa isang malaking larawan!",
+   "words": [
+    "Sama-sama",
+    "sa",
+    "isang",
+    "malaking",
+    "larawan!"
+   ],
+   "word_t": [
+    257.136,
+    257.566,
+    257.722,
+    257.995,
+    258.386
+   ],
+   "palette": "goldwhite"
+  },
+  {
+   "start": 259.136,
+   "end": 261.536,
+   "text": "Hindi sa dami ng regalong natanggap,",
+   "words": [
+    "Hindi",
+    "sa",
+    "dami",
+    "ng",
+    "regalong",
+    "natanggap,"
+   ],
+   "word_t": [
+    259.136,
+    259.456,
+    259.639,
+    259.914,
+    260.097,
+    260.555
+   ],
+   "palette": "goldwhite"
+  },
+  {
+   "start": 261.536,
+   "end": 263.836,
+   "text": "Kundi sa pag-ibig na ating pinagsasaluhan.",
+   "words": [
+    "Kundi",
+    "sa",
+    "pag-ibig",
+    "na",
+    "ating",
+    "pinagsasaluhan."
+   ],
+   "word_t": [
+    261.536,
+    261.805,
+    261.959,
+    262.344,
+    262.498,
+    262.768
+   ],
+   "palette": "goldwhite"
+  },
+  {
+   "start": 263.836,
+   "end": 267.336,
+   "text": "Sa biyaya ni Kristo, walang nag-iisa,",
+   "words": [
+    "Sa",
+    "biyaya",
+    "ni",
+    "Kristo,",
+    "walang",
+    "nag-iisa,"
+   ],
+   "word_t": [
+    263.836,
+    264.097,
+    264.619,
+    264.88,
+    265.467,
+    265.988
+   ],
+   "palette": "goldwhite"
+  },
+  {
+   "start": 267.336,
+   "end": 273.336,
+   "text": "Sa panibagong landas, iisang pamilya!",
+   "words": [
+    "Sa",
+    "panibagong",
+    "landas,",
+    "iisang",
+    "pamilya!"
+   ],
+   "word_t": [
+    267.336,
+    267.794,
+    269.167,
+    270.196,
+    271.112
+   ],
+   "palette": "goldwhite"
+  },
+  {
+   "start": 273.336,
+   "end": 277.336,
+   "text": "Kahit malayo sa ating bayan,",
+   "words": [
+    "Kahit",
+    "malayo",
+    "sa",
+    "ating",
+    "bayan,"
+   ],
+   "word_t": [
+    273.336,
+    274.011,
+    274.783,
+    275.169,
+    275.844
+   ],
+   "palette": "goldwhite"
+  },
+  {
+   "start": 277.336,
+   "end": 282.336,
+   "text": "Sa piling ng Diyos, iisang tahanan!",
+   "words": [
+    "Sa",
+    "piling",
+    "ng",
+    "Diyos,",
+    "iisang",
+    "tahanan!"
+   ],
+   "word_t": [
+    277.336,
+    277.726,
+    278.507,
+    278.898,
+    279.679,
+    280.46
+   ],
+   "palette": "goldwhite"
+  },
+  {
+   "start": 282.336,
+   "end": 286.536,
+   "text": "Iisang pamilya-a-a-a!",
+   "words": [
+    "Iisang",
+    "pamilya-a-a-a!"
+   ],
+   "word_t": [
+    282.336,
+    283.484
+   ],
+   "palette": "goldwhite"
+  },
+  {
+   "start": 286.536,
+   "end": 293.136,
+   "text": "Salamat, Hesus, sa Paskong pinagsaluhan.",
+   "words": [
+    "Salamat,",
+    "Hesus,",
+    "sa",
+    "Paskong",
+    "pinagsaluhan."
+   ],
+   "word_t": [
+    286.536,
+    287.713,
+    288.654,
+    289.124,
+    290.183
+   ],
+   "palette": "goldwhite"
+  },
+  {
+   "start": 293.136,
+   "end": 296.336,
+   "text": "Merry Christmas, pamilya.",
+   "words": [
+    "Merry",
+    "Christmas,",
+    "pamilya."
+   ],
+   "word_t": [
+    293.136,
+    293.769,
+    294.855
+   ],
+   "palette": "goldwhite"
+  }
+ ],
+ "team_blocks": [
+  {
+   "team": "W252F \u00b7 Sisiwit",
+   "start_s": 131.476,
+   "end_s": 151.654,
+   "dur_s": 20.178,
+   "beats": 39,
+   "file_from": 135.14,
+   "file_to": 155.318,
+   "f0": 3944,
+   "f1": 4550,
+   "frames": 606
+  },
+  {
+   "team": "Group Hope \u00b7 Kuratsa Pantomina",
+   "start_s": 151.654,
+   "end_s": 159.921,
+   "dur_s": 8.267,
+   "beats": 16,
+   "file_from": 155.318,
+   "file_to": 163.585,
+   "f0": 4550,
+   "f1": 4798,
+   "frames": 248
+  },
+  {
+   "team": "Group Faith \u00b7 Itik-Itik",
+   "start_s": 159.921,
+   "end_s": 165.609,
+   "dur_s": 5.688,
+   "beats": 11,
+   "file_from": 163.585,
+   "file_to": 169.273,
+   "f0": 4798,
+   "f1": 4968,
+   "frames": 170
+  },
+  {
+   "team": "Group Love \u00b7 Dayang Dayang",
+   "start_s": 165.609,
+   "end_s": 178.543,
+   "dur_s": 12.934,
+   "beats": 25,
+   "file_from": 169.273,
+   "file_to": 182.207,
+   "f0": 4968,
+   "f1": 5356,
+   "frames": 388
+  },
+  {
+   "team": "N420F \u00b7 Singkil",
+   "start_s": 194.588,
+   "end_s": 203.365,
+   "dur_s": 8.777,
+   "beats": 17,
+   "file_from": 198.252,
+   "file_to": 207.029,
+   "note": "card covers the garbled call",
+   "f0": 5838,
+   "f1": 6101,
+   "frames": 263
+  }
+ ]
+}

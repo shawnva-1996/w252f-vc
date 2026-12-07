@@ -23,9 +23,9 @@ HOME = Path.home()
 JOB = HOME / 'SDE/job'                      # read-only
 NJ = HOME / 'SDE/nde_job'                   # NDE work folder
 MUSE = HOME / 'SDE/nde_assets/muse'
-AUDIO = HOME / 'SDE/private/nde/D2_NDE_edit_v1.wav'
+AUDIO = HOME / 'SDE/private/nde/D2_NDE_orig_v1.wav'   # owner 7 Dec: original flow, no cuts (v1 edit: D2_NDE_edit_v1.wav)
 LOCAL = HOME / 'SDE/private/nde/d2_local.json'
-CUT = ENGINE / 'music_maps/d2_cutlist_v1.json'
+CUT = ENGINE / 'music_maps/d2_cutlist_v2_original.json'  # v1 (five equal 8-bar blocks): d2_cutlist_v1.json
 LYR = ENGINE / 'music_maps/d2_iba_ibang_landas_DRAFT.json'
 FONT = HOME / 'Desktop/Tools/w252f-vc/_prelude_local/k3d/fonts/Poppins-ExtraBold.ttf'
 FPS, W, H = 30, 1920, 1080
@@ -69,6 +69,12 @@ def load_cut():
 CUTL, SEGS = load_cut()
 OUT_DUR = CUTL['output_duration_s']
 BLOCKS = CUTL['team_blocks_output_time']
+INTERLUDE = CUTL.get('interlude_output_time')
+POST = -10.843  # v1 times after the showcase -> original-flow output times (file - 3.664)
+
+
+def P(t):
+    return round(t + POST, 3)
 
 
 def out_beats():
@@ -106,22 +112,28 @@ CYCLE, GW, BRIDGE = 'cycle', 'goldwhite', 'bridge'
 
 
 def line_palette(t_out, text):
-    if 106.5 <= t_out < 131.4:
+    if 'Limang' in text:
+        return CYCLE
+    if 106.5 <= t_out < 131.2:
         return BRIDGE
-    for b in BLOCKS:
-        if b['start_s'] - 0.2 <= t_out < b['end_s']:
-            return 'team:' + {'W252F': 'T01', 'Group Hope': 'T02', 'Group Faith': 'T03', 'Group Love': 'T04',
-                              'N420F': 'T05'}[b['team'].split(' ·')[0]]
+    # the block (or interlude) that starts latest at or just before the line wins: calls are sung on the downbeat
+    spans = [(b['start_s'], b['end_s'], 'team:' + {'W252F': 'T01', 'Group Hope': 'T02', 'Group Faith': 'T03', 'Group Love': 'T04',
+                                                  'N420F': 'T05'}[b['team'].split(' \u00b7')[0]]) for b in BLOCKS]
+    if INTERLUDE:
+        spans.append((INTERLUDE['start_s'], INTERLUDE['end_s'], CYCLE))
+    hits = [sp for sp in spans if sp[0] - 0.3 <= t_out < sp[1]]
+    if hits:
+        return max(hits, key=lambda sp: sp[0])[2]
     if 'Dayang' in text or 'panalo' in text:
         return 'team:T04'
-    if 55.0 <= t_out < 72.5 or 240.0 <= t_out < 257.5 or 'Limang' in text:
+    if 55.0 <= t_out < 72.5 or P(240.0) <= t_out < P(257.5):
         return CYCLE
     return GW
 
 
 # no lyric text while these graphics own the frame (title, cards, winner reveal, birit, closing)
 def suppress_windows():
-    w = [(17.0, 23.84), (222.5, 227.68), (284.0, OUT_DUR + 1)]
+    w = [(17.0, 23.84), (P(222.5), P(227.68)), (P(284.0), OUT_DUR + 1)]
     for b in BLOCKS:
         w.append((b['start_s'] - 0.05, snap(b['start_s'] + 4 * 0.5164)))  # card bar
     return w
@@ -178,41 +190,57 @@ def build_timeline():
     S += [C(106.84, '3585cb5c', 0.0, note='candle close-up'), C(110.14, 'd91972cf', 13.5, note='the Word'),
           C(114.54, '087633f8', 18.5, note='pastor praying (solemn)'), C(118.94, '13532f03', 4.5),
           C(123.24, '671d77a4', 4.5, note='keyboard by candlelight'), C(127.00, 'de0f39bb', 6.0)]
-    # 5. FIVE TEAM BLOCKS: card bar on the first downbeat, then the 4 approved shots (7 beats each)
+    # 5. TEAM BLOCKS (original song flow, owner 7 Dec: unequal time OK). Each block runs from its team's sung call to
+    #    the next call. Card bar on the first downbeat, then approved shots splitting the remaining beats.
     fair = {'T01': [('f98fc617', 5.2), ('f98fc617', 14.2), ('f98fc617', 23.2), ('f98fc617', 32.2)],
-            'T02': [('2293701f', 5.2), ('2293701f', 9.7), ('2293701f', 27.7), ('2293701f', 45.7)],
-            'T03': [('5ffdccd1', 14.5), ('5ffdccd1', 22.5), ('5ffdccd1', 30.5), ('5ffdccd1', 38.5)],
+            'T02': [('2293701f', 5.2), ('2293701f', 27.7), ('2293701f', 45.7)],
+            'T03': [('5ffdccd1', 22.5)],
             'T04': [('90d05404', 0.4), ('90d05404', 19.4), ('90d05404', 31.4), ('90d05404', 46.4)],
-            'T05': [('29f40328', 100.5), ('29f40328', 130.5), ('29f40328', 220.5), ('29f40328', 244.5)]}
+            'T05': [('29f40328', 100.5), ('29f40328', 220.5), ('29f40328', 244.5)]}
+
+    def bidx(t):
+        return BEATS.index(min(BEATS, key=lambda x: abs(x - t)))
     for k, b in enumerate(BLOCKS):
         tid = 'T0%d' % (k + 1)
-        bi = BEATS.index(min(BEATS, key=lambda x: abs(x - b['start_s'])))
+        b0, b1 = bidx(b['start_s']), bidx(b['end_s'])
         S.append(dict(t=b['start_s'], type='weavecard', team=tid, pin=True))
-        for j, (mid, si) in enumerate(fair[tid]):
-            S.append(C(BEATS[bi + 4 + 7 * j], mid, si, team=tid, pin=True))
+        rest = b1 - (b0 + 4)
+        n = max(1, min(len(fair[tid]), rest // 6))
+        cuts = [b0 + 4 + (rest * j) // n for j in range(n)]
+        for j, (mid, si) in enumerate(fair[tid][:n]):
+            S.append(C(BEATS[cuts[j]], mid, si, team=tid, pin=True))
+    # chorus interruption between Love and N420F: all five teams once each (two per frame), then the crowd
+    if INTERLUDE:
+        i0, i1 = bidx(INTERLUDE['start_s']), bidx(INTERLUDE['end_s'])
+        q = [i0 + ((i1 - i0) * j) // 4 for j in range(4)]
+        S += [dict(t=INTERLUDE['start_s'], type='split', a=('f98fc617', 118.5), b=('2293701f', 120.0), pin=True,
+                   note='chorus "Iba-ibang landas, iisang pamilya": W252F | Hope'),
+              dict(t=BEATS[q[1]], type='split', a=('f0c2ff45', 138.5), b=('90d05404', 124.5), pin=True, note='Faith | Love'),
+              dict(t=BEATS[q[2]], type='split', a=('0bc8350e', 24.0), b=('8d8f9516', 0.5), pin=True, note='N420F | crowd'),
+              C(BEATS[q[3]], '03b83111', 8.0, pin=True, note='crowd cheering')]
     # 6. RAP BUILD + WINNER (file 207-233.5)
-    S += [dict(t=214.208, type='strip5', pin=True, clips=[('f98fc617', 136.0), ('2293701f', 62.0), ('f0c2ff45', 168.5),
+    S += [dict(t=P(214.208), type='strip5', pin=True, clips=[('f98fc617', 136.0), ('2293701f', 62.0), ('f0c2ff45', 168.5),
                                                           ('90d05404', 154.5), ('0bc8350e', 231.0)],
                note='"Limang grupo, limang talento": all five, equal width'),
-          dict(t=216.78, type='gfx', path='G01_islands_lighting_up.mp4', src_in=0, note='"Mula Luzon, Visayas, Mindanao"'),
-          dict(t=222.68, type='winner', note='M10 + WINNER over G10 gold rain on "Dayang Dayang!"'),
-          C(227.68, '90d05404', 212.5, team='T04', note='the winners, real footage ("Kayo ang panalo!")'),
-          C(229.98, '0d69b757', 0.2, note='"Pero bawat grupo, may husay": all performers on stage'),
-          C(232.98, '26dea2f3', 0.5), C(235.18, 'd05ac4e8', 12.5, natural=0.9, note='applause lift (live sound)'),
-          C(237.93, '7936257d', 34.5)]
+          dict(t=P(216.78), type='gfx', path='G01_islands_lighting_up.mp4', src_in=0, note='"Mula Luzon, Visayas, Mindanao"'),
+          dict(t=P(222.68), type='winner', note='M10 + WINNER over G10 gold rain on "Dayang Dayang!"'),
+          C(P(227.68), '90d05404', 212.5, team='T04', note='the winners, real footage ("Kayo ang panalo!")'),
+          C(P(229.98), '0d69b757', 0.2, note='"Pero bawat grupo, may husay": all performers on stage'),
+          C(P(232.98), '26dea2f3', 0.5), C(P(235.18), 'd05ac4e8', 12.5, natural=0.9, note='applause lift (live sound)'),
+          C(P(237.93), '7936257d', 34.5)]
     # 7. FINAL CHORUS (file 233.5-277): celebration, gifts, birthdays, prayer over celebrants, group photo build
-    S += [C(240.68, '38454958', 10.0, note='drop: dance circle'), C(244.81, '03b83111', 36.5), C(248.94, '32d1594d', 14.5),
-          C(253.07, 'dbc9a4a1', 31.0), C(257.20, '64867eff', 0.2, note='"regalo at ngiti ng nagwagi"'),
-          C(261.33, '60915db1', 0.8, note='"Sa birthday": candles lit'), C(263.40, '82715a22', 0.5),
-          C(265.46, '872b34cf', 0.5), C(267.53, '789811a5', 0.2, note='"Sama-sama sa isang malaking larawan"'),
-          C(269.60, '4d86600f', 22.5, note='prayer over the celebrants'), C(273.73, 'cbef1461', 0.5),
-          dict(t=277.86, type='split', a=('a2795a1f', 13.0), b=('0f1ebacf', 0.5)), C(281.99, 'a8752e93', 0.2)]
+    S += [C(P(240.68), '38454958', 10.0, note='drop: dance circle'), C(P(244.81), '03b83111', 36.5), C(P(248.94), '32d1594d', 14.5),
+          C(P(253.07), 'dbc9a4a1', 31.0), C(P(257.20), '64867eff', 0.2, note='"regalo at ngiti ng nagwagi"'),
+          C(P(261.33), '60915db1', 0.8, note='"Sa birthday": candles lit'), C(P(263.40), '82715a22', 0.5),
+          C(P(265.46), '872b34cf', 0.5), C(P(267.53), '789811a5', 0.2, note='"Sama-sama sa isang malaking larawan"'),
+          C(P(269.60), '4d86600f', 22.5, note='prayer over the celebrants'), C(P(273.73), 'cbef1461', 0.5),
+          dict(t=P(277.86), type='split', a=('a2795a1f', 13.0), b=('0f1ebacf', 0.5)), C(P(281.99), 'a8752e93', 0.2)]
     # 8. BIRIT + HERO + CLOSING
-    S += [dict(t=284.18, type='gfx', path='G11_parol_fireworks.mp4', src_in=0, note='biggest hit'),
-          dict(t=287.27, type='gallery', photos=['016b9d20', '39672943', '44dec90d', '5208d821', '5c3dc79b', 'cc681d2c'],
+    S += [dict(t=P(284.18), type='gfx', path='G11_parol_fireworks.mp4', src_in=0, note='biggest hit'),
+          dict(t=P(287.27), type='gallery', photos=['016b9d20', '39672943', '44dec90d', '5208d821', '5c3dc79b', 'cc681d2c'],
                note='M06 photo wall'),
-          dict(t=294.38, type='photo', media='d17ff2e7', note='HERO group photo on the 287.2 file-time birit'),
-          dict(t=297.38, type='closing', note='M12 over G12 parol dimming; natural resolution, no fade')]
+          dict(t=P(294.38), type='photo', media='d17ff2e7', note='HERO group photo on the 287.2 file-time birit'),
+          dict(t=P(297.38), type='closing', note='M12 over G12 parol dimming; natural resolution, no fade')]
     for s in S:
         if not s.get('pin'):
             s['t'] = snap(s['t'])
@@ -224,10 +252,10 @@ def build_timeline():
         s['frames'] = (S[i + 1]['f0'] if i + 1 < len(S) else total) - s['f0']
     # overlays (absolute output time)
     O = [dict(t=17.336, kind='alpha', path=str(JOB / 'titles/opening.mov'), halo=True, note='3D opening title')]
-    for k, t in enumerate([23.84, 55.54] + [b['start_s'] for b in BLOCKS] + [240.68]):
+    for k, t in enumerate([23.84, 55.54] + [b['start_s'] for b in BLOCKS] + ([INTERLUDE['start_s']] if INTERLUDE else []) + [P(240.68)]):
         O.append(dict(t=t - 12 / FPS, kind='key', path=str(MUSE / ('M08_wash_24f_L2R.mp4' if k % 2 == 0 else 'M08_wash_24f_R2L.mp4')),
                       frames=24, note='M08 clean light wash'))
-    for t in (55.54, 240.68):
+    for t in (55.54, P(240.68)):
         O.append(dict(t=t - 1 / FPS, kind='key', path=str(MUSE / 'G03_rock_energy_burst.mp4'), src_in=30, frames=50,
                       fade_out=0.6, note='G03 burst on the drop'))
     for o in O:
@@ -235,7 +263,8 @@ def build_timeline():
     return S, O
 
 
-SEG_BOUNDS = [0.0, 23.84, 55.54, 106.84] + [b['start_s'] for b in BLOCKS] + [214.208, 240.68, 284.18]
+SEG_BOUNDS = ([0.0, 23.84, 55.54, 106.84] + [b['start_s'] for b in BLOCKS] + ([INTERLUDE['start_s']] if INTERLUDE else [])
+              + [P(214.208), P(240.68), P(284.18)])
 
 
 def segments(S):
@@ -403,8 +432,8 @@ class TextLayer:
         for a, b, tid in self.stickers:
             if snap(a + 4 * 0.5164) <= t < b - 0.05:
                 self.sticker(canvas(), tid, min(1.0, (t - snap(a + 4 * 0.5164)) / 0.2))
-        if 222.68 + 0.5 <= t < 227.68:
-            self.winner(canvas(), (t - 223.18))
+        if P(222.68) + 0.5 <= t < P(227.68):
+            self.winner(canvas(), (t - P(223.18)))
         return fr_img
 
     def stacked(self, canvas, ln, t):
