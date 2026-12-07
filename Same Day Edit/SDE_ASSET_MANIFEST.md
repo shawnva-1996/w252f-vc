@@ -16,27 +16,27 @@ no Flow/Veo, no new credentials.
 
 | ID | File | Duration | Method | For (infra §) | Drive file |
 |---|---|---|---|---|---|
-| M01 | `M01_gold_opening.mp4` | 7.0 s | AI video (free pipeline), conformed by ffmpeg | S01 — magical Christmas opening, gold ornament 3D title-reveal BACKGROUND (event title composed locally) | [18361ioTpPkJoJk1DT7guyt6VqftV8YoA](https://drive.google.com/file/d/18361ioTpPkJoJk1DT7guyt6VqftV8YoA/view?usp=drivesdk) |
-| M02 | `M02_parol_transition.mp4` | 0.8 s | Procedural — `scripts/make_assets.py` | Transitions between segments — gold parol/light starburst wipe; starts + ends on a clean frame | [1oKIB2nW8FN_ofMVQC26fFcAjO5LDN1lm](https://drive.google.com/file/d/1oKIB2nW8FN_ofMVQC26fFcAjO5LDN1lm/view?usp=drivesdk) |
-| M03a | `M03a_starburst.mp4` | 1.5 s | Procedural — `scripts/make_assets.py` | S03 — game kinetic burst, starburst variant (gold stars exploding outward) | [1hCNU1v1KaR2ivkNUb_dNGuJK3e6AQjF1](https://drive.google.com/file/d/1hCNU1v1KaR2ivkNUb_dNGuJK3e6AQjF1/view?usp=drivesdk) |
-| M03b | `M03b_ring_pulse.mp4` | 1.5 s | Procedural — `scripts/make_assets.py` | S03 — game kinetic burst, ring-pulse variant (expanding concentric gold rings) | [1M4209cx_NECuh9KMd8t-mMXCieHdz4qQ](https://drive.google.com/file/d/1M4209cx_NECuh9KMd8t-mMXCieHdz4qQ/view?usp=drivesdk) |
-| M03c | `M03c_confetti.mp4` | 1.5 s | Procedural — `scripts/make_assets.py` | S03 — game kinetic burst, confetti-rain variant (120 gold/red/green/cream pieces) | [1CqAFAm4fDU3F4h2_u5UZAdMlEP69ab2I](https://drive.google.com/file/d/1CqAFAm4fDU3F4h2_u5UZAdMlEP69ab2I/view?usp=drivesdk) |
-| M04 | `M04_spotlight_frame.mp4` | 5.0 s | Procedural — `scripts/make_assets.py` | S04 — performance spotlight/award frame (hold/loopable; winner lower-third composed locally) | [1PQ8hAdiojzG3250gYiLMmkFsFTzzl13y](https://drive.google.com/file/d/1PQ8hAdiojzG3250gYiLMmkFsFTzzl13y/view?usp=drivesdk) |
-| M05 | `M05_gallery_transition.mp4` | 5.0 s | Procedural on AI bokeh base — `scripts/make_m05_m06.py` | S05 — sentimental warm gallery transition (3 photo slots) | [18KDVkDR0oWi7rskju7iPHvBNi726fhw3](https://drive.google.com/file/d/18KDVkDR0oWi7rskju7iPHvBNi726fhw3/view?usp=drivesdk) |
-| M06 | `M06_photo_wall.mp4` | 9.0 s | Procedural on AI bokeh base — `scripts/make_m05_m06.py` | S06 — 3D photo wall template (6 photo slots) + end-card background (last ~1 s clean bokeh) | [1jsPNi7GCOvznLizqNu8cBTObKT3VF0qI](https://drive.google.com/file/d/1jsPNi7GCOvznLizqNu8cBTObKT3VF0qI/view?usp=drivesdk) |
+| M01 | `M01_gold_opening.mp4` | 7.0 s | AI video (free pipeline), conformed by ffmpeg | S01 — magical Christmas opening, gold ornament 3D title-reveal BACKGROUND (event title composed locally) | Private asset library |
+| M02 | `M02_parol_transition.mp4` | 0.8 s | Procedural — `scripts/make_assets.py` | Transitions between segments — gold parol/light starburst wipe; starts + ends on a clean frame | Private asset library |
+| M03a | `M03a_starburst.mp4` | 1.5 s | Procedural — `scripts/make_assets.py` | S03 — game kinetic burst, starburst variant (gold stars exploding outward) | Private asset library |
+| M03b | `M03b_ring_pulse.mp4` | 1.5 s | Procedural — `scripts/make_assets.py` | S03 — game kinetic burst, ring-pulse variant (expanding concentric gold rings) | Private asset library |
+| M03c | `M03c_confetti.mp4` | 1.5 s | Procedural — `scripts/make_assets.py` | S03 — game kinetic burst, confetti-rain variant (120 gold/red/green/cream pieces) | Private asset library |
+| M04 | `M04_spotlight_frame.mp4` | 5.0 s | Procedural — `scripts/make_assets.py` | S04 — performance spotlight/award frame (hold/loopable; winner lower-third composed locally) | Private asset library |
+| M05 | `M05_gallery_transition.mp4` | 5.0 s | Procedural on AI bokeh base — `scripts/make_m05_m06.py` | S05 — sentimental warm gallery transition (3 photo slots) | Private asset library |
+| M06 | `M06_photo_wall.mp4` | 9.0 s | Procedural on AI bokeh base — `scripts/make_m05_m06.py` | S06 — 3D photo wall template (6 photo slots) + end-card background (last ~1 s clean bokeh) | Private asset library |
 
 ## PNG fallbacks (static, 1920×1080, same Drive folder)
 
 | Asset | PNG file | Drive file |
 |---|---|---|
-| M01 | `M01_gold_opening.png` (mid frame) | [1J6a2Ppdt53shWp01RBxArsri-okzXJI3](https://drive.google.com/file/d/1J6a2Ppdt53shWp01RBxArsri-okzXJI3/view?usp=drivesdk) |
-| M02 | `M02_parol_transition.png` | [1-JD5dWm1Zjo7-SoKj3dnncLGyTbZ5iUT](https://drive.google.com/file/d/1-JD5dWm1Zjo7-SoKj3dnncLGyTbZ5iUT/view?usp=drivesdk) |
-| M03a | `M03a_starburst.png` | [1NiNnNxrjm8vVWT0m6Jf9xItBppdQ4tve](https://drive.google.com/file/d/1NiNnNxrjm8vVWT0m6Jf9xItBppdQ4tve/view?usp=drivesdk) |
-| M03b | `M03b_ring_pulse.png` | [1FOTyU8FhSYsxedpaP0HkVZlhe1Po82jM](https://drive.google.com/file/d/1FOTyU8FhSYsxedpaP0HkVZlhe1Po82jM/view?usp=drivesdk) |
-| M03c | `M03c_confetti.png` | [1LhZylI8mbwV7nNIuq2PawBeiYW21-NJR](https://drive.google.com/file/d/1LhZylI8mbwV7nNIuq2PawBeiYW21-NJR/view?usp=drivesdk) |
-| M04 | `M04_spotlight_frame.png` | [1byXLPMYepB2C3VvOThFCEsaCkBdosaLr](https://drive.google.com/file/d/1byXLPMYepB2C3VvOThFCEsaCkBdosaLr/view?usp=drivesdk) |
-| M05 | `M05_gallery_transition.png` (hold frame 135, t=4.5 s) | [1fNkCNA6Nk6lVvQSofkzdirAn2f7l2LK0](https://drive.google.com/file/d/1fNkCNA6Nk6lVvQSofkzdirAn2f7l2LK0/view?usp=drivesdk) |
-| M06 | `M06_photo_wall.png` (hold frame 165, t=5.5 s) | [1s6whA08C9tQo9U_uGg7nZvsDv_uJpzlL](https://drive.google.com/file/d/1s6whA08C9tQo9U_uGg7nZvsDv_uJpzlL/view?usp=drivesdk) |
+| M01 | `M01_gold_opening.png` (mid frame) | Private asset library |
+| M02 | `M02_parol_transition.png` | Private asset library |
+| M03a | `M03a_starburst.png` | Private asset library |
+| M03b | `M03b_ring_pulse.png` | Private asset library |
+| M03c | `M03c_confetti.png` | Private asset library |
+| M04 | `M04_spotlight_frame.png` | Private asset library |
+| M05 | `M05_gallery_transition.png` (hold frame 135, t=4.5 s) | Private asset library |
+| M06 | `M06_photo_wall.png` (hold frame 165, t=5.5 s) | Private asset library |
 
 ## Photo slots
 
