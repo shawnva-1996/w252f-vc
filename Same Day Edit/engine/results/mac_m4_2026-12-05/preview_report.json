@@ -1,0 +1,134 @@
+{
+ "started": "2026-12-05T22:08:38",
+ "steps": {
+  "placeholders_s": 49.1,
+  "init": [
+   {
+    "init": "~/SDE/preview/job",
+    "encoder": "h264_videotoolbox",
+    "sources": 1,
+    "free_gb": 13.7,
+    "warnings": [
+     "no GEMINI_API_KEYS: analysis falls back to manual selection",
+     "ffmpeg lacks zscale: fine, HDR clips use the built-in LUT tone map (sde/hdrlut.py, tools/hdr_selftest.py)"
+    ]
+   },
+   0.7
+  ],
+  "stage_assets": [
+   {
+    "assets": {
+     "M01_gold_opening.mp4": "ok",
+     "M02_parol_transition.mp4": "ok",
+     "M03a_starburst.mp4": "ok",
+     "M03b_ring_pulse.mp4": "ok",
+     "M03c_confetti.mp4": "ok",
+     "M04_spotlight_frame.mp4": "ok",
+     "M05_gallery_transition.mp4": "ok",
+     "M06_photo_wall.mp4": "ok"
+    },
+    "seconds": 0.03
+   },
+   0.1
+  ],
+  "titles_reused_3d": [
+   "team_T01",
+   "opening",
+   "team_T02",
+   "team_T03",
+   "team_T04",
+   "team_T05",
+   "closing"
+  ],
+  "ingest": [
+   {
+    "ingest": {
+     "new": 75,
+     "dup": 0,
+     "corrupt": 0,
+     "skipped_incomplete": 0,
+     "errors": 0,
+     "offline_sources": 0,
+     "excluded_rehearsal": 0
+    },
+    "media_total": 75,
+    "ok": 75,
+    "videos": 56,
+    "photos": 19,
+    "seconds": 12.27
+   },
+   12.34
+  ],
+  "approve_all_placeholders": [
+   {
+    "updated": 0
+   },
+   {
+    "updated": 0
+   },
+   {
+    "updated": 0
+   },
+   {
+    "updated": 0
+   },
+   {
+    "updated": 0
+   },
+   {
+    "updated": 10
+   }
+  ],
+  "compile": [
+   {
+    "total_s": 250.97,
+    "status": "ok",
+    "valid": true,
+    "errors": [],
+    "sections": {
+     "S01": 20.0,
+     "S02": 35.0,
+     "S03": 48.0,
+     "S04": 55.0,
+     "S05": 44.27,
+     "S06": 48.7
+    },
+    "alerts": [],
+    "log": [
+     "S04 fairness: 5 teams x 16.0s each"
+    ],
+    "seconds": 0.03
+   },
+   0.08
+  ],
+  "render": [
+   {
+    "rendered_now": {
+     "S01": 8.64,
+     "S02": 7.24,
+     "S03": 7.1,
+     "S04": 14.22,
+     "S05": 16.85,
+     "S06": 31.53
+    },
+    "rendered_pct": 100.0
+   },
+   85.66
+  ],
+  "assemble": [
+   {
+    "master": "out/graphics-first-preview_post_awards_recap_221109.mp4",
+    "join": "stream_copy",
+    "music": true,
+    "qa_pass": true,
+    "fails": [],
+    "lufs": -16.1,
+    "assemble_s": 10.89,
+    "qa_s": 68.95,
+    "next": "HUMAN: watch the full master on the screening machine, then director approves"
+   },
+   79.96
+  ]
+ },
+ "note": "PREVIEW: placeholders are neutral slates; music is a stand-in until the soundtrack is approved."
+}

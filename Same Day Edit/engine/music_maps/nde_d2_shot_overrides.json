@@ -1,0 +1,221 @@
+{
+ "note": "Shot QC 7 Dec (owner: no pans, no glitches). Keys: v3 output time|slot. PAN_MAX 6.0 px/frame@1920, BLOCK_MAX 1.30",
+ "overrides": {
+  "23.90|clip": {
+   "media": "cd0fc81e",
+   "src_in": 8.2,
+   "why": " -> pan 3.9 blk 1.09",
+   "was": "34a168cd@3.4"
+  },
+  "34.25|clip": {
+   "media": "b0569845",
+   "src_in": 2.5,
+   "why": "pan 11.7 -> pan 4.5 blk 1.15",
+   "was": "b0569845@15.5"
+  },
+  "38.39|clip": {
+   "media": "a47742c2",
+   "src_in": 42.0,
+   "why": "pan 22.6 blocky 1.36 -> pan 4.4 blk 1.08",
+   "was": "3130c938@6.2"
+  },
+  "42.52|clip": {
+   "media": "a47742c2",
+   "src_in": 7.5,
+   "why": "pan 21.1 -> pan 0.8 blk 1.13",
+   "was": "9b76b7f4@0.5"
+  },
+  "46.65|clip": {
+   "media": "66a5a2f8",
+   "src_in": 0.7,
+   "why": "blocky 1.34 -> pan 0.9 blk 1.11",
+   "was": "5acc7eea@0.2"
+  },
+  "50.81|clip": {
+   "media": "0948b95a",
+   "src_in": 8.3,
+   "why": " -> pan 1.2 blk 1.18",
+   "was": "aa0e4dab@0.3"
+  },
+  "59.59|clip": {
+   "media": "9f96f27d",
+   "src_in": 157.6,
+   "why": "pan 19.3 -> pan 1.4 blk 1.24",
+   "was": "7936257d@11.0"
+  },
+  "71.99|clip": {
+   "media": "2028df5d",
+   "src_in": 40.8,
+   "why": "pan 8.7 blocky 1.33 -> pan 0.6 blk 1.15",
+   "was": "2028df5d@47.5"
+  },
+  "76.14|clip": {
+   "media": "07544250",
+   "src_in": 11.1,
+   "why": "pan 21.1 blocky 1.31 -> pan 3.3 blk 1.22",
+   "was": "07544250@5.2"
+  },
+  "88.54|clip": {
+   "media": "92f8b222",
+   "src_in": 262.4,
+   "why": "pan 22.8 blocky 1.38 -> pan 2.4 blk 1.28",
+   "was": "92f8b222@208.5"
+  },
+  "96.81|a": {
+   "media": "7936257d",
+   "src_in": 41.7,
+   "why": "pan 10.3 -> pan 3.3 blk 1.10",
+   "was": "7936257d@27.0"
+  },
+  "106.65|clip": {
+   "media": "3585cb5c",
+   "src_in": 7.4,
+   "why": "pan 13.0 blocky 1.85 -> pan 2.6 blk 1.19",
+   "was": "3585cb5c@0.0"
+  },
+  "114.39|clip": {
+   "media": "087633f8",
+   "src_in": 19.0,
+   "why": "pan 8.6 -> pan 3.4 blk 1.22",
+   "was": "087633f8@18.5"
+  },
+  "119.05|clip": {
+   "media": "2f8de86b",
+   "src_in": 0.0,
+   "why": "pan 19.2 blocky 1.38 -> pan 3.5 blk 1.15",
+   "was": "13532f03@4.5"
+  },
+  "123.19|clip": {
+   "media": "e94f2fc8",
+   "src_in": 26.4,
+   "why": "pan 9.0 blocky 2.01 -> pan 1.1 blk 1.09",
+   "was": "671d77a4@4.5"
+  },
+  "126.81|clip": {
+   "media": "2f8de86b",
+   "src_in": 5.9,
+   "why": "pan 23.4 blocky 1.84 -> pan 4.7 blk 1.15",
+   "was": "de0f39bb@6.0"
+  },
+  "161.99|clip": {
+   "media": "5ffdccd1",
+   "src_in": 26.9,
+   "why": "pan 9.9 -> pan 1.9 blk 1.16",
+   "was": "5ffdccd1@22.5"
+  },
+  "167.68|clip": {
+   "media": "90d05404",
+   "src_in": 8.1,
+   "why": "pan 8.4 blocky 1.46 -> pan 5.0 blk 1.13",
+   "was": "90d05404@0.4"
+  },
+  "171.30|clip": {
+   "media": "90d05404",
+   "src_in": 22.0,
+   "why": "blocky 1.58 -> pan 2.2 blk 1.14",
+   "was": "90d05404@19.4"
+  },
+  "174.92|clip": {
+   "media": "90d05404",
+   "src_in": 27.1,
+   "why": "pan 10.6 -> pan 3.4 blk 1.14",
+   "was": "90d05404@31.4"
+  },
+  "182.16|a": {
+   "media": "f0c2ff45",
+   "src_in": 157.2,
+   "why": "pan 16.5 -> pan 2.0 blk 1.15",
+   "was": "f0c2ff45@138.5"
+  },
+  "182.16|b": {
+   "media": "90d05404",
+   "src_in": 130.4,
+   "why": "pan 7.4 -> pan 2.0 blk 1.12",
+   "was": "90d05404@124.5"
+  },
+  "196.63|clip": {
+   "media": "29f40328",
+   "src_in": 106.6,
+   "why": "pan 6.2 -> pan 2.1 blk 1.17",
+   "was": "29f40328@100.5"
+  },
+  "216.81|clip": {
+   "media": "90d05404",
+   "src_in": 214.8,
+   "why": " -> pan 1.2 blk 1.20",
+   "was": "90d05404@212.5"
+  },
+  "224.59|clip": {
+   "media": "d05ac4e8",
+   "src_in": 14.1,
+   "why": " -> pan 3.3 blk 1.14",
+   "was": "d05ac4e8@12.5"
+  },
+  "227.17|clip": {
+   "media": "7936257d",
+   "src_in": 32.7,
+   "why": "pan 21.6 -> pan 3.7 blk 1.09",
+   "was": "7936257d@34.5"
+  },
+  "229.77|clip": {
+   "media": "38454958",
+   "src_in": 10.7,
+   "why": " -> pan 3.4 blk 1.16",
+   "was": "38454958@10.0"
+  },
+  "238.01|clip": {
+   "media": "32d1594d",
+   "src_in": 11.3,
+   "why": "pan 18.0 -> pan 5.1 blk 1.15",
+   "was": "32d1594d@14.5"
+  },
+  "242.17|clip": {
+   "media": "dbc9a4a1",
+   "src_in": 31.3,
+   "why": "blocky 1.31 -> pan 0.9 blk 1.19",
+   "was": "dbc9a4a1@31.0"
+  },
+  "246.30|clip": {
+   "media": "ea961aec",
+   "src_in": 7.0,
+   "why": "pan 16.9 blocky 1.56 -> pan 4.0 blk 1.17",
+   "was": "64867eff@0.2"
+  },
+  "250.43|clip": {
+   "media": "60915db1",
+   "src_in": 10.2,
+   "why": "pan 14.9 -> pan 0.9 blk 1.08",
+   "was": "60915db1@0.8"
+  },
+  "252.52|clip": {
+   "media": "a2795a1f",
+   "src_in": 11.8,
+   "why": "pan 10.6 -> pan 5.3 blk 1.12",
+   "was": "82715a22@0.5"
+  },
+  "256.65|clip": {
+   "media": "872b34cf",
+   "src_in": 19.9,
+   "why": "pan 6.1 -> pan 3.2 blk 1.11",
+   "was": "789811a5@0.2"
+  },
+  "258.72|clip": {
+   "media": "03b83111",
+   "src_in": 47.3,
+   "why": "pan 18.9 -> pan 0.8 blk 1.17",
+   "was": "4d86600f@22.5"
+  },
+  "262.86|clip": {
+   "media": "60915db1",
+   "src_in": 50.8,
+   "why": "pan 10.7 -> pan 1.1 blk 1.13",
+   "was": "cbef1461@0.5"
+  },
+  "266.99|a": {
+   "media": "26dea2f3",
+   "src_in": 4.1,
+   "why": "pan 10.4 -> pan 1.1 blk 1.11",
+   "was": "a2795a1f@13.0"
+  }
+ }
+}

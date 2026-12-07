@@ -1,0 +1,194 @@
+{
+ "total_frames": 8082,
+ "music": {
+  "mode": "song",
+  "version": "full",
+  "song": "Iisang Pasko, Iisang Pamilya - C2 Birit Cinematic Take 2"
+ },
+ "sections": [
+  {
+   "id": "S01",
+   "start_frame": 0,
+   "frames": 567,
+   "graphics": [
+    {
+     "type": "asset",
+     "asset": "M01",
+     "title": "opening",
+     "frames": 210
+    }
+   ],
+   "overlays": [
+    {
+     "asset": "title:opening",
+     "at": 377,
+     "frames": 180
+    }
+   ]
+  },
+  {
+   "id": "S02",
+   "start_frame": 567,
+   "frames": 736,
+   "graphics": [],
+   "overlays": [
+    {
+     "asset": "M02",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "S03",
+   "start_frame": 1303,
+   "frames": 847,
+   "graphics": [],
+   "overlays": [
+    {
+     "asset": "M02",
+     "at": 0
+    },
+    {
+     "asset": "M03a",
+     "at": 119
+    },
+    {
+     "asset": "M03c",
+     "at": 437
+    }
+   ]
+  },
+  {
+   "id": "S04",
+   "start_frame": 2150,
+   "frames": 1479,
+   "graphics": [
+    {
+     "type": "asset",
+     "asset": "M04",
+     "title": "team_T01",
+     "frames": 75,
+     "team_id": "T01"
+    },
+    {
+     "type": "asset",
+     "asset": "M04",
+     "title": "team_T02",
+     "frames": 75,
+     "team_id": "T02"
+    },
+    {
+     "type": "asset",
+     "asset": "M04",
+     "title": "team_T03",
+     "frames": 75,
+     "team_id": "T03"
+    },
+    {
+     "type": "asset",
+     "asset": "M04",
+     "title": "team_T04",
+     "frames": 75,
+     "team_id": "T04"
+    },
+    {
+     "type": "asset",
+     "asset": "M04",
+     "title": "team_T05",
+     "frames": 75,
+     "team_id": "T05"
+    }
+   ],
+   "overlays": [
+    {
+     "asset": "M02",
+     "at": 0
+    },
+    {
+     "asset": "title:team_T01",
+     "at": 8,
+     "frames": 63
+    },
+    {
+     "asset": "title:team_T02",
+     "at": 255,
+     "frames": 63
+    },
+    {
+     "asset": "title:team_T03",
+     "at": 502,
+     "frames": 63
+    },
+    {
+     "asset": "title:team_T04",
+     "at": 749,
+     "frames": 63
+    },
+    {
+     "asset": "title:team_T05",
+     "at": 996,
+     "frames": 63
+    }
+   ]
+  },
+  {
+   "id": "S05",
+   "start_frame": 3629,
+   "frames": 2187,
+   "graphics": [
+    {
+     "type": "gallery",
+     "asset": "M05",
+     "frames": 113
+    }
+   ],
+   "overlays": [
+    {
+     "asset": "M02",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "S06",
+   "start_frame": 5816,
+   "frames": 2266,
+   "graphics": [
+    {
+     "type": "gallery",
+     "asset": "M06",
+     "frames": 156
+    },
+    {
+     "type": "photo",
+     "frames": 298,
+     "hero": true
+    },
+    {
+     "type": "asset",
+     "asset": "M01",
+     "title": "closing",
+     "frames": 309,
+     "pingpong": true
+    }
+   ],
+   "overlays": [
+    {
+     "asset": "M02",
+     "at": 0
+    },
+    {
+     "asset": "title:closing",
+     "at": 1977,
+     "frames": 279
+    }
+   ]
+  }
+ ],
+ "validation": {
+  "valid": true,
+  "errors": [],
+  "warnings": [],
+  "total_s": 269.4
+ }
+}

@@ -1,0 +1,71 @@
+{
+ "source": "/Users/shawndabi/SDE/private/nde/D2_screenrec_audio.m4a",
+ "audio": "/Users/shawndabi/SDE/private/nde/D2_NDE_orig_v1.wav",
+ "song_start_in_file_s": 3.664,
+ "bpm": 116.2,
+ "note": "OWNER 7 Dec: ORIGINAL FLOW, no cuts; unequal team screen time accepted. Output time = file time - 3.664.",
+ "removed": [],
+ "segments": [
+  {
+   "name": "full song (original flow)",
+   "src_from": 3.664,
+   "src_to": 302.067
+  }
+ ],
+ "team_blocks_output_time": [
+  {
+   "team": "W252F \u00b7 Sisiwit",
+   "start_s": 131.476,
+   "end_s": 151.654,
+   "dur_s": 20.178,
+   "beats": 39,
+   "file_from": 135.14,
+   "file_to": 155.318
+  },
+  {
+   "team": "Group Hope \u00b7 Kuratsa Pantomina",
+   "start_s": 151.654,
+   "end_s": 159.921,
+   "dur_s": 8.267,
+   "beats": 16,
+   "file_from": 155.318,
+   "file_to": 163.585
+  },
+  {
+   "team": "Group Faith \u00b7 Itik-Itik",
+   "start_s": 159.921,
+   "end_s": 165.609,
+   "dur_s": 5.688,
+   "beats": 11,
+   "file_from": 163.585,
+   "file_to": 169.273
+  },
+  {
+   "team": "Group Love \u00b7 Dayang Dayang",
+   "start_s": 165.609,
+   "end_s": 178.543,
+   "dur_s": 12.934,
+   "beats": 25,
+   "file_from": 169.273,
+   "file_to": 182.207
+  },
+  {
+   "team": "N420F \u00b7 Singkil",
+   "start_s": 194.588,
+   "end_s": 203.365,
+   "dur_s": 8.777,
+   "beats": 17,
+   "file_from": 198.252,
+   "file_to": 207.029,
+   "note": "card covers the garbled call"
+  }
+ ],
+ "interlude_output_time": {
+  "name": "chorus interruption: all-teams montage",
+  "start_s": 178.543,
+  "end_s": 194.588,
+  "file_from": 182.207,
+  "file_to": 198.252
+ },
+ "output_duration_s": 298.403
+}

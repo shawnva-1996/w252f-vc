@@ -1,0 +1,642 @@
+{
+ "total_s": 250.97,
+ "mode": "post_awards_recap",
+ "sections": [
+  {
+   "id": "S01",
+   "frames": 600,
+   "items": [
+    {
+     "type": "clip",
+     "asset": null,
+     "title": null,
+     "frames": 105,
+     "team_id": null
+    },
+    {
+     "type": "clip",
+     "asset": null,
+     "title": null,
+     "frames": 105,
+     "team_id": null
+    },
+    {
+     "type": "clip",
+     "asset": null,
+     "title": null,
+     "frames": 105,
+     "team_id": null
+    },
+    {
+     "type": "clip",
+     "asset": null,
+     "title": null,
+     "frames": 75,
+     "team_id": null
+    },
+    {
+     "type": "asset",
+     "asset": "M01",
+     "title": "opening",
+     "frames": 210,
+     "team_id": null
+    }
+   ],
+   "overlays": [
+    {
+     "asset": "title:opening",
+     "at": 410,
+     "frames": 180
+    }
+   ]
+  },
+  {
+   "id": "S02",
+   "frames": 1050,
+   "items": [
+    {
+     "type": "photo",
+     "asset": null,
+     "title": null,
+     "frames": 90,
+     "team_id": null
+    },
+    {
+     "type": "photo",
+     "asset": null,
+     "title": null,
+     "frames": 90,
+     "team_id": null
+    },
+    {
+     "type": "photo",
+     "asset": null,
+     "title": null,
+     "frames": 90,
+     "team_id": null
+    },
+    {
+     "type": "photo",
+     "asset": null,
+     "title": null,
+     "frames": 60,
+     "team_id": null
+    },
+    {
+     "type": "clip",
+     "asset": null,
+     "title": null,
+     "frames": 90,
+     "team_id": null
+    },
+    {
+     "type": "clip",
+     "asset": null,
+     "title": null,
+     "frames": 90,
+     "team_id": null
+    },
+    {
+     "type": "clip",
+     "asset": null,
+     "title": null,
+     "frames": 90,
+     "team_id": null
+    },
+    {
+     "type": "clip",
+     "asset": null,
+     "title": null,
+     "frames": 90,
+     "team_id": null
+    },
+    {
+     "type": "clip",
+     "asset": null,
+     "title": null,
+     "frames": 90,
+     "team_id": null
+    },
+    {
+     "type": "clip",
+     "asset": null,
+     "title": null,
+     "frames": 90,
+     "team_id": null
+    },
+    {
+     "type": "clip",
+     "asset": null,
+     "title": null,
+     "frames": 90,
+     "team_id": null
+    },
+    {
+     "type": "clip",
+     "asset": null,
+     "title": null,
+     "frames": 90,
+     "team_id": null
+    }
+   ],
+   "overlays": [
+    {
+     "asset": "M02",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "S03",
+   "frames": 1440,
+   "items": [
+    {
+     "type": "clip",
+     "asset": null,
+     "title": null,
+     "frames": 90,
+     "team_id": null
+    },
+    {
+     "type": "clip",
+     "asset": null,
+     "title": null,
+     "frames": 90,
+     "team_id": null
+    },
+    {
+     "type": "clip",
+     "asset": null,
+     "title": null,
+     "frames": 90,
+     "team_id": null
+    },
+    {
+     "type": "clip",
+     "asset": null,
+     "title": null,
+     "frames": 90,
+     "team_id": null
+    },
+    {
+     "type": "clip",
+     "asset": null,
+     "title": null,
+     "frames": 90,
+     "team_id": null
+    },
+    {
+     "type": "clip",
+     "asset": null,
+     "title": null,
+     "frames": 90,
+     "team_id": null
+    },
+    {
+     "type": "clip",
+     "asset": null,
+     "title": null,
+     "frames": 90,
+     "team_id": null
+    },
+    {
+     "type": "clip",
+     "asset": null,
+     "title": null,
+     "frames": 90,
+     "team_id": null
+    },
+    {
+     "type": "clip",
+     "asset": null,
+     "title": null,
+     "frames": 90,
+     "team_id": null
+    },
+    {
+     "type": "clip",
+     "asset": null,
+     "title": null,
+     "frames": 90,
+     "team_id": null
+    },
+    {
+     "type": "clip",
+     "asset": null,
+     "title": null,
+     "frames": 90,
+     "team_id": null
+    },
+    {
+     "type": "clip",
+     "asset": null,
+     "title": null,
+     "frames": 90,
+     "team_id": null
+    },
+    {
+     "type": "clip",
+     "asset": null,
+     "title": null,
+     "frames": 90,
+     "team_id": null
+    },
+    {
+     "type": "clip",
+     "asset": null,
+     "title": null,
+     "frames": 90,
+     "team_id": null
+    },
+    {
+     "type": "clip",
+     "asset": null,
+     "title": null,
+     "frames": 90,
+     "team_id": null
+    },
+    {
+     "type": "clip",
+     "asset": null,
+     "title": null,
+     "frames": 90,
+     "team_id": null
+    }
+   ],
+   "overlays": [
+    {
+     "asset": "M02",
+     "at": 0
+    },
+    {
+     "asset": "M03a",
+     "at": 5
+    },
+    {
+     "asset": "M03c",
+     "at": 95
+    }
+   ]
+  },
+  {
+   "id": "S04",
+   "frames": 1650,
+   "items": [
+    {
+     "type": "asset",
+     "asset": "M04",
+     "title": "team_T01",
+     "frames": 75,
+     "team_id": "T01"
+    },
+    {
+     "type": "clip",
+     "asset": null,
+     "title": null,
+     "frames": 120,
+     "team_id": "T01"
+    },
+    {
+     "type": "clip",
+     "asset": null,
+     "title": null,
+     "frames": 111,
+     "team_id": "T01"
+    },
+    {
+     "type": "asset",
+     "asset": "M04",
+     "title": "team_T02",
+     "frames": 75,
+     "team_id": "T02"
+    },
+    {
+     "type": "clip",
+     "asset": null,
+     "title": null,
+     "frames": 120,
+     "team_id": "T02"
+    },
+    {
+     "type": "clip",
+     "asset": null,
+     "title": null,
+     "frames": 111,
+     "team_id": "T02"
+    },
+    {
+     "type": "asset",
+     "asset": "M04",
+     "title": "team_T03",
+     "frames": 75,
+     "team_id": "T03"
+    },
+    {
+     "type": "clip",
+     "asset": null,
+     "title": null,
+     "frames": 120,
+     "team_id": "T03"
+    },
+    {
+     "type": "clip",
+     "asset": null,
+     "title": null,
+     "frames": 111,
+     "team_id": "T03"
+    },
+    {
+     "type": "asset",
+     "asset": "M04",
+     "title": "team_T04",
+     "frames": 75,
+     "team_id": "T04"
+    },
+    {
+     "type": "clip",
+     "asset": null,
+     "title": null,
+     "frames": 120,
+     "team_id": "T04"
+    },
+    {
+     "type": "clip",
+     "asset": null,
+     "title": null,
+     "frames": 111,
+     "team_id": "T04"
+    },
+    {
+     "type": "asset",
+     "asset": "M04",
+     "title": "team_T05",
+     "frames": 75,
+     "team_id": "T05"
+    },
+    {
+     "type": "clip",
+     "asset": null,
+     "title": null,
+     "frames": 120,
+     "team_id": "T05"
+    },
+    {
+     "type": "clip",
+     "asset": null,
+     "title": null,
+     "frames": 111,
+     "team_id": "T05"
+    },
+    {
+     "type": "clip",
+     "asset": null,
+     "title": null,
+     "frames": 120,
+     "team_id": null
+    }
+   ],
+   "overlays": [
+    {
+     "asset": "M02",
+     "at": 0
+    },
+    {
+     "asset": "title:team_T01",
+     "at": 8,
+     "frames": 63
+    },
+    {
+     "asset": "title:team_T02",
+     "at": 314,
+     "frames": 63
+    },
+    {
+     "asset": "title:team_T03",
+     "at": 620,
+     "frames": 63
+    },
+    {
+     "asset": "title:team_T04",
+     "at": 926,
+     "frames": 63
+    },
+    {
+     "asset": "title:team_T05",
+     "at": 1232,
+     "frames": 63
+    }
+   ]
+  },
+  {
+   "id": "S05",
+   "frames": 1328,
+   "items": [
+    {
+     "type": "photo",
+     "asset": null,
+     "title": null,
+     "frames": 90,
+     "team_id": null
+    },
+    {
+     "type": "photo",
+     "asset": null,
+     "title": null,
+     "frames": 90,
+     "team_id": null
+    },
+    {
+     "type": "photo",
+     "asset": null,
+     "title": null,
+     "frames": 90,
+     "team_id": null
+    },
+    {
+     "type": "clip",
+     "asset": null,
+     "title": null,
+     "frames": 105,
+     "team_id": null
+    },
+    {
+     "type": "clip",
+     "asset": null,
+     "title": null,
+     "frames": 105,
+     "team_id": null
+    },
+    {
+     "type": "clip",
+     "asset": null,
+     "title": null,
+     "frames": 105,
+     "team_id": null
+    },
+    {
+     "type": "clip",
+     "asset": null,
+     "title": null,
+     "frames": 105,
+     "team_id": null
+    },
+    {
+     "type": "clip",
+     "asset": null,
+     "title": null,
+     "frames": 105,
+     "team_id": null
+    },
+    {
+     "type": "clip",
+     "asset": null,
+     "title": null,
+     "frames": 105,
+     "team_id": null
+    },
+    {
+     "type": "clip",
+     "asset": null,
+     "title": null,
+     "frames": 105,
+     "team_id": null
+    },
+    {
+     "type": "clip",
+     "asset": null,
+     "title": null,
+     "frames": 105,
+     "team_id": null
+    },
+    {
+     "type": "clip",
+     "asset": null,
+     "title": null,
+     "frames": 105,
+     "team_id": null
+    },
+    {
+     "type": "gallery",
+     "asset": "M05",
+     "title": null,
+     "frames": 113,
+     "team_id": null
+    }
+   ],
+   "overlays": [
+    {
+     "asset": "M02",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "S06",
+   "frames": 1461,
+   "items": [
+    {
+     "type": "clip",
+     "asset": null,
+     "title": null,
+     "frames": 105,
+     "team_id": null
+    },
+    {
+     "type": "clip",
+     "asset": null,
+     "title": null,
+     "frames": 105,
+     "team_id": null
+    },
+    {
+     "type": "clip",
+     "asset": null,
+     "title": null,
+     "frames": 105,
+     "team_id": null
+    },
+    {
+     "type": "clip",
+     "asset": null,
+     "title": null,
+     "frames": 105,
+     "team_id": null
+    },
+    {
+     "type": "clip",
+     "asset": null,
+     "title": null,
+     "frames": 105,
+     "team_id": null
+    },
+    {
+     "type": "clip",
+     "asset": null,
+     "title": null,
+     "frames": 105,
+     "team_id": null
+    },
+    {
+     "type": "clip",
+     "asset": null,
+     "title": null,
+     "frames": 105,
+     "team_id": null
+    },
+    {
+     "type": "clip",
+     "asset": null,
+     "title": null,
+     "frames": 105,
+     "team_id": null
+    },
+    {
+     "type": "clip",
+     "asset": null,
+     "title": null,
+     "frames": 105,
+     "team_id": null
+    },
+    {
+     "type": "clip",
+     "asset": null,
+     "title": null,
+     "frames": 105,
+     "team_id": null
+    },
+    {
+     "type": "clip",
+     "asset": null,
+     "title": null,
+     "frames": 105,
+     "team_id": null
+    },
+    {
+     "type": "gallery",
+     "asset": "M06",
+     "title": null,
+     "frames": 156,
+     "team_id": null
+    },
+    {
+     "type": "asset",
+     "asset": "M01",
+     "title": "closing",
+     "frames": 150,
+     "team_id": null
+    }
+   ],
+   "overlays": [
+    {
+     "asset": "M02",
+     "at": 0
+    },
+    {
+     "asset": "title:closing",
+     "at": 1331,
+     "frames": 120
+    }
+   ]
+  }
+ ]
+}
