@@ -52,8 +52,8 @@ LOOK = ("colorbalance=rs=0.02:bs=-0.04:rm=0.035:gm=0.01:bm=-0.035:rh=0.05:gh=0.0
         "curves=all='0/0 0.25/0.22 0.5/0.52 0.75/0.79 1/0.98',eq=saturation=1.14:contrast=1.03,vignette=PI/5")
 GRAIN = 'noise=alls=3:allf=t'
 ENC = ['-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-profile:v', 'high', '-pix_fmt', 'yuv420p',
-       '-g', '60', '-bf', '2', '-r', str(FPS), '-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709',
-       '-video_track_timescale', '15360', '-threads', '6']
+       '-g', '30', '-keyint_min', '30', '-bf', '2', '-x264-params', 'open_gop=0', '-r', str(FPS), '-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709',
+       '-video_track_timescale', '15360', '-threads', '4']
 
 
 # ---------------------------------------------------------------- time maps
@@ -225,7 +225,7 @@ def build_timeline():
           dict(t=P(216.78), type='gfx', path='G01_islands_lighting_up.mp4', src_in=0, note='"Mula Luzon, Visayas, Mindanao"'),
           dict(t=P(222.68), type='winner', note='M10 + WINNER over G10 gold rain on "Dayang Dayang!"'),
           C(P(227.68), '90d05404', 212.5, team='T04', note='the winners, real footage ("Kayo ang panalo!")'),
-          C(P(229.98), '0d69b757', 0.2, note='"Pero bawat grupo, may husay": all performers on stage'),
+          dict(t=P(229.98), type='photo', media='ea498f51', note='"Pero bawat grupo, may husay": all performers (still; the video pans)'),
           C(P(232.98), '26dea2f3', 0.5), C(P(235.18), 'd05ac4e8', 12.5, natural=0.9, note='applause lift (live sound)'),
           C(P(237.93), '7936257d', 34.5)]
     # 7. FINAL CHORUS (file 233.5-277): celebration, gifts, birthdays, prayer over celebrants, group photo build
@@ -234,16 +234,29 @@ def build_timeline():
           C(P(261.33), '60915db1', 0.8, note='"Sa birthday": candles lit'), C(P(263.40), '82715a22', 0.5),
           C(P(265.46), '872b34cf', 0.5), C(P(267.53), '789811a5', 0.2, note='"Sama-sama sa isang malaking larawan"'),
           C(P(269.60), '4d86600f', 22.5, note='prayer over the celebrants'), C(P(273.73), 'cbef1461', 0.5),
-          dict(t=P(277.86), type='split', a=('a2795a1f', 13.0), b=('0f1ebacf', 0.5)), C(P(281.99), 'a8752e93', 0.2)]
+          dict(t=P(277.86), type='split', a=('a2795a1f', 13.0), b=('0f1ebacf', 0.5)), C(P(281.99), '0f1ebacf', 0.5)]
     # 8. BIRIT + HERO + CLOSING
     S += [dict(t=P(284.18), type='gfx', path='G11_parol_fireworks.mp4', src_in=0, note='biggest hit'),
           dict(t=P(287.27), type='gallery', photos=['016b9d20', '39672943', '44dec90d', '5208d821', '5c3dc79b', 'cc681d2c'],
                note='M06 photo wall'),
-          dict(t=P(294.38), type='photo', media='d17ff2e7', note='HERO group photo on the 287.2 file-time birit'),
+          C(P(294.38), 'a8752e93', 0.2, note='HERO: whole-event group photo (all teams) on the 287.2 file-time birit'),
           dict(t=P(297.38), type='closing', note='M12 over G12 parol dimming; natural resolution, no fade')]
     for s in S:
         if not s.get('pin'):
             s['t'] = snap(s['t'])
+    ov_p = ENGINE / 'music_maps/nde_d2_shot_overrides.json'
+    if ov_p.exists() and not os.environ.get('NDE_NO_OVERRIDES'):
+        ov = json.load(open(ov_p))['overrides']
+        for s in S:
+            for slot in ('clip', 'a', 'b'):
+                o = ov.get(f'{s["t"]:.2f}|{slot}')
+                if not o:
+                    continue
+                if slot == 'clip':
+                    s['media'], s['src_in'] = o['media'], o['src_in']
+                else:
+                    s[slot] = (o['media'], o['src_in'])
+                s['qc'] = o.get('why', 'shot QC')
     S.sort(key=lambda s: s['t'])
     total = fr(OUT_DUR)
     for s in S:
@@ -252,9 +265,7 @@ def build_timeline():
         s['frames'] = (S[i + 1]['f0'] if i + 1 < len(S) else total) - s['f0']
     # overlays (absolute output time)
     O = [dict(t=17.336, kind='alpha', path=str(JOB / 'titles/opening.mov'), halo=True, note='3D opening title')]
-    for k, t in enumerate([23.84, 55.54] + [b['start_s'] for b in BLOCKS] + ([INTERLUDE['start_s']] if INTERLUDE else []) + [P(240.68)]):
-        O.append(dict(t=t - 12 / FPS, kind='key', path=str(MUSE / ('M08_wash_24f_L2R.mp4' if k % 2 == 0 else 'M08_wash_24f_R2L.mp4')),
-                      frames=24, note='M08 clean light wash'))
+    # M08 light-wash transitions removed (owner 7 Dec: the moving streak between scenes looked like an artifact): hard cuts
     for t in (55.54, P(240.68)):
         O.append(dict(t=t - 1 / FPS, kind='key', path=str(MUSE / 'G03_rock_energy_burst.mp4'), src_in=30, frames=50,
                       fade_out=0.6, note='G03 burst on the drop'))

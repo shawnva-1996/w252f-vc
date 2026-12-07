@@ -103,3 +103,13 @@ Personal viewing only. **No spending.** Preserve the screened SDE and all earlie
 - Team blocks run from each team's sung call to the next call: W252F 20.2 s, Hope 8.3, Faith 5.7, Love 12.9, N420F 8.8. Card bar on each call's downbeat (N420F's card covers the garbled "…zero eff" call; garbled line and "En! En!" are not shown as lyrics). The chorus interruption (file 182.2–198.3) is an all-teams montage: W252F|Hope, Faith|Love, N420F|crowd splits, then crowd cheering.
 - **Master v3:** `~/Desktop/NDE_D2_MASTER_v3_original_flow.mp4`, 298.40 s, 8952 frames, −16.0 LUFS, peak −3.7 dBFS, natural end. Showcase preview: `~/Desktop/NDE_v3_showcase_preview_720p.mp4`. EDL: `engine/music_maps/nde_d2_edl_v3_original_flow.json`.
 - Still open: owner full playback; no announcement clip of the winner found (M10 + WINNER, then Love footage, then the all-performers stage photo); lyrics can cross faces; G09 unused.
+
+## 7 Dec ~09:45: v5 (owner review of v3: glitches + transitions)
+
+- **Glitch root cause:** the event-day working copies in `~/SDE/job/originals` (camera loop, `hevc_videotoolbox` 6 Mbps) contain broken, blocky frames during camera moves (first seen at 2:10.9, C0362). Decoders report no error; the damage is baked in. **Never trust these copies on moving shots.**
+- Owner: remove the M08 light-wash transitions (hard cuts now) and **avoid panning shots**.
+- `engine/tools/nde_shot_qc.py` measures every footage shot (pan = phase-correlation px/frame@1920, limit 6; blockiness on a 16/32 px grid, limit 1.30), decoding each clip from frame 0 (an `-ss` decode shifted times by ~0.4 s). `solve` picks the nearest steady, clean window in the same clip, else listed same-moment alternatives, never reusing a window; `BAN` holds by-eye exclusions (empty chairs, blur, look-alikes). Result: `engine/music_maps/nde_d2_shot_overrides.json` (36 shots), applied by `nde_d2.py`.
+- Hero on the birit is now the whole-event group photo video `a8752e93` (the old still `d17ff2e7` was mostly W252F). "Pero bawat grupo" uses the all-performers still `ea498f51`.
+- **Master v5:** `~/Desktop/NDE_D2_MASTER_v5.mp4`, 298.40 s, 8952 frames, −16.0 LUFS, peak −3.7, 0 decode errors, `block_scan.py` 0 hits, keyframe every 1 s. Preview: `~/Desktop/NDE_v5_showcase_preview_720p.mp4`. EDL: `engine/music_maps/nde_d2_edl_v5.json`.
+- Resources: heavy jobs run niced under `tools/watchdog.sh` (stops the job below 25% free memory); x264 at 4 threads. On 7 Dec the Mac ran out of memory with ChatGPT, VS Code, Firefox, Claude, 2 Chromes and Muse open; the owner had them closed.
+- Superseded files the owner may delete: `~/Desktop/NDE_D2_MASTER_v3_original_flow.mp4` and `NDE_v3_showcase_preview_720p.mp4` (glitches + washes), `NDE_D2_MASTER_v2.mp4` (equal-blocks alternative).
