@@ -1,5 +1,8 @@
 # NDE: next Claude Code session handoff (7 Dec 2026)
 
+> **APPROVED 7 Dec 2026: v5 is the owner-approved baseline for future same-day edits.** Start from
+> [`../Same Day Edits/README.md`](../Same%20Day%20Edits/README.md). This file is kept as the session history.
+
 **Start here.** Repo `shawnva-1996/w252f-vc`, branch `planning/sde-2026-12-06`. The local clone is
 `~/Desktop/Tools/w252f-vc/repo`; pull first. Machine: the owner's MacBook Air M4 (16 GB RAM; disk is tight, about
 3 GB free; floor 5 GB).
