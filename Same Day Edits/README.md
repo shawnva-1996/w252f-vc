@@ -4,6 +4,10 @@ This folder is the **source of truth for every future same-day edit (SDE) and ne
 repo. The owner approved the Paskong Pinoy NDE v5 on 7 Dec 2026 and set it as **the baseline that future work must
 reach**.
 
+## Active workstream — 8 Dec 2026
+
+**Muse exclusively until further owner advice; Claude usage exhausted.** Start with [Muse master handoff](MUSE_MASTER_HANDOFF_2026-12-08.md) for Facebook reference REF-SDE-001, creative-shot indexing and pastoral transcription. [Style reference library](style-references/README.md) tracks reference studies. Preserve v5; no additional spending or render without review.
+
 Read in this order:
 
 1. [`SDE_BASELINE_STANDARD.md`](SDE_BASELINE_STANDARD.md): the bar. A cut is not ready until every line passes.
