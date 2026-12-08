@@ -2,6 +2,10 @@
 
 Status: director review, not a render or soundtrack generation authorization. Muse exclusively. Preserve approved NDE v5 / D2 master and history. Personal viewing only. No additional spending. Latest accessible planning branch before this document: 9160e278. Owner reports Muse completed analysis and handoff, but completed REF-SDE-001 report, creative-shot index and sermon transcript were not accessible in GitHub/Drive/Project search at drafting. Do not claim reference-derived shot matches or invent pastor quotations. Need exact completed report location and transcript to finalize. Sources actually inspected in earlier and current review: APPROVED_NDE_2026-12-06_RECORD.md, creative-shot-index/2026-12-06_v5_source_windows.csv, existing footage queue and materials index. The following is a proposed creative structure, not measured audio or a confirmed quote EDL.
 
+## Owner confirmation — sermon source
+
+Owner confirms C0349.MP4 is the pastoral sermon recording. No need to search the camera for a different source. Muse must transcribe this exact original from approved private Drive storage, verify actual coverage and preserve original Tagalog/Taglish words, source-relative timecodes and context. C0348 is no longer a primary candidate; only inspect if the confirmed recording is demonstrably incomplete. Spoken content has not been accessed or transcribed by ChatGPT. Quote selection and rendering remain on hold; no new spending.
+
 ## Story
 Anticipation → belonging → faith → joy → gratitude. Actual pastor's speech is narration, not synthesized voice or song lyrics. Reveal speaker on camera at first important quote and carry actual speech over relevant B-roll using J/L cuts only where meaning and chronology are preserved. Optional opening/closing excerpts are explicitly reprises of same sermon, not claims that it occurred at those moments. No invented quotes. Captions verbatim Tagalog/Taglish; optional translations separate if requested. Any semantic fit in table conditional on actual transcript. No forced religious phrase or theme.
 
