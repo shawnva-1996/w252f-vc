@@ -1,5 +1,7 @@
 # W252F NDE Revision — Production Script (Pastoral Message Spine)
 
+> 9 Dec director update: speech must be occasional rather than continuous. See [curated moments v2](PRODUCTION_SCRIPT_V2_CURATED_MOMENTS_2026-12-09.md) for proposed 32.3s of dialogue and a new instrumental concept. This earlier 10-excerpt version is retained for reference; no rendering or generation authorized.
+
 **Source:** Sony C0349.MP4 (Drive `1lqG_Qo3s0OsMRGagOghEy0lxllQ59WRT`), 18:21, 1920×1080, English sermon.
 **Transcript:** `C0349_CLEANED.txt` (441 segments, Gemini cleanup pass 9 Dec 2026) — private storage only, never in the public repo.
 **Status:** STAGED for owner approval. No rendering. No new soundtrack. Quotations are verbatim from the cleaned transcript; the owner approves them before any edit.
