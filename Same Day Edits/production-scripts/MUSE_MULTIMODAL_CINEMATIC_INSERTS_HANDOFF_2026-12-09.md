@@ -1,5 +1,7 @@
 # Muse — multimodal documentary script and cinematic insert work order (9 Dec 2026)
 
+> Enhanced director-approved planning direction: [Cinematic Symbolism v2](MUSE_CINEMATIC_SYMBOLISM_V2_HANDOFF_2026-12-09.md). Use its six asset concepts and priorities alongside the original workflow below; no final asset, song or quote selection implied.
+
 Owner directs Muse to use its own multimodal video/audio analysis, existing authorized Gemini API access, and AI video generation for original cinematic object inserts inspired by REF-SDE-001 (e.g. smoke in glass, rings suspended on strings — verify owner's intended reference shot and actual reference frames). No Claude. No additional paid generation, API charges, purchases or credits without approval. Native Muse AI video generation preferred; do not default to complicated Blender workflows. Verify zero incremental cost or stop and propose a costed option. Preserve approved NDE v5/D2. This is a separate documentary revision, script and look-dev stage; no full timeline rendering.
 
 ## Inputs
