@@ -4,9 +4,9 @@ This folder is the **source of truth for every future same-day edit (SDE) and ne
 repo. The owner approved the Paskong Pinoy NDE v5 on 7 Dec 2026 and set it as **the baseline that future work must
 reach**.
 
-## Active workstream — 8 Dec 2026
+## Active workstream — 10 Dec 2026
 
-**Muse exclusively until further owner advice; Claude usage exhausted.** Start with [Muse master handoff](MUSE_MASTER_HANDOFF_2026-12-08.md) for Facebook reference REF-SDE-001, creative-shot indexing and pastoral transcription. [Style reference library](style-references/README.md) tracks reference studies. Preserve v5; no additional spending or render without review.
+**Owner directs Claude Code to execute final documentary edit.** Muse supplies research, verified creative-shot catalogue and cinematic inserts; ChatGPT directs story and production planning. Start with [Claude documentary editing handoff](production-scripts/CLAUDE_DOCUMENTARY_EDIT_HANDOFF_2026-12-10.md). Owner reports Muse finished; latest delivery not yet visible in checked shared locations, so reconcile actual assets first. [Enhanced Muse handoff](production-scripts/MUSE_CINEMATIC_SYMBOLISM_V2_HANDOFF_2026-12-09.md) remains the creative asset brief; its Muse-only restriction is superseded for final editing. Preserve v5; no additional spending, song edits or full render without applicable approval. [Style reference library](style-references/README.md) tracks reference studies.
 
 Read in this order:
 
