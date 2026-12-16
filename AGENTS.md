@@ -10,7 +10,7 @@ Every same-day edit (SDE) or next-day edit (NDE) made from this repo must reach 
 starting. Key rules: keep the original song flow unless the owner OKs an edit; follow the event order; keep teams
 fair and the hero shot whole-event; **no panning shots and no broken frames** (`nde_shot_qc.py` and `block_scan.py`
 must report 0); hard cuts, no light-wash transitions; −16 LUFS; 1 s keyframes; deliver a master plus a 720p phone
-copy, verified on the remote; run heavy jobs under `watchdog.sh`. Since 17 Dec 2026 also: **QC every shot as framed and never use a bad one** (half faces or headless bodies at the edge, missed subject, cropped group photo), **no repetitive or look-alike B-roll**, **J-cuts by default**, and **about 3 minutes** unless the owner asks for longer (standard §5a). Where this baseline differs from the frontier style
+copy, verified on the remote; run heavy jobs under `watchdog.sh`. Since 17 Dec 2026 also: **QC every shot as framed and never use a bad one** (half faces or headless bodies at the edge, missed subject, cropped group photo), **no repetitive or look-alike B-roll**, **J-cuts by default**, and **about 3 minutes** unless the owner asks for longer (standard §5a). Before any SDE/NDE, read shawnlemuel.ai `content/youtube/EDITING_BRAIN.md` (standard §0); fillers out in the audio (§5d). Where this baseline differs from the frontier style
 below (for example hard cuts instead of dissolves, and a natural song ending instead of a fade), the baseline wins for
 SDE and NDE work.
 
