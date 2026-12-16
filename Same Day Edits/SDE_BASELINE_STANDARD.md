@@ -4,6 +4,13 @@ Every same-day or next-day edit must pass **every line** below before the owner 
 reference cut is the approved Paskong Pinoy NDE v5 ([record](APPROVED_NDE_2026-12-06_RECORD.md)). Where a rule came
 from a mistake, [`LESSONS_LEARNED.md`](LESSONS_LEARNED.md) explains it.
 
+## 0. Start from the owner's editing rules (owner, 17 Dec 2026)
+
+- [ ] Before planning or building anything, read `shawnva-1996/shawnlemuel.ai` `content/youtube/EDITING_BRAIN.md`
+      (sections A–H) and reuse its checks. The owner: "these are lessons we already learned before in the SHAWNLEMUEL
+      source of truth." Its rules apply to every SDE/NDE. Working event-film implementations: `shawnva-1996/gun-reloaded`
+      `nde2/`.
+
 ## 1. Delivery format
 
 - [ ] One 16:9 master, 1920×1080, 30 fps CFR, H.264 High, yuv420p, BT.709 tags, AAC 48 kHz stereo.
@@ -127,6 +134,12 @@ with speech:
       layer and run an AI check per phrase for faces and on-screen text, and move any phrase that fails.
 - [ ] **Every film gets a real colour grade**: per-camera normalisation, then one shared creative look. Photos and
       phone footage must not look washed out.
+
+## 5d. Fillers out (owner, 17 Dec 2026)
+
+- [ ] Remove fillers in the audio, not only in the captions: "so", "and", "now", "okay", "um", "uh", "right" at every line
+      start and end (move the in-point and the film position together so lips stay in sync); a mid-line filler is a split,
+      with a picture cut on the join when the speaker is on camera. Keep fillers that carry meaning ("it's okay").
 
 ## 6. Graphics, transitions and lyrics
 
