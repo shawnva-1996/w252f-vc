@@ -92,6 +92,24 @@ too long. These rules apply to every SDE and NDE.
       be shortened, edit it on bar lines at phrase boundaries (short equal-power crossfades on downbeats), keep the
       intro, one peak and the natural ending, and tell the owner the edit map.
 
+## 5b. Kinetic captions: minimum baseline (owner, 17 Dec 2026)
+
+The owner approved kinetic caption samples as "the minimum baseline kind of captions we should have". For any SDE/NDE
+with speech:
+
+- [ ] Built on the approved engine `shawnlemuel.ai/pipeline/doac_kinetic` from the first render, never a simplified
+      fade layer (a fade caption layer failed review on 17 Dec).
+- [ ] Every word pops on its spoken frame (110% → 100% in ~0.12 s, no fade, no ghosted upcoming words); word starts
+      snapped to the waveform.
+- [ ] Hierarchy in every phrase: small lead-in, big key word on its own line, serif concept word, caps statement
+      lines. 2–3 words per line; the old phrase fades over 0.9 s while the next pops.
+- [ ] Phrases sit on the empty side away from faces and alternate positions, so a fading phrase never sits under the
+      next one.
+- [ ] 3D lives inside the phrase (gold extruded hero word on the key moment, about one every 15–20 s), never as short
+      separate pop-ups out of context.
+- [ ] Mixing variants into a house style is encouraged (for example C motion and gold 3D + speaker accent colours + B
+      shadows + serif concept words); the bullets above are the floor.
+
 ## 6. Graphics, transitions and lyrics
 
 - [ ] **Hard cuts** between scenes. No moving light-wash or streak transitions (the owner rejected them as "an
