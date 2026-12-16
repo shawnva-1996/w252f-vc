@@ -67,6 +67,31 @@ from a mistake, [`LESSONS_LEARNED.md`](LESSONS_LEARNED.md) explains it.
 - [ ] Low-resolution sources (for example a 1024×576 clip): conservative Lanczos upscale with light sharpening, never
       AI-invented faces.
 
+## 5a. Shot QC, B-roll variety, J-cuts and length (owner, 17 Dec 2026)
+
+Added after the owner reviewed a next-day edit and flagged a headless body at the frame edge, a crop that missed
+its subject, a group photo punched in until faces were cut in half, repetitive look-alike shots, and a cut that ran
+too long. These rules apply to every SDE and NDE.
+
+- [ ] **QC every shot as it will be framed, before it is used, and never use a bad shot.** Judge the shot after
+      crop and scaling, not the source clip. Bad means any of: a half face or a cut-off face at the frame edge; a
+      headless body in frame (especially in the foreground); framing that misses the subject (a corner, a wall, the
+      ceiling); a group photo that does not show everyone fully; blurry, dark, smeared or obstructed; readable private
+      information. An AI check on small stills is acceptable (Gemini, owner-approved for shot QC, 17 Dec); because a
+      single AI vote is not stable, a shot passes only with **two independent "good" votes** (two models). The
+      engine must refuse to render a timeline that contains a failed shot.
+- [ ] **Never punch into a group photo.** Show the whole group with every face fully in frame (fit the photo at full
+      height over a darkened blur of itself if the aspect ratio would otherwise crop people).
+- [ ] **Classify the B-roll and do not overuse similar shots.** Give every shot a class (arrival, networking,
+      audience, speaker, group photo, venue, food/detail, slide, AI insert) and a visual signature. Block: the same
+      source moment twice; any source more than twice; two adjacent B-roll shots of the same class and size; and any
+      two shots that look alike (perceptual similarity ≥ 0.90). Use one group photo, not several near-identical ones.
+- [ ] **J-cuts by default.** The speaker's voice starts over the previous picture and the cut to the speaker comes
+      0.5–1.5 s later, on a beat.
+- [ ] **Tight by default: about 3 minutes** for an event SDE/NDE unless the owner asks for longer. If the song must
+      be shortened, edit it on bar lines at phrase boundaries (short equal-power crossfades on downbeats), keep the
+      intro, one peak and the natural ending, and tell the owner the edit map.
+
 ## 6. Graphics, transitions and lyrics
 
 - [ ] **Hard cuts** between scenes. No moving light-wash or streak transitions (the owner rejected them as "an
