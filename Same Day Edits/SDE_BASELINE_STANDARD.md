@@ -81,7 +81,9 @@ too long. These rules apply to every SDE and NDE.
       single AI vote is not stable, a shot passes only with **two independent "good" votes** (two models). The
       engine must refuse to render a timeline that contains a failed shot.
 - [ ] **Never punch into a group photo.** Show the whole group with every face fully in frame (fit the photo at full
-      height over a darkened blur of itself if the aspect ratio would otherwise crop people).
+      height over a darkened blur of itself if the aspect ratio would otherwise crop people). For the finale the owner
+      prefers a **slow continuous zoom** from the whole photo to a framing that keeps every face (ease-out into the next
+      cut, never cut-in-and-hold), using the shot where everyone is properly posed; all its framings must pass the shot QC.
 - [ ] **Classify the B-roll and do not overuse similar shots.** Give every shot a class (arrival, networking,
       audience, speaker, group photo, venue, food/detail, slide, AI insert) and a visual signature. Block: the same
       source moment twice; any source more than twice; two adjacent B-roll shots of the same class and size that also
