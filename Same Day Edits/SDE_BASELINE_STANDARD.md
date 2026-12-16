@@ -84,8 +84,8 @@ too long. These rules apply to every SDE and NDE.
       height over a darkened blur of itself if the aspect ratio would otherwise crop people).
 - [ ] **Classify the B-roll and do not overuse similar shots.** Give every shot a class (arrival, networking,
       audience, speaker, group photo, venue, food/detail, slide, AI insert) and a visual signature. Block: the same
-      source moment twice; any source more than twice; two adjacent B-roll shots of the same class and size; and any
-      two shots that look alike (perceptual similarity ≥ 0.90). Use one group photo, not several near-identical ones.
+      source moment twice; any source more than twice; two adjacent B-roll shots of the same class and size that also
+      look similar (≥ 0.80); and any two shots that look alike (perceptual similarity ≥ 0.90). Use one group photo, not several near-identical ones.
 - [ ] **J-cuts by default.** The speaker's voice starts over the previous picture and the cut to the speaker comes
       0.5–1.5 s later, on a beat.
 - [ ] **Tight by default: about 3 minutes** for an event SDE/NDE unless the owner asks for longer. If the song must
