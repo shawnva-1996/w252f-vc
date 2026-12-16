@@ -112,6 +112,22 @@ with speech:
 - [ ] Mixing variants into a house style is encouraged (for example C motion and gold 3D + speaker accent colours + B
       shadows + serif concept words); the bullets above are the floor.
 
+## 5c. Clean words, clean captions, real grade (owner, 17 Dec 2026)
+
+- [ ] **No clipped or extra words at any dialogue edit.** Cut points come from the audio, not from ASR word times (they
+      run early): a frame counts as silent only when the broadband level and the 3–8 kHz band (s, t, f, sh) are both
+      quiet. Then every bite is re-transcribed exactly as cut; the expected first and last words must be the first and
+      last words heard, or the cut moves and is re-checked. The render is refused if any bite still fails. (Found:
+      "capit", "start", "Anyone?", and a stray "So I have a".)
+- [ ] **Captions are proofread in context.** An AI context review of the full caption script flags likely mishearings
+      ("stuff" for "staff"), and an owner corrections file is applied to every render ("rent for me" → "rent from
+      me"). Product names are checked.
+- [ ] **Captions never cover a face, a graphic (name plates, location tags, titles) or text in the picture (slides,
+      signs, banners).** Place them around active graphics; after the render, check pixel overlap with the graphics
+      layer and run an AI check per phrase for faces and on-screen text, and move any phrase that fails.
+- [ ] **Every film gets a real colour grade**: per-camera normalisation, then one shared creative look. Photos and
+      phone footage must not look washed out.
+
 ## 6. Graphics, transitions and lyrics
 
 - [ ] **Hard cuts** between scenes. No moving light-wash or streak transitions (the owner rejected them as "an
